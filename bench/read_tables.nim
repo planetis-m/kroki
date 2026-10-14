@@ -16,19 +16,16 @@ proc makePayload(): string =
     result.add $index
   result.add '}'
 
-proc main() {.raises.} =
+proc main() =
   let payload = makePayload()
   var checksum = 0
   for iteration in 0..<100:
     case fromJson(payload, Table[string, int])
     of Ok(values):
       check values.len == 200
-      checksum += values["key" & $(iteration mod 200)]
+      checksum += values.getOrDefault("key" & $(iteration mod 200))
     of Err(_):
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()

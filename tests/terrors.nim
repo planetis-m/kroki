@@ -27,7 +27,7 @@ proc expectError[T](input: string; typ: typedesc[T]; kind: JsonErrorKind; pos: i
   else:
     check false, input
 
-proc everyErrorKind() {.raises.} =
+proc everyErrorKind() =
   expectError(" 1", Content, jeInvalid, 1)
   expectError("\"\\", string, jeEscape, 2)
   expectError("\"\\u12\"", string, jeUnicodeIncomplete, 3)
@@ -59,12 +59,12 @@ proc everyErrorKind() {.raises.} =
   expectError("{\"name\":\"x\",\"extra\":1}", Sample, jeUnknownField, 20, ufReject)
   expectError("[1,\"x\"]", Triple, jeLengthMismatch, 7)
 
-proc firstErrorWins() {.raises.} =
+proc firstErrorWins() =
   # Later failures are ignored; only the first recorded error is reported.
   expectError("[x,y,z]", seq[int], jeDigitExpected, 1)
   expectError("{\"a\":1,\"b\":x}", Table[string, int], jeDigitExpected, 11)
 
-proc errorMessages() {.raises.} =
+proc errorMessages() =
   # The first error wins and names the byte where it was found.
   var msg = errorOf("[1,2,x,y]", seq[int])
   check msg == "JSON at byte 5: expected digit", msg
@@ -86,12 +86,9 @@ proc errorMessages() {.raises.} =
   msg = writeErrorOf(FailingWrite())
   check msg == "JSON at byte 24: invalid value", msg
 
-proc main() {.raises.} =
+proc main() =
   everyErrorKind()
   firstErrorWins()
   errorMessages()
 
-try:
-  main()
-except:
-  raiseAssert("unexpected ValueError")
+main()

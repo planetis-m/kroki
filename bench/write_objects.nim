@@ -16,7 +16,7 @@ type
     alias: Option[string]
     labels: seq[string]
 
-proc main() {.raises.} =
+proc main() =
   var values = newSeq[Record](200)
   for index in 0..<values.len:
     values[index] = Record(
@@ -37,7 +37,4 @@ proc main() {.raises.} =
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()

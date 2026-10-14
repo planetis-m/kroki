@@ -9,11 +9,11 @@ template check*(cond: bool; msg = "") =
   if not cond: raiseAssert(msg)
 
 proc decoded*[T](input: string; typ: typedesc[T];
-                unknownFields = ufSkip): T {.untyped, raises.} =
+                unknownFields = ufSkip): T {.untyped.} =
   # `case` on a Result does not compile in an untyped generic yet.
   let decoded = fromJson(input, T, unknownFields)
   if decoded.isErr: raiseAssert($decoded.error(JsonError()))
-  result = decoded.unsafeGet
+  result = decoded.get(default(T))
 
 proc errorOf*[T](input: string; typ: typedesc[T];
                 unknownFields = ufSkip): string {.untyped.} =
@@ -24,10 +24,10 @@ proc rejects*[T](input: string; typ: typedesc[T];
                 unknownFields = ufSkip): bool {.untyped.} =
   fromJson(input, T, unknownFields).isErr
 
-proc encoded*[T](value: T): string {.untyped, raises.} =
+proc encoded*[T](value: T): string {.untyped.} =
   let output = toJson(value)
   if output.isErr: raiseAssert($output.error(JsonError()))
-  result = output.unsafeGet
+  result = output.get("")
 
 proc writeErrorOf*[T](value: T): string {.untyped.} =
   let output = toJson(value)

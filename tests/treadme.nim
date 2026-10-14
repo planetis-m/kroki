@@ -71,7 +71,7 @@ proc readJson(dst: var ResponseStatus; p: var JsonParser;
               unknownFields: UnknownFieldPolicy) =
   readJson(dst, p, unknownFields, unknown)
 
-proc quickStart() {.raises.} =
+proc quickStart() =
   case fromJson("""{"name":"Ada","age":37,"active":true}""", Person)
   of Ok(person):
     check person.name == "Ada"
@@ -81,14 +81,14 @@ proc quickStart() {.raises.} =
   of Err(e):
     check false, $e
 
-proc unknownFields() {.raises.} =
+proc unknownFields() =
   let payload = """{"name":"Ada","age":37,"active":true,"extra":1}"""
   let compatible = fromJson(payload, Person)
   let exact = fromJson(payload, Person, unknownFields = ufReject)
   check compatible.isOk
   check exact.isErr
 
-proc jsonLinesExample() {.raises.} =
+proc jsonLinesExample() =
   var ids: seq[int] = @[]
   var names: seq[string] = @[]
   for line in jsonLines[Event]("{\"id\":1,\"name\":\"opened\"}\n{\"id\":2,\"name\":\"closed\"}\n"):
@@ -101,26 +101,26 @@ proc jsonLinesExample() {.raises.} =
   check ids == @[1, 2]
   check names == @["opened", "closed"]
 
-proc rawJsonExample() {.raises.} =
+proc rawJsonExample() =
   let tool = fromJson(
     """{"name":"search","schema": { "type": "object" }}""", Tool).get(Tool())
   check $tool.schema == "{ \"type\": \"object\" }"
   check toJson(tool).get("") == """{"name":"search","schema":{ "type": "object" }}"""
 
-proc customShapes() {.raises.} =
+proc customShapes() =
   let content = fromJson("[\"first\",\"second\"]", Content).get(Content())
   check toJson(content).get("") == "[\"first\",\"second\"]"
 
-proc customObjectReader() {.raises.} =
+proc customObjectReader() =
   let page = fromJson("{\"number\":4,\"status\":\"ok\"}", Page).get(Page())
   check page.number == 4
   check page.status == "ok"
 
-proc enumFallback() {.raises.} =
+proc enumFallback() =
   check fromJson("\"in_progress\"", ResponseStatus).get(completed) == inProgress
   check fromJson("\"delayed\"", ResponseStatus).get(completed) == unknown
 
-proc main() {.raises.} =
+proc main() =
   quickStart()
   unknownFields()
   jsonLinesExample()
@@ -129,7 +129,4 @@ proc main() {.raises.} =
   customObjectReader()
   enumFallback()
 
-try:
-  main()
-except:
-  raiseAssert("unexpected ValueError")
+main()

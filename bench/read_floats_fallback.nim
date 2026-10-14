@@ -12,7 +12,7 @@ proc makePayload(): string =
     result.add "0.5175691602819188123"
   result.add ']'
 
-proc main() {.raises.} =
+proc main() =
   let payload = makePayload()
   var checksum = 0.0
   for iteration in 0..<100:
@@ -24,7 +24,4 @@ proc main() {.raises.} =
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()

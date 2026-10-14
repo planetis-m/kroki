@@ -4,7 +4,7 @@ import std/[assertions, result]
 import kroki
 import helpers
 
-proc jsonLinesBasics() {.raises.} =
+proc jsonLinesBasics() =
   var collected: seq[int] = @[]
   var failures: seq[int] = @[]
   for line in jsonLines[int]("1\n\n2 \r\nx\n3"):
@@ -15,7 +15,7 @@ proc jsonLinesBasics() {.raises.} =
   check collected == @[1, 2, 3]
   check failures == @[7]
 
-proc jsonLinesEmptyAndCrlf() {.raises.} =
+proc jsonLinesEmptyAndCrlf() =
   var values: seq[int] = @[]
   var errors = 0
   for line in jsonLines[int]("1\r\n2\r\n"):
@@ -36,11 +36,8 @@ proc jsonLinesEmptyAndCrlf() {.raises.} =
     of Err(_): check false
   check trailing == @[5]
 
-proc main() {.raises.} =
+proc main() =
   jsonLinesBasics()
   jsonLinesEmptyAndCrlf()
 
-try:
-  main()
-except:
-  raiseAssert("unexpected ValueError")
+main()

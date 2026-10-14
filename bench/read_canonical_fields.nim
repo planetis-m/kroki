@@ -12,7 +12,7 @@ proc makePayload(): string =
     result.add "{\"ordinaryField\":1,\"escaped\\u0046ield\":2,\"nested\":{\"name\":\"value\"}}"
   result.add ']'
 
-proc main() {.raises.} =
+proc main() =
   let payload = makePayload()
   var checksum = 0
   for _ in 0..<100:
@@ -23,7 +23,4 @@ proc main() {.raises.} =
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()

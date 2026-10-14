@@ -4,7 +4,7 @@ import std/[assertions, math, parseutils, sets, strutils, tables]
 import kroki
 import helpers
 
-proc objectRoundTrip() {.raises.} =
+proc objectRoundTrip() =
   let source = """{
     "name":"\u0391\u03b8\u03ae\u03bd\u03b1",
     "count":-42,
@@ -22,17 +22,17 @@ proc objectRoundTrip() {.raises.} =
   check value.values == @[1, 2, 3]
   check sameSample(decoded(encoded(value), Sample), value)
 
-proc strictEnum() {.raises.} =
+proc strictEnum() =
   check decoded("\"wire_ready\"", WireStatus) == ready
   check decoded("\"wire\\u005fready\"", WireStatus) == ready
   check rejects("\"Wire_Ready\"", WireStatus)
 
-proc escapedFieldNames() {.raises.} =
+proc escapedFieldNames() =
   check decoded("{\"na\\u006de\":\"x\"}", Sample).name == "x"
   let page = decoded("{\"num\\u0062er\":4,\"sta\\u0074us\":\"ok\"}", Page)
   check samePage(page, 4, "ok")
 
-proc rawValues() {.raises.} =
+proc rawValues() =
   let raw = decoded(" { \"x\" : [ 1, \"\\u03b1\" ] } ", RawJson)
   check $raw == "{ \"x\" : [ 1, \"\\u03b1\" ] }"
   check string(raw) == "{ \"x\" : [ 1, \"\\u03b1\" ] }"
@@ -47,7 +47,7 @@ proc rawValues() {.raises.} =
   check string(decoded("1e", RawJson)) == "1e"
   check string(decoded("-", RawJson)) == "-"
 
-proc integerLimits() {.raises.} =
+proc integerLimits() =
   check decoded("-128", int8) == -128'i8
   check decoded("255", uint8) == 255'u8
   check decoded("-32768", int16) == low(int16)
@@ -73,7 +73,7 @@ proc integerLimits() {.raises.} =
   check rejects("-1", uint8)
   check decoded("-0", uint8) == 0'u8
 
-proc floats() {.raises.} =
+proc floats() =
   check decoded("-12.5e-1", float64) == -1.25
   check decoded("1.25", float32) == 1.25'f32
   check decoded(".1", float64) == 0.1
@@ -94,7 +94,7 @@ proc floats() {.raises.} =
   for value in [NaN, Inf, -Inf]:
     check writeFails(value)
 
-proc tuplesAndArrays() {.raises.} =
+proc tuplesAndArrays() =
   let anonymous = decoded("[1,\"x\",true]", Triple)
   check anonymous[0] == 1 and anonymous[1] == "x" and anonymous[2]
   let named = decoded("{\"name\":\"x\",\"count\":2}", NamedTuple)
@@ -110,7 +110,7 @@ proc tuplesAndArrays() {.raises.} =
   for input in ["[1,2]", "[1,2,3,4]"]:
     check rejects(input, Three), input
 
-proc setsAndTables() {.raises.} =
+proc setsAndTables() =
   check decoded("[\"blue\"]", set[Colour]) == {blue}
   check encoded({red, blue}) == "[\"red\",\"blue\"]"
 
@@ -133,13 +133,13 @@ proc setsAndTables() {.raises.} =
   let duplicate = decoded("{\"item\":{\"value\":1},\"item\":{}}", Table[string, Child])
   check duplicate.len == 1 and duplicate.getOrDefault("item").value == 0
 
-proc rawStringCompatibility() {.raises.} =
+proc rawStringCompatibility() =
   check decoded("\"\\x\"", string) == "\\x"
   check decoded("\"\\v\"", string) == "\v"
   check decoded("\"\\udc00\"", string) == "\xED\xB0\x80"
   check string(decoded("\"\\udc00\"", RawJson)) == "\"\\udc00\""
 
-proc surrogateCompatibility() {.raises.} =
+proc surrogateCompatibility() =
   for (input, expected) in [
     ("\"\\ud83d\"", "\xED\xA0\xBD"),
     ("\"\\udc3e\"", "\xED\xB0\xBE"),
@@ -155,7 +155,7 @@ proc surrogateCompatibility() {.raises.} =
     check rejects(input, string), input
     check rejects(input, RawJson), input
 
-proc holeyEnums() {.raises.} =
+proc holeyEnums() =
   # Holes between members spell as "" and must never match.
   check decoded("\"final\"", Holey) == last
   check decoded("\"first\"", Holey) == first
@@ -163,7 +163,7 @@ proc holeyEnums() {.raises.} =
   check rejects("\"\"", Holey)
   check rejects("\"other\"", Holey)
 
-proc nilRefsAndEnumSets() {.raises.} =
+proc nilRefsAndEnumSets() =
   let input = """{"head":{"value":1,"next":{"value":2,"next":null}},"colours":["blue"]}"""
   let linked = decoded(input, Linked)
   check linked.head != nil
@@ -172,13 +172,13 @@ proc nilRefsAndEnumSets() {.raises.} =
     "{\"head\":null,\"colours\":[]}"
   check rejects("{\"colours\":[\"green\"]}", Linked)
 
-proc parsejsonCompatibleDepth() {.raises.} =
+proc parsejsonCompatibleDepth() =
   let accepted = repeat('[', 1_001) & repeat(']', 1_001)
   discard decoded(accepted, RawJson)
   let rejected = repeat('[', 1_002) & repeat(']', 1_002)
   check rejects(rejected, RawJson)
 
-proc main() {.raises.} =
+proc main() =
   objectRoundTrip()
   strictEnum()
   escapedFieldNames()
@@ -193,7 +193,4 @@ proc main() {.raises.} =
   nilRefsAndEnumSets()
   parsejsonCompatibleDepth()
 
-try:
-  main()
-except:
-  raiseAssert("unexpected ValueError")
+main()

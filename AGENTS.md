@@ -1,56 +1,66 @@
 # kroki
 
-Typed JSON for Nimony: decode straight into Nim types, encode straight into a
-string. One file, `src/kroki.nim`. No dependencies beyond the Nimony stdlib.
+Typed JSON for Nimony. One file, `src/kroki.nim`, no dependencies beyond the
+Nimony stdlib. Decodes straight into Nim types and encodes straight into a
+string: no DOM, no token objects.
 
-## Public API (keep it this small)
+## API
 
-`fromJson(input, T)` and `toJson(value)` return `Result[_, JsonError]`;
-`jsonLines[T](input)` yields one `Result` per line. Customization is ordinary
-`readJson`/`writeJson` overloads, using `JsonParser` (`kind`, `jsonFields`,
-`skipJson`, `hasError`, `parseError(kind)`) and `JsonWriter` (`write`,
-`escapeJson`, `writeError(kind)`). Plus `RawJson`, `CanonRawJson`,
-`JsonError`/`JsonErrorKind`, and `UnknownFieldPolicy`. No hooks, visitors,
-registries, DOM, or token objects.
+Keep the public surface this small:
+
+- `fromJson(input, T)`, `toJson(value)` and `jsonLines[T](input)` return
+  `Result[_, JsonError]`.
+- Customization is ordinary `readJson`/`writeJson` overloads, with
+  `JsonParser` (`kind`, `jsonFields`, `skipJson`, `hasError`, `parseError`)
+  and `JsonWriter` (`write`, `escapeJson`, `writeError`).
+- Also public: `RawJson`, `CanonRawJson`, `JsonError`, `JsonErrorKind` and
+  `UnknownFieldPolicy`.
+
+Don't add hooks, visitors, registries or runtime polymorphism. Anything new
+public needs a reason that a custom reader or writer can't work around.
 
 ## Errors
 
-- Nothing raises. Parser and writer keep the first error (`kind`, `pos`) and
-  turn later work into no-ops; entry points wrap it in a `Result` once.
-- Errors carry no text. Add a `JsonErrorKind` plus an entry in the keyed
-  `ErrorMessages` table; object/array kinds stay adjacent pairs.
+- Nothing raises. Parser and writer keep the first error (`kind`, `pos`), and
+  later work becomes a no-op. Entry points wrap that error in a `Result` once.
+- Errors carry no text. A new failure gets a `JsonErrorKind` and an entry in
+  `ErrorMessages`. Object/array kinds stay adjacent pairs, because
+  `containerError` uses `succ`.
 - Reject malformed structure, bad escapes, integer overflow and trailing data.
-  Keep number grammar as permissive as `parseFloat`. Preserve unpaired
-  surrogate escapes. `RawJson` keeps the original bytes.
+  Number grammar stays as permissive as `parseFloat`. Unpaired surrogate
+  escapes are kept as-is. `RawJson` keeps the original bytes.
 
 ## Code
 
-- Generics are checked: constrain with `JsonReadable`/`JsonWritable` and
-  stdlib concepts. Don't use `{.untyped.}` or `std/typetraits` (it runs plugins
-  at compile time).
-- The parser holds `data: openArray[char]` and an `int` cursor. Inside the
-  parser, positions are `int`s using half-open `[start, stop)` ranges; make an
-  `openArray` view only where bytes leave the parser (a `yield`).
-- Don't write `move` on a last use; Nimony moves it already.
-- `{.assume.}` only where a check exists just for the prover and the code
-  already guarantees the fact, never for anything that depends on input.
-- Helpers stay short; merge duplicate paths with the same invariants; don't
-  wrap a single call.
+- Generics are checked: constrain with `JsonReadable`/`JsonWritable` or
+  stdlib concepts. No `{.untyped.}` and no `std/typetraits` in `src`.
+- Inside the parser, positions are `int` half-open `[start, stop)` ranges.
+  Make an `openArray` view only where bytes leave the parser.
+- Don't write `move` on a last use, because Nimony already moves it.
+- Use `{.assume.}` only for a fact the code already guarantees and the prover
+  can't see, never for anything that depends on input.
+- Keep helpers short, merge paths that share invariants, and don't wrap a
+  single call.
+
+## Tests
+
+    nimony c -r tests/tester.nim    # debug, release, danger, ASan
+
+- Topic files share fixtures and the `check`/`decoded`/`rejects`/`encoded`/
+  `errorOf` helpers in `tests/helpers.nim`. `treadme.nim` mirrors the README
+  code blocks, so change both together.
+- Add a focused test for every parser fast path or fallback change, and an
+  `expectError` line in `terrors.nim` for every new error kind.
+- `case` on a `Result` doesn't compile inside `{.untyped.}` generics yet, so
+  test helpers use `isErr`/`get`/`error`. Avoid `unsafeGet`, which raises.
 
 ## Performance
 
-- Decide with Cachegrind instruction counts (`bench/cachegrind.sh`), one
-  change at a time, release builds only. Update `bench/baseline.txt` with each
-  accepted change.
-- `{.inline.}` makes Nimony emit a copy into every C file that uses the proc,
-  so gcc can inline across modules. `{.alwaysInline.}` does not inline across
-  modules and becomes an extern call: measure before using it.
-- When a hot proc gets slower, compare the generated C (inlining decisions,
-  `memcmp` calls) before changing the algorithm.
-
-## Verification
-
-    nimony c -r tests/tester.nim     # debug, release, danger, ASan
-
-Add a focused regression test for every parser fast-path or fallback change
-and every new error kind.
+- Decide with Cachegrind instruction counts from `bench/cachegrind.sh`
+  (release builds), one change at a time. Keep a change only if the relevant
+  benches improve, and then run `bench/cachegrind.sh --update`.
+- `{.inline.}` copies a proc into every C file that uses it, so gcc can inline
+  it across modules. `{.alwaysInline.}` cannot inline across modules, so
+  measure before using it.
+- When a hot proc slows down, read the generated C (inlining, `memcmp` calls)
+  before changing the algorithm.

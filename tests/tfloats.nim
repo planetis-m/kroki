@@ -1,22 +1,10 @@
-# Brian reads numbers with `std/parseutils.parseFloat`, which rounds correctly
+# kroki reads numbers with `std/parseutils.parseFloat`, which rounds correctly
 # to each width; these cases check that every token reaches it intact.
-import std/[assertions, parseutils, random, result, strutils]
+import std/[assertions, parseutils, random, strutils]
 import kroki
+import helpers
 
-template check(cond: bool; msg = "") =
-  # Unlike `assert`, never compiled out.
-  if not cond: raiseAssert(msg)
-
-proc decoded[T](input: string; typ: typedesc[T]): T {.untyped, raises.} =
-  # `case` on a Result does not compile in an untyped generic yet.
-  let decoded = fromJson(input, T)
-  if decoded.isErr: raiseAssert($decoded.error(JsonError()))
-  result = decoded.unsafeGet
-
-proc rejects[T](input: string; typ: typedesc[T]): bool {.untyped.} =
-  fromJson(input, T).isErr
-
-proc checkNumber(text: string) {.raises.} =
+proc checkNumber(text: string) =
   var expected = 0.0
   check parseFloat(text, expected) == text.len, text
   check cast[uint64](decoded(text, float64)) == cast[uint64](expected), text
@@ -25,7 +13,7 @@ proc checkNumber(text: string) {.raises.} =
   check parseFloat(text, expected32) == text.len, text
   check cast[uint32](decoded(text, float32)) == cast[uint32](expected32), text
 
-proc exactBits() {.raises.} =
+proc exactBits() =
   for (text, bits) in [
     ("4.1865435594163865e+30", 0x464a6bb9d53e1c6f'u64),
     ("-3.623417402822194e-30", 0xb9d25f76f68b30d6'u64),
@@ -42,7 +30,7 @@ proc exactBits() {.raises.} =
     check cast[uint64](decoded(text, float64)) == bits, text
     checkNumber(text)
 
-proc roundingAndFallback() {.raises.} =
+proc roundingAndFallback() =
   for text in [
     "9007199254740993.0", "9007199254740995.0", # opposite halfway ties
     "9007199254740992.9", "9007199254740993.1",
@@ -61,9 +49,9 @@ proc roundingAndFallback() {.raises.} =
     "1e400"]:
     checkNumber(text)
 
-proc longSpellings() {.raises.} =
+proc longSpellings() =
   # Leading zeros count toward the stdlib converter's bounded scratch buffer,
-  # even though Brian does not count them as significant digits. Very large
+  # even though kroki does not count them as significant digits. Very large
   # fraction/exponent counters can also cancel to a small combined exponent.
   for zeros in [45, 46, 47, 480, 490, 500, 99980, 99999, 100001]:
     for exponent in [zeros - 2, zeros, zeros + 2, 100000, 100001, 1000000]:
@@ -72,7 +60,7 @@ proc longSpellings() {.raises.} =
   for zeros in [45, 46, 47, 480, 490, 500]:
     checkNumber(repeat('0', zeros) & "9734442705030664e-16")
 
-proc decimalExponentRange() {.raises.} =
+proc decimalExponentRange() =
   # Exercise every cached exponent, including fallback at each end, with
   # different leading-bit positions, signs and significand lengths.
   for exponent in -343..309:
@@ -81,7 +69,7 @@ proc decimalExponentRange() {.raises.} =
       for sign in ["", "-"]:
         checkNumber(sign & significand & "e" & $exponent)
 
-proc deterministicDecimals() {.raises.} =
+proc deterministicDecimals() =
   var rng = initRand(20260911)
   for iteration in 0..<20_000:
     var text = if rng.rand(1) == 0: "" else: "-"
@@ -93,7 +81,7 @@ proc deterministicDecimals() {.raises.} =
     text.add $(rng.rand(800) - 400)
     checkNumber(text)
 
-proc permissiveGrammar() {.raises.} =
+proc permissiveGrammar() =
   check cast[uint64](decoded("-0e999999999999999999999", float64)) ==
     0x8000000000000000'u64
   # A number is whatever `parseFloat` reads: a token without digits is none.
@@ -107,7 +95,7 @@ proc permissiveGrammar() {.raises.} =
   for text in ["", "-", "1e", "1e+", "1e-", "1.2.3", "1e3junk"]:
     check rejects(text, float64), text
 
-proc significandCompleteness() {.raises.} =
+proc significandCompleteness() =
   # The accumulation threshold must retain exactly 19 significant digits;
   # any further digit, including zero, makes the stored value incomplete.
   for text in ["999999999999999999", "1000000000000000000",
@@ -119,7 +107,7 @@ proc significandCompleteness() {.raises.} =
     checkNumber(number)
     checkNumber("-" & number)
 
-proc cachedRoundingBoundaries() {.raises.} =
+proc cachedRoundingBoundaries() =
   # Neighbors of binary64 halfway ties exercise both sides of the wider
   # one-multiply uncertainty interval, with different decimal scales.
   for base in [9007199254740992'u64, 18014398509481984'u64,
@@ -131,13 +119,13 @@ proc cachedRoundingBoundaries() {.raises.} =
   for sign in ["", "-"]:
     for exponent in ["0", "22", "-22", "23", "-23"]:
       checkNumber(sign & "0e" & exponent)
-  # Brian intentionally preserves the zero sign even when stdlib's huge
+  # kroki intentionally preserves the zero sign even when stdlib's huge
   # exponent handling loses it. This behavior predates cached conversion.
   for exponent in ["999999", "-999999"]:
     check cast[uint64](decoded("-0e" & exponent, float64)) ==
       0x8000000000000000'u64
 
-proc main() {.raises.} =
+proc main() =
   exactBits()
   roundingAndFallback()
   longSpellings()
@@ -147,7 +135,4 @@ proc main() {.raises.} =
   significandCompleteness()
   cachedRoundingBoundaries()
 
-try:
-  main()
-except:
-  raiseAssert("unexpected ValueError")
+main()

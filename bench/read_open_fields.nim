@@ -29,7 +29,7 @@ proc makePayload(): string =
     result.add "\"field_" & $index & "\":" & $index
   result.add '}'
 
-proc main() {.raises.} =
+proc main() =
   let payload = makePayload()
   var checksum = 0
   for iteration in 0..<20:
@@ -41,7 +41,4 @@ proc main() {.raises.} =
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()

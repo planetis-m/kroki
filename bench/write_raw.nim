@@ -5,7 +5,7 @@ import std/[assertions, syncio]
 template check(cond: bool) =
   if not cond: raiseAssert("bench check failed")
 
-proc main() {.raises.} =
+proc main() =
   var values = newSeq[RawJson](200)
   for index in 0..<values.len:
     values[index] = RawJson("{\"name\":\"raw\",\"items\":[1,true,null]}")
@@ -19,7 +19,4 @@ proc main() {.raises.} =
       check false
   echo checksum
 
-try:
-  main()
-except:
-  quit "bench failed"
+main()
