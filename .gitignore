@@ -1,0 +1,6 @@
+# Nimony build caches and platform-specific executables.
+nimcache/
+*.exe
+
+# Cachegrind output from manual `valgrind --tool=cachegrind` runs.
+cachegrind.out.*
