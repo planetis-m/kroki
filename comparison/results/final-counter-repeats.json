@@ -1,0 +1,98 @@
+[
+  {
+    "scenario": "scalar",
+    "frequency": 0,
+    "mode": "baseline",
+    "before": 980312,
+    "after": 980312,
+    "difference": 0
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 0,
+    "mode": "code",
+    "before": 1020399,
+    "after": 1020399,
+    "difference": 0
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 0,
+    "mode": "object",
+    "before": 1030399,
+    "after": 1030399,
+    "difference": 0
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 100,
+    "mode": "baseline",
+    "before": 1068090,
+    "after": 1068090,
+    "difference": 0
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 100,
+    "mode": "code",
+    "before": 1114177,
+    "after": 1114177,
+    "difference": 0
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 100,
+    "mode": "object",
+    "before": 2814177,
+    "after": 2814177,
+    "difference": 0
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 10,
+    "mode": "baseline",
+    "before": 8608279,
+    "after": 8608279,
+    "difference": 0
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 10,
+    "mode": "code",
+    "before": 8943161,
+    "after": 8943161,
+    "difference": 0
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 10,
+    "mode": "object",
+    "before": 9102965,
+    "after": 9102965,
+    "difference": 0
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 100,
+    "mode": "baseline",
+    "before": 58030879,
+    "after": 58030879,
+    "difference": 0
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 100,
+    "mode": "code",
+    "before": 58996961,
+    "after": 58996961,
+    "difference": 0
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 100,
+    "mode": "object",
+    "before": 60728961,
+    "after": 60728961,
+    "difference": 0
+  }
+]

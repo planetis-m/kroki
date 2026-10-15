@@ -2,6 +2,7 @@
 # to each width; these cases check that every token reaches it intact.
 import std/[assertions, parseutils, random, strutils]
 import kroki
+import exception_adapter
 import helpers
 
 proc checkNumber(text: string) =

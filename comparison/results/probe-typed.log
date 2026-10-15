@@ -1,0 +1,5 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/build/probe-typed /tmp/kroki-error-code/comparison/probes/typed.nim
+exit: 0
+value cleanup 56
+value caught
+object caught

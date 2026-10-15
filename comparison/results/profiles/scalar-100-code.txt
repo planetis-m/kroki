@@ -1,0 +1,188 @@
+--------------------------------------------------------------------------------
+-- Metadata
+--------------------------------------------------------------------------------
+Invocation:       /usr/bin/cg_annotate --auto=no /tmp/kroki-error-code/comparison/results/cachegrind-scalar-100-code.out
+Command:          /tmp/kroki-error-code/comparison/build/code.exe scalar 100 2000
+Events recorded:  Ir Bc Bcm Bi Bim
+Events shown:     Ir Bc Bcm Bi Bim
+Event sort order: Ir Bc Bcm Bi Bim
+Threshold:        0.1%
+Annotation:       off
+
+--------------------------------------------------------------------------------
+-- Summary
+--------------------------------------------------------------------------------
+Ir________________ Bc______________ Bcm___________ Bi__________ Bim_________ 
+
+1,114,177 (100.0%) 169,845 (100.0%) 5,841 (100.0%) 798 (100.0%) 230 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+-- File:function summary
+--------------------------------------------------------------------------------
+  Ir____________________ Bc___________________ Bcm_________________ Bi________________ Bim_______________  file:function
+
+< 717,794 (64.4%, 64.4%) 94,890 (55.9%, 55.9%) 2,090 (35.8%, 35.8%)   1  (0.1%,  0.1%)   1  (0.4%,  0.4%)  /tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c:
+  404,000 (36.3%)        72,000 (42.4%)        2,009 (34.4%)          0                  0                   readInt_0_I2x53f01_wortufgvk1
+  137,626 (12.4%)         8,845  (5.2%)           51  (0.9%)          1  (0.1%)          1  (0.4%)           main_0_wortufgvk1
+   50,000  (4.5%)         4,000  (2.4%)            4  (0.1%)          0                  0                   decode_0_I3jpu4v_wortufgvk1
+   48,000  (4.3%)         4,000  (2.4%)            0                  0                  0                   consumeScalar_0_wortufgvk1
+   46,000  (4.1%)         2,000  (1.2%)            0                  0                  0                   fromJson_0_Irjrnu3_wortufgvk1
+   24,000  (2.2%)         4,000  (2.4%)            2  (0.0%)          0                  0                   parseLayer_0_Ir2i8q81_wortufgvk1
+    8,000  (0.7%)             0                    0                  0                  0                   readJson_3_I8023pb1_wortufgvk1
+
+< 142,469 (12.8%, 77.2%) 21,167 (12.5%, 68.3%)   356  (6.1%, 41.9%)   1  (0.1%,  0.3%)   1  (0.4%,  0.9%)  /tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c:
+   46,069  (4.1%)         6,009  (3.5%)           11  (0.2%)          0                  0                   equalStringsLong_0_sysvq0asl
+   24,015  (2.2%)         4,003  (2.4%)            3  (0.1%)          0                  0                   eqQ_22_sysvq0asl
+   18,240  (1.6%)         3,625  (2.1%)           58  (1.0%)          0                  0                   dollarQ_1_sysvq0asl
+   14,000  (1.3%)         2,000  (1.2%)            3  (0.1%)          0                  0                   equalStrings_0_sysvq0asl
+   13,421  (1.2%)         1,766  (1.0%)           18  (0.3%)          0                  0                   add_2_sysvq0asl
+   11,861  (1.1%)         1,452  (0.9%)           40  (0.7%)          0                  0                   ensureUniqueLong_0_sysvq0asl
+    6,804  (0.6%)         1,504  (0.9%)           17  (0.3%)          0                  0                   add_1_sysvq0asl
+    2,719  (0.2%)           242  (0.1%)           24  (0.4%)          0                  0                   getBigChunk_0_sysvq0asl
+    1,456  (0.1%)           168  (0.1%)           46  (0.8%)          0                  0                   rawAlloc_0_sysvq0asl
+
+<  70,032  (6.3%, 83.5%) 10,009  (5.9%, 74.2%)     6  (0.1%, 42.0%)   0  (0.0%,  0.3%)   0  (0.0%,  0.9%)  /tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c:
+   40,000  (3.6%)         8,000  (4.7%)            1  (0.0%)          0                  0                   finish_0_kro9gjfk71
+   30,000  (2.7%)         2,000  (1.2%)            0                  0                  0                   parseError_0_kro9gjfk71
+
+<  52,696  (4.7%, 88.2%)  7,772  (4.6%, 78.8%)   375  (6.4%, 48.4%)   0  (0.0%,  0.3%)   0  (0.0%,  0.9%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c:
+   35,014  (3.1%)         5,612  (3.3%)          323  (5.5%)          0                  0                   do_lookup_x
+   10,646  (1.0%)         1,309  (0.8%)           24  (0.4%)          0                  0                   _dl_lookup_symbol_x
+    7,036  (0.6%)           851  (0.5%)           28  (0.5%)          0                  0                   check_match
+
+<  24,177  (2.2%, 90.4%) 15,879  (9.3%, 88.1%)   232  (4.0%, 52.4%) 424 (53.1%, 53.4%)  23 (10.0%, 10.9%)  ???:
+   13,022  (1.2%)        12,993  (7.6%)           14  (0.2%)          0                  0                   __memset_avx2_unaligned_erms
+    7,133  (0.6%)         2,279  (1.3%)           73  (1.2%)          0                  0                   __memcpy_avx_unaligned_erms
+
+<  16,465  (1.5%, 91.9%)  3,980  (2.3%, 90.5%)   451  (7.7%, 60.1%)   0  (0.0%, 53.4%)   0  (0.0%, 10.9%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c:
+   16,268  (1.5%)         3,959  (2.3%)          442  (7.6%)          0                  0                   _dl_relocate_object_no_relro
+
+<  12,433  (1.1%, 93.0%)  2,716  (1.6%, 92.1%)   205  (3.5%, 63.6%)   0  (0.0%, 53.4%)   0  (0.0%, 10.9%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c:
+   11,629  (1.0%)         2,584  (1.5%)          160  (2.7%)          0                  0                   __GI___tunables_init
+
+<  10,740  (1.0%, 94.0%)  1,771  (1.0%, 93.1%)   156  (2.7%, 66.3%)   0  (0.0%, 53.4%)   0  (0.0%, 10.9%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-new-hash.h:_dl_lookup_symbol_x
+
+<   9,251  (0.8%, 94.8%)  1,048  (0.6%, 93.8%)   223  (3.8%, 70.1%)  68  (8.5%, 61.9%)  48 (20.9%, 31.7%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S:
+    9,194  (0.8%)         1,040  (0.6%)          221  (3.8%)         67  (8.4%)         47 (20.4%)           strcmp
+
+<   7,079  (0.6%, 95.4%)    960  (0.6%, 94.3%)   117  (2.0%, 72.1%)   0  (0.0%, 61.9%)   0  (0.0%, 31.7%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h:
+    7,034  (0.6%)           955  (0.6%)          114  (2.0%)          0                  0                   _dl_relocate_object_no_relro
+
+<   5,828  (0.5%, 95.9%)  1,370  (0.8%, 95.1%)   143  (2.4%, 74.5%)   0  (0.0%, 61.9%)   0  (0.0%, 31.7%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c:
+    5,756  (0.5%)         1,359  (0.8%)          139  (2.4%)          0                  0                   _dl_check_map_versions
+
+<   5,464  (0.5%, 96.4%)  1,219  (0.7%, 95.8%)    16  (0.3%, 74.8%) 214 (26.8%, 88.7%) 102 (44.3%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h:
+    5,435  (0.5%)         1,213  (0.7%)           15  (0.3%)        214 (26.8%)        102 (44.3%)           _dl_relocate_object_no_relro
+
+<   5,246  (0.5%, 96.9%)  1,212  (0.7%, 96.6%)   149  (2.6%, 77.4%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h:
+    4,275  (0.4%)         1,097  (0.6%)          107  (1.8%)          0                  0                   intel_check_word.constprop.0
+
+<   3,669  (0.3%, 97.2%)    717  (0.4%, 97.0%)   174  (3.0%, 80.3%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c:
+    1,855  (0.2%)           443  (0.3%)          119  (2.0%)          0                  0                   _dl_map_object_from_fd
+
+<   3,335  (0.3%, 97.5%)    667  (0.4%, 97.4%)    53  (0.9%, 81.3%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.h:__GI___tunables_init
+
+<   1,928  (0.2%, 97.7%)    276  (0.2%, 97.5%)    38  (0.7%, 81.9%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S:memset
+
+<   1,881  (0.2%, 97.9%)    445  (0.3%, 97.8%)    56  (1.0%, 82.9%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c:
+    1,273  (0.1%)           346  (0.2%)           34  (0.6%)          0                  0                   _dl_cache_libcmp
+
+<   1,860  (0.2%, 98.0%)    324  (0.2%, 98.0%)    38  (0.7%, 83.5%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../bits/stdlib-bsearch.h:intel_check_word.constprop.0
+
+<   1,581  (0.1%, 98.2%)    367  (0.2%, 98.2%)    78  (1.3%, 84.8%)   0  (0.0%, 88.7%)   0  (0.0%, 76.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c:
+    1,471  (0.1%)           367  (0.2%)           78  (1.3%)          0                  0                   _dl_map_object_deps
+
+<   1,565  (0.1%, 98.3%)    288  (0.2%, 98.4%)   118  (2.0%, 86.9%)  11  (1.4%, 90.1%)   7  (3.0%, 79.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c:
+    1,186  (0.1%)           231  (0.1%)           93  (1.6%)         11  (1.4%)          7  (3.0%)           dl_main
+
+<   1,129  (0.1%, 98.4%)    302  (0.2%, 98.5%)    68  (1.2%, 88.0%)   0  (0.0%, 90.1%)   0  (0.0%, 79.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/get-dynamic-info.h:_dl_map_object_from_fd
+
+--------------------------------------------------------------------------------
+-- Function:file summary
+--------------------------------------------------------------------------------
+  Ir____________________ Bc___________________ Bcm_________________ Bi________________ Bim_______________  function:file
+
+> 404,000 (36.3%, 36.3%) 72,000 (42.4%, 42.4%) 2,009 (34.4%, 34.4%)   0  (0.0%,  0.0%)   0  (0.0%,  0.0%)  readInt_0_I2x53f01_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+> 137,626 (12.4%, 48.6%)  8,845  (5.2%, 47.6%)    51  (0.9%, 35.3%)   1  (0.1%,  0.1%)   1  (0.4%,  0.4%)  main_0_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>  50,000  (4.5%, 53.1%)  4,000  (2.4%, 50.0%)     4  (0.1%, 35.3%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  decode_0_I3jpu4v_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>  48,000  (4.3%, 57.4%)  4,000  (2.4%, 52.3%)     0  (0.0%, 35.3%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  consumeScalar_0_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>  46,069  (4.1%, 61.5%)  6,009  (3.5%, 55.8%)    11  (0.2%, 35.5%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  equalStringsLong_0_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>  46,000  (4.1%, 65.7%)  2,000  (1.2%, 57.0%)     0  (0.0%, 35.5%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  fromJson_0_Irjrnu3_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>  40,000  (3.6%, 69.3%)  8,000  (4.7%, 61.7%)     1  (0.0%, 35.5%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  finish_0_kro9gjfk71:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+
+>  36,544  (3.3%, 72.5%)  5,726  (3.4%, 65.1%)   331  (5.7%, 41.2%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  do_lookup_x:
+   35,014  (3.1%)         5,612  (3.3%)          323  (5.5%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+
+>  30,000  (2.7%, 75.2%)  2,000  (1.2%, 66.3%)     0  (0.0%, 41.2%)   0  (0.0%,  0.1%)   0  (0.0%,  0.4%)  parseError_0_kro9gjfk71:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+
+>  29,125  (2.6%, 77.8%)  6,127  (3.6%, 69.9%)   571  (9.8%, 51.0%) 214 (26.8%, 26.9%) 102 (44.3%, 44.8%)  _dl_relocate_object_no_relro:
+   16,268  (1.5%)         3,959  (2.3%)          442  (7.6%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c
+    7,034  (0.6%)           955  (0.6%)          114  (2.0%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h
+    5,435  (0.5%)         1,213  (0.7%)           15  (0.3%)        214 (26.8%)        102 (44.3%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+
+>  24,015  (2.2%, 80.0%)  4,003  (2.4%, 72.2%)     3  (0.1%, 51.0%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  eqQ_22_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>  24,000  (2.2%, 82.2%)  4,000  (2.4%, 74.6%)     2  (0.0%, 51.1%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  parseLayer_0_Ir2i8q81_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>  21,386  (1.9%, 84.1%)  3,080  (1.8%, 76.4%)   180  (3.1%, 54.2%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  _dl_lookup_symbol_x:
+   10,740  (1.0%)         1,771  (1.0%)          156  (2.7%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-new-hash.h
+   10,646  (1.0%)         1,309  (0.8%)           24  (0.4%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+
+>  18,240  (1.6%, 85.7%)  3,625  (2.1%, 78.6%)    58  (1.0%, 55.1%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  dollarQ_1_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>  14,964  (1.3%, 87.1%)  3,251  (1.9%, 80.5%)   213  (3.6%, 58.8%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  __GI___tunables_init:
+   11,629  (1.0%)         2,584  (1.5%)          160  (2.7%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+    3,335  (0.3%)           667  (0.4%)           53  (0.9%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.h
+
+>  14,000  (1.3%, 88.3%)  2,000  (1.2%, 81.6%)     3  (0.1%, 58.8%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  equalStrings_0_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>  13,421  (1.2%, 89.5%)  1,766  (1.0%, 82.7%)    18  (0.3%, 59.2%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  add_2_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>  13,022  (1.2%, 90.7%) 12,993  (7.6%, 90.3%)    14  (0.2%, 59.4%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  __memset_avx2_unaligned_erms:???
+
+>  11,861  (1.1%, 91.8%)  1,452  (0.9%, 91.2%)    40  (0.7%, 60.1%)   0  (0.0%, 26.9%)   0  (0.0%, 44.8%)  ensureUniqueLong_0_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>   9,214  (0.8%, 92.6%)  1,044  (0.6%, 91.8%)   221  (3.8%, 63.9%)  67  (8.4%, 35.3%)  47 (20.4%, 65.2%)  strcmp:
+    9,194  (0.8%)         1,040  (0.6%)          221  (3.8%)         67  (8.4%)         47 (20.4%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S
+
+>   8,000  (0.7%, 93.3%)      0  (0.0%, 91.8%)     0  (0.0%, 63.9%)   0  (0.0%, 35.3%)   0  (0.0%, 65.2%)  readJson_3_I8023pb1_wortufgvk1:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+
+>   7,198  (0.6%, 93.9%)    866  (0.5%, 92.3%)    31  (0.5%, 64.4%)   0  (0.0%, 35.3%)   0  (0.0%, 65.2%)  check_match:
+    7,036  (0.6%)           851  (0.5%)           28  (0.5%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+
+>   7,133  (0.6%, 94.6%)  2,279  (1.3%, 93.7%)    73  (1.2%, 65.6%)   0  (0.0%, 35.3%)   0  (0.0%, 65.2%)  __memcpy_avx_unaligned_erms:???
+
+>   6,804  (0.6%, 95.2%)  1,504  (0.9%, 94.5%)    17  (0.3%, 65.9%)   0  (0.0%, 35.3%)   0  (0.0%, 65.2%)  add_1_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>   6,135  (0.6%, 95.7%)  1,421  (0.8%, 95.4%)   145  (2.5%, 68.4%)   0  (0.0%, 35.3%)   0  (0.0%, 65.2%)  intel_check_word.constprop.0:
+    4,275  (0.4%)         1,097  (0.6%)          107  (1.8%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+    1,860  (0.2%)           324  (0.2%)           38  (0.7%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../bits/stdlib-bsearch.h
+
+>   5,768  (0.5%, 96.3%)  1,359  (0.8%, 96.2%)   139  (2.4%, 70.8%)   4  (0.5%, 35.8%)   1  (0.4%, 65.7%)  _dl_check_map_versions:
+    5,756  (0.5%)         1,359  (0.8%)          139  (2.4%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c
+
+>   3,580  (0.3%, 96.6%)    837  (0.5%, 96.7%)   223  (3.8%, 74.6%)   0  (0.0%, 35.8%)   0  (0.0%, 65.7%)  _dl_map_object_from_fd:
+    1,855  (0.2%)           443  (0.3%)          119  (2.0%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+    1,129  (0.1%)           302  (0.2%)           68  (1.2%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/get-dynamic-info.h
+
+>   2,719  (0.2%, 96.8%)    242  (0.1%, 96.8%)    24  (0.4%, 75.0%)   0  (0.0%, 35.8%)   0  (0.0%, 65.7%)  getBigChunk_0_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>   1,978  (0.2%, 97.0%)    290  (0.2%, 97.0%)    44  (0.8%, 75.8%)   0  (0.0%, 35.8%)   0  (0.0%, 65.7%)  memset:
+    1,928  (0.2%)           276  (0.2%)           38  (0.7%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
+
+>   1,570  (0.1%, 97.1%)    329  (0.2%, 97.2%)   120  (2.1%, 77.8%)  11  (1.4%, 37.2%)   7  (3.0%, 68.7%)  dl_main:
+    1,186  (0.1%)           231  (0.1%)           93  (1.6%)         11  (1.4%)          7  (3.0%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+
+>   1,495  (0.1%, 97.3%)    368  (0.2%, 97.4%)    79  (1.4%, 79.2%)   4  (0.5%, 37.7%)   2  (0.9%, 69.6%)  _dl_map_object_deps:
+    1,471  (0.1%)           367  (0.2%)           78  (1.3%)          0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c
+
+>   1,456  (0.1%, 97.4%)    168  (0.1%, 97.5%)    46  (0.8%, 80.0%)   0  (0.0%, 37.7%)   0  (0.0%, 69.6%)  rawAlloc_0_sysvq0asl:/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+
+>   1,273  (0.1%, 97.5%)    346  (0.2%, 97.7%)    34  (0.6%, 80.6%)   0  (0.0%, 37.7%)   0  (0.0%, 69.6%)  _dl_cache_libcmp:/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+

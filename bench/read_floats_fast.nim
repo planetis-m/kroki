@@ -1,5 +1,4 @@
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -12,16 +11,14 @@ proc makePayload(): string =
     result.add "12.5"
   result.add ']'
 
-proc main() =
+proc main() {.raises: JsonErrorCode.} =
   let payload = makePayload()
   var checksum = 0.0
   for iteration in 0..<100:
-    case fromJson(payload, seq[float64])
-    of Ok(values):
-      check values.len == 1_000
-      checksum += values[iteration mod values.len]
-    of Err(_):
-      check false
+    let values = fromJson(payload, seq[float64])
+    check values.len == 1_000
+    checksum += values[iteration mod values.len]
   echo checksum
 
-main()
+try: main()
+except: check false

@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Instrument native allocator block events in a separate profiling build.
+
+No stdlib sources are changed. This only rewrites generated system C in that
+build's dedicated cache. Normal timing/Cachegrind builds use gcc directly.
+"""
+import os
+from pathlib import Path
+import re
+import sys
+
+header = Path(__file__).with_name('metrics.h')
+args = sys.argv[1:]
+for arg in args:
+    p = Path(arg)
+    if p.suffix != '.c' or not p.name.startswith('sys'):
+        continue
+    s = p.read_text()
+    if 'KROKI_ALLOCATION_METRICS' in s:
+        continue
+    declarations = '''/* KROKI_ALLOCATION_METRICS */
+#include <stdint.h>
+static __thread int64_t kroki_metrics[5];
+void kroki_reset_metrics(void) { for (int i=0;i<5;i++) kroki_metrics[i]=0; }
+int64_t kroki_get_metric(int64_t i) { return kroki_metrics[i]; }
+'''
+    found = set()
+    def instrument(m):
+        name, params = m[2], m[3]
+        kind = name.split('_')[0]
+        found.add(kind)
+        if kind == 'rawAlloc':
+            size = re.search(r'NI64 (\w+)\s*$', params)[1]
+            body = f' ++kroki_metrics[0]; kroki_metrics[2] += {size};'
+        else:
+            body = ' ++kroki_metrics[1];'
+        return m[0] + body
+    s = re.sub(r'^(void\* |void )((?:rawAlloc|rawDealloc)_0_sys\w+)\(([^\n]*)\)\{',
+               instrument, s, flags=re.M)
+    if found != {'rawAlloc','rawDealloc'}:
+        raise RuntimeError(f'allocator instrumentation missing functions: {found}')
+    p.write_text(declarations + s)
+os.execvp('gcc', ['gcc', '-include', str(header), *args])

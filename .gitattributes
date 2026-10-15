@@ -1,0 +1,2 @@
+# Preserve verbatim profiler/compiler output, including tool-owned whitespace.
+comparison/results/** -whitespace

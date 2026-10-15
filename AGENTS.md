@@ -1,5 +1,10 @@
 # kroki
 
+Experimental branch: the user explicitly authorized replacing the Result API
+with typed exceptions here. The API and error rules below describe the
+unchanged baseline; this branch follows README.md for those two sections.
+All other code, test, and measurement rules still apply.
+
 Typed JSON for Nimony. One file, `src/kroki.nim`, no dependencies beyond the
 Nimony stdlib. Decodes straight into Nim types and encodes straight into a
 string: no DOM, no token objects.

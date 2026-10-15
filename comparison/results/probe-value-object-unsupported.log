@@ -1,0 +1,12 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/build/probe-value-object-unsupported /tmp/kroki-error-code/comparison/probes/value-object-unsupported.nim
+exit: 1
+nifmake: command failed (exit code 1): gcc -c -Wno-attributes -Wno-stringop-overflow -O3 -I../../../../tmp/kroki-error-code/comparison/probes /tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.c -o /tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.o
+/tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.c: In function ‘valueParent_0_valn68dx01’:
+/tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.c:768:34: error: incompatible types when assigning to type ‘ErrorCode_0_sysvq0asl’ {aka ‘unsigned char’} from type ‘JsonErrorCode_0_valn68dx01’
+  768 |           X60QcanRaise_0.fld_0 = (JsonErrorCode_0_valn68dx01){
+      |                                  ^
+/tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.c: In function ‘X60Qini_0_valn68dx01’:
+/tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01/valn68dx01.c:1159:15: error: incompatible types when assigning to type ‘JsonErrorCode_0_valn68dx01’ from type ‘ErrorCode_0_sysvq0asl’ {aka ‘unsigned char’}
+ 1159 |         e_1 = X60Qcse_1;
+      |               ^~~~~~~~~
+FAILURE: /home/ageralis/Projects/nimony/bin/nifmake --base:/tmp/kroki-error-code/comparison/probes --rerun -j run --progress:50:100 /tmp/kroki-error-code/comparison/build/probe-value-object-unsupported/c/valn68dx01.final.build.nif

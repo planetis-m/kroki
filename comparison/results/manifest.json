@@ -1,0 +1,129 @@
+{
+  "baseline_commit": "90f5ada28939e512a4d572ba72e53352bd644426",
+  "nimony_commit": "5574918dc22ae47477575f5dd572358c793f72bf",
+  "nimony_version": "0.6.3 [linux; amd64]",
+  "gcc": "gcc (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)",
+  "uname": "Linux toolbx 7.2.9-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Sat Oct  3 19:59:55 UTC 2026 x86_64 GNU/Linux",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           42 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  14\nOn-line CPU(s) list:                     0-13\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 5 225H\nCPU family:                              6\nModel:                                   197\nThread(s) per core:                      1\nCore(s) per socket:                      14\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      57%\nCPU max MHz:                             4900.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                7372.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lass lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               448 KiB (12 instances)\nL1i cache:                               768 KiB (12 instances)\nL2 cache:                                22 MiB (7 instances)\nL3 cache:                                18 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-13\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "pinned_cpu": 0,
+  "memory_manager": "default atomicArc",
+  "allocator": "default native",
+  "date_utc": "2026-10-15T07:17:52Z",
+  "counter_iterations": 2000,
+  "commands": [
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/home/ageralis/Projects/kroki/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/baseline",
+      "--out:/tmp/kroki-error-code/comparison/build/baseline.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/home/ageralis/Projects/kroki/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/baseline-alloc",
+      "--out:/tmp/kroki-error-code/comparison/build/baseline-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-code/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/code",
+      "--out:/tmp/kroki-error-code/comparison/build/code.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "-d:codeExceptions",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-code/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/code-alloc",
+      "--out:/tmp/kroki-error-code/comparison/build/code-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:codeExceptions",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-object/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/object",
+      "--out:/tmp/kroki-error-code/comparison/build/object.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "-d:objectExceptions",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-object/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/build/object-alloc",
+      "--out:/tmp/kroki-error-code/comparison/build/object-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:objectExceptions",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ]
+  ],
+  "sources": {
+    "baseline": {
+      "path": "/home/ageralis/Projects/kroki",
+      "sha256": "c70a7077b424947f50b121deab0d6b6b4fa110ae62944d226b4ce151ab1f38e6",
+      "binary_bytes": 732040,
+      "stripped_bytes": 121592,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 116583\t    636\t  11104\t 128323\t  1f543\t/tmp/kroki-error-code/comparison/build/baseline.exe\n"
+    },
+    "code": {
+      "path": "/tmp/kroki-error-code",
+      "sha256": "5a892c61a5aa91979e02aaa13fa402bd14f4429335dc0ce20f1992d8f3dcaf33",
+      "binary_bytes": 753616,
+      "stripped_bytes": 129784,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 119431\t    636\t  11112\t 131179\t  2006b\t/tmp/kroki-error-code/comparison/build/code.exe\n"
+    },
+    "object": {
+      "path": "/tmp/kroki-error-object",
+      "sha256": "d19b385c47c00f399fe48e95924e28bd04b3e9b3af736d679472615276df9f58",
+      "binary_bytes": 793600,
+      "stripped_bytes": 133880,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 123039\t    636\t  11096\t 134771\t  20e73\t/tmp/kroki-error-code/comparison/build/object.exe\n"
+    }
+  },
+  "result_module_sha256": "d45d709eac9669faaf5a3f5fb1c32b507d90806e9ab4ecfccf17573c035d0421",
+  "nimony_local_result_patch": "diff --git a/lib/std/result.nim b/lib/std/result.nim\nindex 2c9c9d0d..684c6798 100644\n--- a/lib/std/result.nim\n+++ b/lib/std/result.nim\n@@ -39,11 +39,11 @@ type\n     of Err:\n       errVal: E\n \n-proc ok*[T, E](v: T): Result[T, E] =\n+proc ok*[T, E](v: sink T): Result[T, E] =\n   ## A success `Result` (the `Ok` case). `E` is inferred from the expected type.\n   result = Ok(okVal: v)\n \n-proc err*[T, E](e: E): Result[T, E] =\n+proc err*[T, E](e: sink E): Result[T, E] =\n   ## A failure `Result` (the `Err` case). `T` is inferred from the expected type.\n   result = Err(errVal: e)\n \n",
+  "measurement_notes": [
+    "Cachegrind uses release binaries with gcc -g -O3; no timing instrumentation.",
+    "Allocation-only binaries instrument rawAlloc/rawDealloc in generated system C before gcc optimization.",
+    "Timing data are batched amortized latency, not request-level tail latency."
+  ],
+  "baseline_tests": {
+    "command": "nimony c -r tests/tester.nim",
+    "configurations": 28,
+    "status": "passed; initial execution output is in the task transcript"
+  },
+  "variant_tests": {
+    "command": "nimony c -r tests/tester.nim",
+    "configurations_each": 36,
+    "code_log": "tests-code-final.log",
+    "object_log": "tests-object-final.log"
+  }
+}

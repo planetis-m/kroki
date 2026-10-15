@@ -1,5 +1,4 @@
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -12,15 +11,13 @@ proc makePayload(): string =
     result.add "{\"ordinaryField\":1,\"escaped\\u0046ield\":2,\"nested\":{\"name\":\"value\"}}"
   result.add ']'
 
-proc main() =
+proc main() {.raises: JsonErrorCode.} =
   let payload = makePayload()
   var checksum = 0
   for _ in 0..<100:
-    case fromJson(payload, CanonRawJson)
-    of Ok(value):
-      checksum += string(value).len
-    of Err(_):
-      check false
+    let value = fromJson(payload, CanonRawJson)
+    checksum += string(value).len
   echo checksum
 
-main()
+try: main()
+except: check false

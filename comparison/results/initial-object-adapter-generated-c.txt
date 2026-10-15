@@ -1,0 +1,50 @@
+Earlier unprotected prototype, generated C; retained for the observed return-without-value diagnostic.
+Result_0_Imqmy38_tde9lrcv21 checkedFromJson_0_Ii1c8p01_tde9lrcv21(string_0_sysvq0asl input_117, UnknownFieldPolicy_0_kro9gjfk71 unknownFields_110){
+  Result_0_Imqmy38_tde9lrcv21 result_81;
+  eQwasmovedQ_SX52esult0X49mqmy38_0_tde9lrcv21((&result_81));
+  {
+    {
+      X60Qt_0_IAtupleSX45rrorX43ode0sysvq0aslSX53ample0helxwbe741_tde9lrcv21 X60Qx_324 = fromJson_0_Imcfdhv1_tde9lrcv21(input_117, unknownFields_110);
+      if (X60Qx_324.fld_0){
+        eQdestroyQ_AtupleSX45rrorX43ode0sysvq0aslSX53ample0helxwbe741_0_tde9lrcv21((&X60Qx_324));
+        goto X60Qexlab_0;}
+      Sample_0_helxwbe741 X60Qtmp_16 = X60Qx_324.fld_1;
+      eQwasmovedQ_SX53ample0helxwbe741_0_helxwbe741((&X60Qx_324.fld_1));
+      Result_0_Imqmy38_tde9lrcv21 X60Qxc_62 = ok_0_Ifa1ecs_tde9lrcv21(X60Qtmp_16);
+      result_81 = X60Qxc_62;
+      eQdestroyQ_AtupleSX45rrorX43ode0sysvq0aslSX53ample0helxwbe741_0_tde9lrcv21((&X60Qx_324));}}
+  goto X60Qexend_1;
+  X60Qexlab_0: ;
+  {
+    {
+      X60Qt_0_IArefSX45xception0sysvq0asl_kro9gjfk71* X60Qerr_1 = eQdupQ_ArefSX45xception0sysvq0asl_0_tde9lrcv21(exc_0_sysvq0asl);
+      eQdestroyQ_ArefSX45xception0sysvq0asl_0_tde9lrcv21(exc_0_sysvq0asl);
+      exc_0_sysvq0asl = NIM_NIL;
+      NB8 X60Qxc_63;
+      Rtti_0_sysvq0asl* X60QvtableTemp_0;
+      if (((void*)X60Qerr_1) == NIM_NIL){
+        X60Qxc_63 = NIM_TRUE;}
+      else {
+        X60QvtableTemp_0 = (*X60Qerr_1).d_00.Q.vt_00;
+        NB8 X60Qxc_64;
+        if (IL64(2) < (*X60QvtableTemp_0).dl_0){
+          X60Qxc_64 = ((*X60QvtableTemp_0).dy_0[IL64(2)] == 1478503232ull);}
+        else {
+          X60Qxc_64 = NIM_FALSE;}
+        X60Qxc_63 = X60Qxc_64;}
+      if (X60Qxc_63){
+        {
+          X60Qt_0_IArefSX4asonX45xceptionX4fbj0kro9gjfk71_kro9gjfk71* e_0 = ((X60Qt_0_IArefSX4asonX45xceptionX4fbj0kro9gjfk71_kro9gjfk71*)X60Qerr_1);
+          eQdestroyQ_SX52esult0X49mqmy38_0_tde9lrcv21((&result_81));
+          Result_0_Imqmy38_tde9lrcv21 X60Qxc_65 = err_0_Ie0vvm41_tde9lrcv21((JsonError_0_kro9gjfk71){
+            .kind_0 = (*e_0).d_00.code_0, .pos_0 = (*e_0).d_00.pos_0}
+          );
+          result_81 = X60Qxc_65;}}
+      else {
+        {
+          eQdestroyQ_ArefSX45xception0sysvq0asl_0_tde9lrcv21(exc_0_sysvq0asl);
+          exc_0_sysvq0asl = X60Qerr_1;
+          return;}}
+      eQdestroyQ_ArefSX45xception0sysvq0asl_0_tde9lrcv21(X60Qerr_1);}}
+  X60Qexend_1: ;
+  return result_81;}

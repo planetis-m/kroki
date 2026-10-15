@@ -1,0 +1,16 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/build/probe-wide-code /tmp/kroki-error-code/comparison/probes/wide-code.nim
+exit: 1
+nifmake: command failed (exit code 1): gcc -c -Wno-attributes -Wno-stringop-overflow -O3 -I../../../../tmp/kroki-error-code/comparison/probes /tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c -o /tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.o
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c: In function ‘leaf_0_widehp2mi’:
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c:576:15: warning: unsigned conversion from ‘long long int’ to ‘ErrorCode_0_sysvq0asl’ {aka ‘unsigned char’} changes value from ‘300’ to ‘44’ [-Woverflow]
+  576 |   return IL64(300);
+      |               ^~~
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c:195:19: note: in definition of macro ‘IL64’
+  195 | #  define IL64(x) x##LL
+      |                   ^
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c: In function ‘main’:
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c:636:56: error: ‘X60QcanRaiseX60Qh_2’ undeclared (first use in this function)
+  636 |           write_2_syn1lfpjv(stdout_0_syn1lfpjv, ((NI64)X60QcanRaiseX60Qh_2));
+      |                                                        ^~~~~~~~~~~~~~~~~~~
+/tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi/widehp2mi.c:636:56: note: each undeclared identifier is reported only once for each function it appears in
+FAILURE: /home/ageralis/Projects/nimony/bin/nifmake --base:/tmp/kroki-error-code/comparison/probes --rerun -j run --progress:50:100 /tmp/kroki-error-code/comparison/build/probe-wide-code/c/widehp2mi.final.build.nif

@@ -1,0 +1,3 @@
+$ nimony c -r --ff -d:release --nimcache:/tmp/kroki-error-code/comparison/build/probe-typed-handler /tmp/kroki-error-code/comparison/probes/typed-handler.nim
+exit: 0
+true

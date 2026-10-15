@@ -1,0 +1,1345 @@
+desc: Files compared:   /tmp/kroki-error-code/comparison/results/cachegrind-record-late-10-baseline.out; /tmp/kroki-error-code/comparison/results/cachegrind-record-late-10-code.out
+cmd: /tmp/kroki-error-code/comparison/build/baseline.exe record-late 10 2000; /tmp/kroki-error-code/comparison/build/code.exe record-late 10 2000
+events: Ir Bc Bcm Bi Bim
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/cmdqs323n1.c
+fn=X60Qini_0_cmdqs323n1
+0 -3 -1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/comwsgwbr1.c
+fn=X60Qini_0_comwsgwbr1
+0 -3 -1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/decf3yauh1.c
+fn=parseFloat64_0_decf3yauh1
+0 -94000 -10000 -8 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/decf3yauh1.c
+fn=scanNumber_0_decf3yauh1
+0 -198000 -36000 -2012 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=X60Qini_0_kro9gjfk71
+0 -36 -10 -5 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=finish_0_kro9gjfk71
+0 -22000 -6200 -202 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=nextField_0_kro9gjfk71
+0 -1680000 -348000 -14038 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=parseError_0_kro9gjfk71
+0 -2000 -200 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=parseStringBody_0_kro9gjfk71
+0 -1888000 -440000 -10008 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=readBool_0_kro9gjfk71
+0 -62000 -14000 -2 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/kro9gjfk71.c
+fn=readJson_1_kro9gjfk71
+0 -596000 -80000 -8 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/mat7cnfv21.c
+fn=eQdestroy_1_Ittbaxj1_mat7cnfv21
+0 -10 -2 -2 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/mat7cnfv21.c
+fn=eQdup_1_Imfj8kj_mat7cnfv21
+0 -202 -39 -11 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/osalirkw71.c
+fn=X60Qini_0_osalirkw71
+0 -3 -1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/osc4bsu0d1.c
+fn=X60Qini_0_osc4bsu0d1
+0 -6 -2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/ospaexnw61.c
+fn=X60Qini_0_ospaexnw61
+0 -6 -2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/ossk30t39.c
+fn=X60Qini_0_ossk30t39
+0 -6 -2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/party5a2l1.c
+fn=X60Qini_0_party5a2l1
+0 -3 -1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/party5a2l1.c
+fn=rawParseInt_0_party5a2l1
+0 -288 -44 -13 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/res96y1dl.c
+fn=X60Qini_0_res96y1dl
+0 -3 -1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/str7j0ifg.c
+fn=dollarQ_0_str7j0ifg
+0 -277 -49 -22 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=X60Qini_0_syn1lfpjv
+0 -85 -14 -1 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=flushImpl_0_syn1lfpjv
+0 -44 -5 -1 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=flushStdStreams_0_syn1lfpjv
+0 -8 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=growUnsafeImpl_0_Iow8wmb1_syn1lfpjv
+0 -62 -7 -3 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=write_0_syn1lfpjv
+0 -106 -16 -6 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=write_2_syn1lfpjv
+0 -236 -34 -16 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/syn1lfpjv.c
+fn=write_7_syn1lfpjv
+0 -33 -5 -2 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=X60Qini_0_sysvq0asl
+0 -116 -33 -29 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=addChunkToMatrix_0_sysvq0asl
+0 -756 -63 -8 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=add_1_sysvq0asl
+0 -6804 -1504 -17 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=add_2_sysvq0asl
+0 -13437 -1768 -18 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=allocatedSize_0_sysvq0asl
+0 -48456 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=ampQ_0_sysvq0asl
+0 -252 -27 -12 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=beginStore_0_sysvq0asl
+0 -152000 -20000 -5999 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=destroyHeapStr_0_sysvq0asl
+0 -121350 -20625 -33 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=dollarQ_1_sysvq0asl
+0 -18268 -3625 -55 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=ensureUniqueLong_0_sysvq0asl
+0 -12003 -1471 -41 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=eqQ_22_sysvq0asl
+0 -15 -3 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=equalStringsLong_0_sysvq0asl
+0 -124074 -20011 -23 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=equalStrings_0_sysvq0asl
+0 -20000 -4000 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=getBigChunk_0_sysvq0asl
+0 -3007 -268 -29 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=init
+0 -3 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=llAlloc_0_sysvq0asl
+0 -36 -2 -1 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=newString_0_sysvq0asl
+0 -84 -22 -3 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=nimFlushStdStreams
+0 -1 0 0 -1 -1
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=prepareMutation_0_sysvq0asl
+0 -102 -34 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=rawAlloc_0_sysvq0asl
+0 -501469 -90162 -51 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=rawDealloc_0_sysvq0asl
+0 -180570 -24076 -59 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=realloc_0_sysvq0asl
+0 -192340 -12020 -2008 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=requestOsChunks_0_sysvq0asl
+0 -74 -8 -2 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=setLen_1_sysvq0asl
+0 -200000 -24000 -2 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=splitChunk2_0_sysvq0asl
+0 -1055 -102 -11 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/sysvq0asl.c
+fn=transitionToLong_0_sysvq0asl
+0 -200086 -12010 -8 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=consumeRecord_0_worfgu6tv.constprop.0
+0 -145600 -20200 -11 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=fromJson_0_Ixx5c5z_worfgu6tv
+0 -1058000 -153800 -6242 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=main
+0 -168 -45 -23 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=main_0_worfgu6tv
+0 -103403 -13243 -258 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=parseLayer_0_Iph5bnh1_worfgu6tv.constprop.0
+0 -36000 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=readInt_0_I2x53f01_worfgu6tv
+0 -178000 -30000 -5 0 0
+fl=/tmp/kroki-error-code/comparison/build/baseline/c/worfgu6tv/worfgu6tv.c
+fn=readObjectFields_0_I9hlp8l1_worfgu6tv
+0 -304000 -42000 -4004 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/cmdqs323n1.c
+fn=X60Qini_0_cmdqs323n1
+0 3 1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/comwsgwbr1.c
+fn=X60Qini_0_comwsgwbr1
+0 3 1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/decf3yauh1.c
+fn=parseFloat64_0_decf3yauh1
+0 94000 10000 2006 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/decf3yauh1.c
+fn=scanNumber_0_decf3yauh1
+0 198000 36000 2013 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=X60Qini_0_kro9gjfk71
+0 32 9 5 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=finish_0_kro9gjfk71
+0 23800 6200 204 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=nextField_0_kro9gjfk71
+0 1716000 348000 16042 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=parseError_0_kro9gjfk71
+0 3000 200 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=parseStringBody_0_kro9gjfk71
+0 1896000 440000 10012 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=readBool_0_kro9gjfk71
+0 66000 14000 2 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=readJson_1_kro9gjfk71
+0 592000 80000 7 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=readJson_2_kro9gjfk71
+0 8000 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/kro9gjfk71.c
+fn=readJson_4_kro9gjfk71
+0 72000 6000 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/mat7cnfv21.c
+fn=eQdestroy_1_Ittbaxj1_mat7cnfv21
+0 10 2 2 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/mat7cnfv21.c
+fn=eQdup_1_Imfj8kj_mat7cnfv21
+0 201 39 11 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/osalirkw71.c
+fn=X60Qini_0_osalirkw71
+0 3 1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/osc4bsu0d1.c
+fn=X60Qini_0_osc4bsu0d1
+0 6 2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/ospaexnw61.c
+fn=X60Qini_0_ospaexnw61
+0 6 2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/ossk30t39.c
+fn=X60Qini_0_ossk30t39
+0 6 2 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/party5a2l1.c
+fn=X60Qini_0_party5a2l1
+0 3 1 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/party5a2l1.c
+fn=rawParseInt_0_party5a2l1
+0 288 44 13 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/str7j0ifg.c
+fn=dollarQ_0_str7j0ifg
+0 277 49 18 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=X60Qini_0_syn1lfpjv
+0 85 14 1 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=flushImpl_0_syn1lfpjv
+0 44 5 1 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=flushStdStreams_0_syn1lfpjv
+0 8 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=growUnsafeImpl_0_Iow8wmb1_syn1lfpjv
+0 62 7 3 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=write_0_syn1lfpjv
+0 106 16 8 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=write_2_syn1lfpjv
+0 236 34 16 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/syn1lfpjv.c
+fn=write_7_syn1lfpjv
+0 33 5 2 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=X60Qini_0_sysvq0asl
+0 113 32 27 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=addChunkToMatrix_0_sysvq0asl
+0 756 63 8 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=add_1_sysvq0asl
+0 6804 1504 17 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=add_2_sysvq0asl
+0 13437 1768 18 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=allocatedSize_0_sysvq0asl
+0 48456 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=ampQ_0_sysvq0asl
+0 252 27 12 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=beginStore_0_sysvq0asl
+0 152000 20000 4001 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=destroyHeapStr_0_sysvq0asl
+0 121350 20625 32 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=dollarQ_1_sysvq0asl
+0 18268 3625 57 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=ensureUniqueLong_0_sysvq0asl
+0 12003 1471 42 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=eqQ_22_sysvq0asl
+0 15 3 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=equalStringsLong_0_sysvq0asl
+0 124074 20011 20 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=equalStrings_0_sysvq0asl
+0 20000 4000 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=getBigChunk_0_sysvq0asl
+0 3007 268 24 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=init
+0 3 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=llAlloc_0_sysvq0asl
+0 36 2 1 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=newString_0_sysvq0asl
+0 84 22 3 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=nimFlushStdStreams
+0 1 0 0 1 1
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=prepareMutation_0_sysvq0asl
+0 102 34 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=rawAlloc_0_sysvq0asl
+0 501514 90169 56 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=rawDealloc_0_sysvq0asl
+0 180600 24080 60 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=realloc_0_sysvq0asl
+0 192340 12020 2008 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=requestOsChunks_0_sysvq0asl
+0 74 8 2 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=setLen_1_sysvq0asl
+0 200000 24000 2 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=splitChunk2_0_sysvq0asl
+0 1055 102 11 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/sysvq0asl.c
+fn=transitionToLong_0_sysvq0asl
+0 200086 12010 7 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=consumeRecord_0_wortufgvk1.constprop.0
+0 142600 20400 10 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=decode_0_I1i03ab1_wortufgvk1
+0 80400 4000 4 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=eQdestroyQ_SmainX60env0wortufgvk1_0_wortufgvk1
+0 1 0 0 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=fromJson_0_I5xl152_wortufgvk1
+0 113400 5800 7 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=main
+0 167 45 24 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=main_0_wortufgvk1
+0 112626 13245 255 1 1
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=parseLayer_0_Iltwlv4_wortufgvk1.constprop.0
+0 84000 2400 4 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=readInt_0_I2x53f01_wortufgvk1
+0 180000 30000 7 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=readJson_11_Iui2mvq_wortufgvk1
+0 600000 98000 2017 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=readJson_17_In7qsmc_wortufgvk1
+0 426000 78000 6019 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=readJson_17_Iqjgov21_wortufgvk1
+0 286000 48000 4010 0 0
+fl=/tmp/kroki-error-code/comparison/build/code/c/wortufgvk1/wortufgvk1.c
+fn=readJson_3_I8023pb1_wortufgvk1
+0 8000 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../bits/stdlib-bsearch.h
+fn=intel_check_word.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_add_to_slotinfo
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_allocate_tls_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_allocate_tls_storage
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_assign_tls_modid
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_count_modids
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_determine_tlsoffset
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_tls_initial_modid_limit_setup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=_dl_tls_static_surplus_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../elf/dl-tls.c
+fn=allocate_dtv
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/list.h
+fn=__tls_init_tp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=__minimal_calloc
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_allocate_tls_storage
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_check_map_versions
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_find_object_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_important_hwcaps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_init_paths
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_map_object_deps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=_dl_new_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=allocate_dtv
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/rtld-malloc.h
+fn=init_tls
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/scratch_buffer.h
+fn=_dl_map_object_deps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/stackinfo.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../include/stackinfo.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../misc/sbrk.c
+fn=sbrk
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-cache.h
+fn=_dl_load_cache_lookup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-cache.h
+fn=search_cache
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-call_tls_init_tp.h
+fn=init_tls
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-debug.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-hash.h
+fn=__rtld_malloc_init_real
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-new-hash.h
+fn=_dl_lookup_symbol_x
+0 0 0 1 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-protected.h
+fn=do_lookup_x
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=_dl_lookup_map
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=_dl_new_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=_dl_relocate_object_no_relro
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=_dl_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=check_match
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/ldsodefs.h
+fn=do_lookup_x
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/nptl/dl-mutex.c
+fn=__rtld_mutex_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/nptl/dl-tls_init_tp.c
+fn=__tls_init_tp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/nptl/dl-tls_init_tp.c
+fn=__tls_pre_init_tp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/nptl/dl-tls_init_tp.c
+fn=rtld_mutex_dummy
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/posix/dl-fileid.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/brk.c
+fn=brk
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/brk_call.h
+fn=brk
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-extra_tls.h
+fn=_dl_determine_tlsoffset
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-osinfo.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-parse_auxv.h
+fn=_dl_sysdep_parse_arguments
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-sysdep.c
+fn=_dl_sysdep_parse_arguments
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-sysdep.c
+fn=_dl_sysdep_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-sysdep.c
+fn=_dl_sysdep_start_cleanup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-vdso-setup.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/dl-vdso.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/rseq-internal.h
+fn=__tls_init_tp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/x86/dl-hwcap2.h
+fn=update_active.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/unix/sysv/linux/x86/dl-minsigstacksize.h
+fn=get_common_indices.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/cpu-features.c
+fn=get_common_indices.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/cpu-features.c
+fn=init_cpu_features.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/cpu-features.c
+fn=update_active.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+fn=get_common_cache_info.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+fn=handle_intel.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+fn=init_cpu_features.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+fn=intel_check_word.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-get-cpu-features.c
+fn=__x86_cpu_features
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-get-cpu-features.c
+fn=_dl_x86_init_cpu_features
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-prop.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-prop.h
+fn=_dl_process_pt_gnu_property
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-prop.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/get-isa-level.h
+fn=_dl_hwcaps_subdirs_active
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/get-isa-level.h
+fn=update_active.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-cet.c
+fn=_dl_cet_check
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-cet.c
+fn=_dl_cet_setup_features
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-cet.c
+fn=dl_cet_check
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-hwcaps-subdirs.c
+fn=_dl_hwcaps_subdirs_active
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-irel.h
+fn=_dl_fixup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+fn=_dl_fixup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+fn=_dl_relocate_object_no_relro
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+fn=_dl_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+fn=_dl_sysdep_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-runtime.h
+fn=_dl_fixup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-trampoline.h
+fn=_dl_runtime_resolve_xsave
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-find_object.h
+fn=_dl_find_object_from_map
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-hwcaps.h
+fn=_dl_important_hwcaps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-hwcaps.h
+fn=copy_hwcaps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-load.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-main.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-map-segments.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-sym-post.h
+fn=lookup_malloc_symbol
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./dl-tls_block_align.h
+fn=_dl_allocate_tls_storage
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./get-dynamic-info.h
+fn=_dl_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./get-dynamic-info.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/./setup-vdso.h
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-audit.c
+fn=_dl_audit_activity_map
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-audit.c
+fn=_dl_audit_activity_nsid
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-audit.c
+fn=_dl_audit_objclose
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-audit.c
+fn=_dl_audit_objopen
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-audit.c
+fn=_dl_audit_preinit
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+fn=_dl_cache_libcmp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+fn=_dl_load_cache_lookup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+fn=_dl_unload_cache
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+fn=search_cache
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-call-libc-early-init.c
+fn=_dl_call_libc_early_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-call_fini.c
+fn=_dl_call_fini
+0 0 0 2 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-catch.c
+fn=_dl_catch_error
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-catch.c
+fn=_dl_catch_exception
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-catch.c
+fn=_dl_receive_error
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-debug.c
+fn=_dl_debug_change_state
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-debug.c
+fn=_dl_debug_initialize
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-debug.c
+fn=_dl_debug_post_relocate
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-debug.c
+fn=_dl_debug_update
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-debug_state.c
+fn=_dl_debug_state
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c
+fn=_dl_map_object_deps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c
+fn=openaux
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-environ.c
+fn=_dl_next_ld_env_entry
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-execstack-tunable.c
+fn=_dl_handle_execstack_tunable
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-find_object.c
+fn=_dl_find_object_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-find_object.c
+fn=_dlfo_process_initial
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-find_object.c
+fn=_dlfo_sort_mappings
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-fini.c
+fn=_dl_fini
+0 0 0 2 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-hwcaps.c
+fn=_dl_important_hwcaps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-hwcaps.c
+fn=copy_hwcaps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-hwcaps_split.c
+fn=_dl_hwcaps_contains
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-hwcaps_split.c
+fn=_dl_hwcaps_split
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-hwcaps_split.c
+fn=_dl_hwcaps_split_masked
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-init.c
+fn=_dl_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-init.c
+fn=call_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_dst_count
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_init_paths
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_lookup_map
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_map_new_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_map_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_notify_new_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=_dl_process_pt_gnu_property
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=cache_rpath
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=expand_dynamic_string_token
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+fn=open_verify.constprop.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup-direct.c
+fn=_dl_lookup_direct
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup-direct.c
+fn=check_match
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+fn=_dl_lookup_symbol_x
+0 0 0 1 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+fn=check_match
+0 0 0 -1 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+fn=do_lookup_x
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-minimal-malloc.c
+fn=__minimal_calloc
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-minimal-malloc.c
+fn=__minimal_malloc
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-minimal.c
+fn=__rtld_malloc_init_real
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-minimal.c
+fn=__rtld_malloc_init_stubs
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-minimal.c
+fn=lookup_malloc_symbol
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-misc.c
+fn=_dl_name_match_p
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-misc.c
+fn=_dl_sysdep_read_whole_file
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-object.c
+fn=_dl_add_to_namespace_list
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-object.c
+fn=_dl_new_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c
+fn=_dl_protect_relro
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c
+fn=_dl_relocate_object
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c
+fn=_dl_relocate_object_no_relro
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-runtime.c
+fn=_dl_fixup
+0 0 0 2 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-setup_hash.c
+fn=_dl_setup_hash
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-sort-maps.c
+fn=_dl_sort_maps
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-sort-maps.c
+fn=_dl_sort_maps_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-sort-maps.c
+fn=dfs_traversal.part.0
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+fn=__GI___tunable_set_val
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+fn=__GI___tunables_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+fn=__tunable_get_val
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+fn=do_tunable_update_val
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.h
+fn=__GI___tunables_init
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c
+fn=_dl_check_all_versions
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c
+fn=_dl_check_map_versions
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h
+fn=_dl_relocate_object_no_relro
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h
+fn=_dl_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/get-dynamic-info.h
+fn=_dl_map_object_from_fd
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=_dl_start
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=dl_main
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=do_preload
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=handle_preload_list
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=init_tls
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=map_doit
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+fn=version_check_doit
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/access.c
+fn=access
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/close_nocancel.c
+fn=__GI___close_nocancel
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/fstat64.c
+fn=fstat
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/open64_nocancel.c
+fn=__open_nocancel
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/pread64_nocancel.c
+fn=__pread64_nocancel
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/io/../sysdeps/unix/sysv/linux/read_nocancel.c
+fn=__read_nocancel
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/malloc/scratch_buffer_set_array_size.c
+fn=__libc_scratch_buffer_set_array_size
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/misc/../sysdeps/unix/syscall-template.S
+fn=mprotect
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/misc/../sysdeps/unix/syscall-template.S
+fn=munmap
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/misc/../sysdeps/unix/sysv/linux/mmap64.c
+fn=mmap
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/misc/../sysdeps/unix/sysv/linux/setvmaname.c
+fn=__is_decorate_maps_enabled
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/misc/../sysdeps/unix/sysv/linux/setvmaname.c
+fn=__set_vma_name
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/setjmp/../sysdeps/x86_64/setjmp.S
+fn=__sigsetjmp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../include/rtld-malloc.h
+fn=strdup
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../string/strcspn.c
+fn=strcspn
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memcmp-sse2.S
+fn=bcmp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
+fn=memset
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strchr-sse2.S
+fn=index
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S
+fn=strcmp
+0 0 0 -2 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S
+fn=strncmp
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strlen-sse2.S
+fn=strlen
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S
+fn=memcpy
+0 0 0 -1 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S
+fn=mempcpy
+0 0 0 0 0 0
+fl=/usr/src/debug/glibc-2.43-9.fc44.x86_64/string/strdup.c
+fn=strdup
+0 0 0 0 0 0
+fl=???
+fn=(below main)
+0 0 0 0 0 0
+fl=???
+fn=???
+0 0 0 -1 0 0
+fl=???
+fn=_Exit
+0 0 0 0 0 0
+fl=???
+fn=_IO_cleanup
+0 0 0 1 0 0
+fl=???
+fn=_IO_flush_all
+0 0 0 0 0 0
+fl=???
+fn=_IO_stdfiles_init
+0 0 0 0 0 0
+fl=???
+fn=__acos_finite
+0 0 0 0 0 0
+fl=???
+fn=__asin_finite
+0 0 0 0 0 0
+fl=???
+fn=__atan2_finite
+0 0 0 0 0 0
+fl=???
+fn=__atanh_finite
+0 0 0 0 0 0
+fl=???
+fn=__call_tls_dtors
+0 0 0 0 0 0
+fl=???
+fn=__ctype_init
+0 0 0 0 0 0
+fl=???
+fn=__cxa_atexit
+0 0 0 0 0 0
+fl=???
+fn=__cxa_finalize
+0 0 0 0 0 0
+fl=???
+fn=__exp_finite
+0 0 0 0 0 0
+fl=???
+fn=__getrandom_early_init
+0 0 0 0 0 0
+fl=???
+fn=__init_misc
+0 0 0 0 0 0
+fl=???
+fn=__internal_atexit
+0 0 0 0 0 0
+fl=???
+fn=__internal_syscall_cancel
+0 0 0 0 0 0
+fl=???
+fn=__libc_cleanup_pop_restore
+0 0 0 0 0 0
+fl=???
+fn=__libc_cleanup_push_defer
+0 0 0 -1 0 0
+fl=???
+fn=__libc_early_init
+0 0 0 0 0 0
+fl=???
+fn=__libc_start_main@@GLIBC_2.34
+0 0 0 0 0 0
+fl=???
+fn=__log_finite
+0 0 0 0 0 0
+fl=???
+fn=__memcmp_avx2_movbe
+0 0 0 0 0 0
+fl=???
+fn=__memcpy_avx_unaligned_erms
+0 0 0 -1996 0 0
+fl=???
+fn=__memcpy_chk
+0 0 0 0 0 0
+fl=???
+fn=__memmove_chk
+0 0 0 0 0 0
+fl=???
+fn=__mempcpy_chk
+0 0 0 0 0 0
+fl=???
+fn=__memset_avx2_unaligned_erms
+0 0 0 0 0 0
+fl=???
+fn=__memset_chk
+0 0 0 0 0 0
+fl=???
+fn=__new_exitfn
+0 0 0 0 0 0
+fl=???
+fn=__popcountdi2
+0 0 0 0 0 0
+fl=???
+fn=__pow_finite
+0 0 0 0 0 0
+fl=???
+fn=__pthread_mutex_unlock_usercnt
+0 0 0 0 0 0
+fl=???
+fn=__pthread_tunables_init
+0 0 0 0 0 0
+fl=???
+fn=__ptmalloc_init
+0 0 0 0 0 0
+fl=???
+fn=__run_exit_handlers
+0 0 0 0 0 0
+fl=???
+fn=__sigjmp_save
+0 0 0 0 0 0
+fl=???
+fn=__sigsetjmp
+0 0 0 0 0 0
+fl=???
+fn=__sinh_finite
+0 0 0 0 0 0
+fl=???
+fn=__strlen_avx2
+0 0 0 0 0 0
+fl=???
+fn=__strrchr_avx2
+0 -5 -1 1 0 0
+fl=???
+fn=__syscall_cancel
+0 0 0 0 0 0
+fl=???
+fn=__unregister_atfork
+0 0 0 -2 0 0
+fl=???
+fn=__x86_cacheinfo
+0 0 0 0 0 0
+fl=???
+fn=_init_first
+0 0 0 0 0 0
+fl=???
+fn=_setjmp
+0 0 0 0 0 0
+fl=???
+fn=atan
+0 0 0 0 0 0
+fl=???
+fn=bcmp
+0 0 0 0 0 0
+fl=???
+fn=ceil
+0 0 0 0 0 0
+fl=???
+fn=ceilf
+0 0 0 0 0 0
+fl=???
+fn=check_stdfiles_vtables
+0 0 0 0 0 0
+fl=???
+fn=cos
+0 0 0 0 0 0
+fl=???
+fn=cosf
+0 0 0 0 0 0
+fl=???
+fn=exit
+0 0 0 0 0 0
+fl=???
+fn=exp2f
+0 0 0 0 0 0
+fl=???
+fn=expf
+0 0 0 0 0 0
+fl=???
+fn=expm1
+0 0 0 0 0 0
+fl=???
+fn=floor
+0 0 0 0 0 0
+fl=???
+fn=floorf
+0 0 0 0 0 0
+fl=???
+fn=fma
+0 0 0 0 0 0
+fl=???
+fn=fmaf
+0 0 0 0 0 0
+fl=???
+fn=getrlimit
+0 0 0 0 0 0
+fl=???
+fn=index
+0 0 0 0 0 0
+fl=???
+fn=log2
+0 0 0 0 0 0
+fl=???
+fn=log2f
+0 0 0 0 0 0
+fl=???
+fn=logf
+0 0 0 0 0 0
+fl=???
+fn=memchr
+0 0 0 0 0 0
+fl=???
+fn=memcpy@@GLIBC_2.14
+0 0 0 0 0 0
+fl=???
+fn=memmove
+0 0 0 0 0 0
+fl=???
+fn=mempcpy
+0 0 0 0 0 0
+fl=???
+fn=memrchr
+0 0 0 0 0 0
+fl=???
+fn=memset
+0 0 0 0 0 0
+fl=???
+fn=mmap
+0 0 0 0 0 0
+fl=???
+fn=powf
+0 0 0 0 0 0
+fl=???
+fn=pthread_mutex_lock@@GLIBC_2.2.5
+0 0 0 1 0 0
+fl=???
+fn=pthread_mutex_unlock@@GLIBC_2.2.5
+0 0 0 0 0 0
+fl=???
+fn=rindex
+0 0 0 0 0 0
+fl=???
+fn=roundeven
+0 0 0 0 0 0
+fl=???
+fn=roundevenf
+0 0 0 0 0 0
+fl=???
+fn=sin
+0 0 0 0 0 0
+fl=???
+fn=sincos
+0 0 0 0 0 0
+fl=???
+fn=sincosf
+0 0 0 0 0 0
+fl=???
+fn=sinf
+0 0 0 0 0 0
+fl=???
+fn=stpcpy
+0 0 0 0 0 0
+fl=???
+fn=stpncpy
+0 0 0 0 0 0
+fl=???
+fn=strcasecmp
+0 0 0 0 0 0
+fl=???
+fn=strcasecmp_l
+0 0 0 0 0 0
+fl=???
+fn=strcat
+0 0 0 0 0 0
+fl=???
+fn=strchrnul
+0 0 0 0 0 0
+fl=???
+fn=strcmp
+0 0 0 0 0 0
+fl=???
+fn=strcpy
+0 0 0 0 0 0
+fl=???
+fn=strcspn
+0 0 0 0 0 0
+fl=???
+fn=strlen
+0 0 0 0 0 0
+fl=???
+fn=strncasecmp
+0 0 0 0 0 0
+fl=???
+fn=strncasecmp_l
+0 0 0 0 0 0
+fl=???
+fn=strncmp
+0 0 0 0 0 0
+fl=???
+fn=strncpy
+0 0 0 0 0 0
+fl=???
+fn=strnlen
+0 0 0 0 0 0
+fl=???
+fn=strpbrk
+0 0 0 0 0 0
+fl=???
+fn=strspn
+0 0 0 0 0 0
+fl=???
+fn=tan
+0 0 0 0 0 0
+fl=???
+fn=trunc
+0 0 0 0 0 0
+fl=???
+fn=truncf
+0 0 0 0 0 0
+fl=???
+fn=wcpncpy
+0 0 0 0 0 0
+fl=???
+fn=wcscat
+0 0 0 0 0 0
+fl=???
+fn=wcschr
+0 0 0 0 0 0
+fl=???
+fn=wcscmp
+0 0 0 0 0 0
+fl=???
+fn=wcscpy
+0 0 0 0 0 0
+fl=???
+fn=wcslen
+0 0 0 0 0 0
+fl=???
+fn=wcsncpy
+0 0 0 0 0 0
+fl=???
+fn=wcsnlen
+0 0 0 0 0 0
+fl=???
+fn=wmemchr
+0 0 0 0 0 0
+fl=???
+fn=wmemcmp
+0 0 0 0 0 0
+fl=???
+fn=wmemset
+0 0 0 0 0 0
+fl=???
+fn=write
+0 0 0 0 0 0
+summary: 334882 46609 1826 1 1

@@ -1,254 +1,108 @@
-<!-- The code blocks below are mirrored by hand in tests/treadme.nim; keep the
-     type definitions and operations identical. -->
+<!-- Examples are mirrored in tests/treadme.nim. -->
+# kroki: code-only exceptions experiment
 
-# kroki
+Typed JSON for Nimony. This isolated branch compares `JsonErrorCode` exceptions
+with the unchanged Result API at commit `90f5ada` and the other experimental
+branch. See [the comparison report](comparison/REPORT.md) for measurements,
+compiler limitations, and the recommendation. Nothing has been merged.
 
-Typed JSON for Nimony: decode straight into your types, encode straight into a
-string, without building a JSON DOM or scalar token objects.
-
-## Why try it?
-
-- **Direct typed mapping.** Objects, tuples, sequences, arrays, options, sets,
-  tables, enums, and references map to their natural types.
-- **A deliberately small API.** Most code only needs `fromJson` and `toJson`;
-  custom formats use ordinary `readJson` and `writeJson` overloads.
-- **Low overhead.** The parser borrows ordinary object keys from the input and
-  writes into the final output buffer.
-- **Strict where it matters.** kroki rejects malformed structure, broken Unicode
-  escapes, integer overflow, type mismatches, and trailing data.
-- **No exceptions.** `fromJson` and `toJson` return a `Result` holding either
-  the value or the first error and the byte where it was found.
-
-## Requirements
-
-Nimony 0.6.3 or later, plus the `sink` change to `ok`/`err` in `std/result`
-(a pull request pending upstream). The library is a single file with no
-dependencies beyond the Nimony stdlib.
-
-## Install
-
-Put `src` on your Nimony search path (for example with a `nimony.paths` file
-containing the path to `src`) and `import kroki`.
+`fromJson` returns the requested value and `toJson` returns a string. Both
+are declared `{.raises: JsonErrorCode.}`; there is no `std/result` import in the
+library. Syntax validation, byte offsets, raw bytes, unknown-field policies,
+and supported mappings match the baseline.
 
 ## Quick start
 
 ```nim
-import std/[result, syncio]
+import std/syncio
 import kroki
 
-type
-  Person = object
-    name: string
-    age: int
-    active: bool
+type Person = object
+  name: string
+  age: int
+  active: bool
 
-case fromJson("""{"name":"Ada","age":37,"active":true}""", Person)
-of Ok(person):
+proc main() {.raises: JsonErrorCode.} =
+  let person = fromJson("""{"name":"Ada","age":37,"active":true}""", Person)
   echo person.name
-  echo toJson(person).get("")
-of Err(e):
-  echo $e
-# Ada
-# {"name":"Ada","age":37,"active":true}
+  echo toJson(person)
+
+try: main()
+except JsonErrorCode as e: echo $lastJsonError
+except: echo "unexpected exception type"
 ```
 
-A failed decode reports the first error: `e.kind` says what went wrong,
-`e.pos` is the byte offset into the input, and `$e` spells it out as
-`JSON at byte 12: expected colon`. `toJson` fails the same way for values
-JSON cannot represent, such as NaN, reporting the output byte instead.
+`JsonErrorCode` aliases `JsonErrorKind`. Catch the enum and immediately copy
+`lastJsonError` if you need its `kind` and byte `pos`. This thread-local slot
+is overwritten by the next failure on the same thread; it is a workaround
+for a compiler bug with plain object exception values. `$lastJsonError`
+formats the same descriptive message as the baseline. Text is created on demand.
 
-Object fields are matched by name. Unknown fields are skipped by default, which
-makes readers tolerant of additive API changes. Ask for an exact shape when you
-need one:
+## Recover after bad JSON Lines
+
+An exception escaping an iterator stops iteration. To preserve recovery, this
+branch requires a non-raising per-line error handler and yields valid values:
 
 ```nim
-let compatible = fromJson(payload, Person)
-let exact = fromJson(payload, Person, unknownFields = ufReject)
+var ids: seq[int] = @[]
+var failures: seq[int] = @[]
+let onError = proc(e: JsonErrorCode) {.closure.} =
+  failures.add lastJsonError.pos
+for id in jsonLines[int]("1\nx\n2", onError):
+  ids.add id
+# ids == @[1, 2]; failures == @[2]
 ```
 
-Both modes still validate known values and malformed JSON.
+The handler runs in line order. Offsets refer to the complete input. Exceptions
+from the consumer's loop body are outside the iterator's decode handler.
 
-## Read JSON Lines
+## Custom readers and writers
 
-`jsonLines` decodes one value per line. Every line gets its own result, so a
-malformed line does not stop the rest; empty lines are skipped:
-
-```nim
-import std/[result, syncio]
-import kroki
-
-type
-  Event = object
-    id: int
-    name: string
-
-for line in jsonLines[Event]("{\"id\":1,\"name\":\"opened\"}\n{\"id\":2,\"name\":\"closed\"}\n"):
-  case line
-  of Ok(event): echo event.id, ": ", event.name
-  of Err(e): echo $e
-```
-
-Error positions count from the start of the whole input, not the line.
-
-## Keep JSON you do not want to model
-
-Use `RawJson` for an embedded value whose schema belongs to another system.
-kroki validates and captures the consumed representation without parsing and
-reserializing it:
+Use the same `readJson` / `writeJson` overloads and parser/writer operations as
+the baseline. Add the typed effect and `noinline` to custom overloads:
 
 ```nim
-import kroki
+type Page = object
+  number: int
+  status: string
 
-type
-  Tool = object
-    name: string
-    schema: RawJson
-
-let tool = fromJson(
-  """{"name":"search","schema": { "type": "object" }}""", Tool).get(Tool())
-
-echo $tool.schema        # { "type": "object" }
-echo toJson(tool).get("") # {"name":"search","schema":{ "type": "object" }}
-```
-
-`CanonRawJson` instead re-emits a whitespace-free representation and decodes
-string escapes. It preserves object field order; it does not sort keys.
-
-Values parsed into `RawJson` are validated. Manually constructing a `RawJson`
-marks its bytes as trusted, so only do that with a complete valid JSON value.
-
-## Custom JSON shapes
-
-Customization is normal overload resolution. This type accepts either a JSON
-string or an array of strings and writes the same shape back:
-
-```nim
-import kroki
-
-type
-  ContentKind = enum
-    text, parts
-
-  Content = object
-    case kind: ContentKind
-    of text:
-      body: string
-    of parts:
-      items: seq[string]
-
-proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
-  case p.kind
-  of jkString:
-    dst = Content(kind: text)
-    readJson(dst.body, p, unknownFields)
-  of jkArray:
-    dst = Content(kind: parts)
-    readJson(dst.items, p, unknownFields)
-  else:
-    p.parseError()
-
-proc writeJson(w: var JsonWriter; value: Content) =
-  case value.kind
-  of text:
-    writeJson(w, value.body)
-  of parts:
-    writeJson(w, value.items)
-
-let content = fromJson("[\"first\",\"second\"]", Content).get(Content())
-echo toJson(content).get("") # ["first","second"]
-```
-
-Custom object readers use one iterator over borrowed `openArray[char]` keys.
-Compare keys directly without allocating, and handle unknown values according
-to the supplied policy. `parseError` records a failure, by default
-`jeInvalid`; the parser keeps the first one and turns every later read into a
-no-op, so readers need no early returns:
-
-```nim
-type
-  Page = object
-    number: int
-    status: string
-
-proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Page; p: var JsonParser;
+              policy: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
   for field in p.jsonFields:
-    if field == "number":
-      readJson(dst.number, p, unknownFields)
-    elif field == "status":
-      readJson(dst.status, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
-    else:
-      p.skipJson()
+    if field == "number": readJson(dst.number, p, policy)
+    elif field == "status": readJson(dst.status, p, policy)
+    elif policy == ufReject: p.parseError(jeUnknownField)
+    else: p.skipJson()
+
+proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonErrorCode, noinline.} =
+  w.write "{\"number\":"
+  writeJson(w, page.number)
+  w.write ",\"status\":"
+  writeJson(w, page.status)
+  w.write "}"
 ```
 
-A key is a non-owning view. Compare it during the current iteration, or use
-`$field` to create an owned string before retaining it.
+`parseError` and `writeError` immediately propagate the first failure. Code
+after a failed read/write does not execute; `defer` still executes. The
+`noinline` annotations work around a verified Nimony inliner bug that can
+lose a raised error. Small raising library overloads and entry points carry
+the same protection. This requirement affects both speed and maintainability.
 
-Enum strings are matched exactly and case-sensitively against their
-spellings, including custom spellings such as `inProgress = "in_progress"`.
-A tolerant custom reader can select an explicit fallback without duplicating
-the enum mapping:
+## Build and validate
 
-```nim
-type ResponseStatus = enum
-  completed, inProgress = "in_progress", unknown
-
-proc readJson(dst: var ResponseStatus; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
-```
-
-Custom writers can append JSON syntax with `w.write`, escape keys or strings
-with `w.escapeJson`, delegate values back to `writeJson`, and reject a value
-with `w.writeError()`.
-
-## Supported mappings
-
-- JSON strings map to `string` and enums.
-- JSON numbers map to integer and floating-point types with checked integer
-  conversion.
-- JSON arrays map to `seq`, `array`, unnamed tuples, `set`, and `HashSet`.
-- JSON objects map to objects, named tuples, and `Table[string, T]`.
-- JSON `null` maps to `none(T)` and `nil` for `nil ref` types.
-
-Import `std/options`, `std/sets`, or `std/tables` when using the corresponding
-container type.
-
-## Performance
-
-The programs in [`bench/`](bench/) isolate strings, numbers, objects,
-containers, unknown-field skipping, raw JSON, and writing paths so changes can
-be measured one dimension at a time with Cachegrind instruction counts.
-
-## API at a glance
-
-- `fromJson(input, T)` returns a `Result[T, JsonError]`.
-- `jsonLines[T](input)` yields one `Result[T, JsonError]` per JSON Lines line.
-- `JsonError` holds the error `kind` and byte `pos`; `$` formats it.
-- `toJson(value)` returns a `Result[string, JsonError]`.
-- `readJson(dst, parser, policy)` customizes decoding.
-- `readJson(dst, parser, policy, fallback)` reads an enum with an unknown-value fallback.
-- `parser.jsonFields` iterates borrowed `openArray[char]` object keys.
-- `parser.parseError(kind)` records a decoding failure (default `jeInvalid`).
-- `writer.writeError(kind)` records an encoding failure (default `jeInvalid`).
-- `writeJson(writer, value)` customizes encoding.
-- `RawJson` preserves a captured JSON representation.
-- `CanonRawJson` produces a compact normalized representation.
-
-## Run the tests and benchmarks
-
-Run the full matrix, including debug, release, danger, and AddressSanitizer,
-from the repository root:
+Use the exact Nimony checkout recorded in the report. Put `src` on the
+module path and import `kroki`. The library remains one source file with only
+stdlib dependencies.
 
 ```sh
 nimony c -r tests/tester.nim
-```
-
-Compare the focused release benchmarks against the committed baseline:
-
-```sh
 bench/cachegrind.sh
 ```
+
+The existing assertions run through a test-only Result adapter; it is never
+imported by the library or the comparison workloads. Native exception tests
+check propagation, cleanup, context retention, and JSON Lines recovery.
+The README examples have native tests in `tests/treadme.nim`; original README
+coverage remains in `tests/tlegacy_examples.nim`.
 
 kroki is available under the MIT license.

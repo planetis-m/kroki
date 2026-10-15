@@ -1,0 +1,5 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/build/probe-inliner /tmp/kroki-error-code/comparison/probes/inliner.nim
+exit: 1
+lost exception, returned 42
+[Assertion Failure] 
+FAILURE: /tmp/kroki-error-code/comparison/build/probe-inliner/c/inl882ign1/inliner

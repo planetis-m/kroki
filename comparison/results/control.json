@@ -1,0 +1,115 @@
+{
+  "command": [
+    "nimony",
+    "c",
+    "--ff",
+    "-d:release",
+    "--path:/tmp/kroki-error-code/comparison/controls",
+    "--nimcache:/tmp/kroki-error-code/comparison/build/result-noinline-control",
+    "--out:/tmp/kroki-error-code/comparison/build/result-noinline-control.exe",
+    "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+    "/tmp/kroki-error-code/comparison/workload.nim"
+  ],
+  "source_sha256": "0a49247721babb4ae9084a276a929b114f13e19f823431ae92e737154231d79c",
+  "rows": [
+    {
+      "scenario": "scalar",
+      "frequency": 0,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 1026323,
+      "Bc": 151871,
+      "Bcm": 5853,
+      "Bi": 799,
+      "Bim": 229
+    },
+    {
+      "scenario": "scalar",
+      "frequency": 100,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 1108087,
+      "Bc": 165836,
+      "Bcm": 5829,
+      "Bi": 797,
+      "Bim": 229
+    },
+    {
+      "scenario": "deep",
+      "frequency": 0,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 1030279,
+      "Bc": 153862,
+      "Bcm": 5859,
+      "Bi": 799,
+      "Bim": 229
+    },
+    {
+      "scenario": "record-late",
+      "frequency": 0,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 8777119,
+      "Bc": 1537973,
+      "Bcm": 58024,
+      "Bi": 18801,
+      "Bim": 233
+    },
+    {
+      "scenario": "record-late",
+      "frequency": 10,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 8784471,
+      "Bc": 1539422,
+      "Bcm": 58633,
+      "Bi": 18801,
+      "Bim": 233
+    },
+    {
+      "scenario": "array",
+      "frequency": 0,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 90990518,
+      "Bc": 15377866,
+      "Bcm": 391919,
+      "Bi": 22798,
+      "Bim": 229
+    },
+    {
+      "scenario": "write-early",
+      "frequency": 0,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 58876912,
+      "Bc": 9071960,
+      "Bcm": 169970,
+      "Bi": 10802,
+      "Bim": 233
+    },
+    {
+      "scenario": "write-late",
+      "frequency": 100,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 58176871,
+      "Bc": 8961942,
+      "Bcm": 169978,
+      "Bi": 10800,
+      "Bim": 233
+    },
+    {
+      "scenario": "jsonlines",
+      "frequency": 100,
+      "mode": "result-noinline-control",
+      "n": 2000,
+      "Ir": 551188,
+      "Bc": 94009,
+      "Bcm": 3867,
+      "Bi": 801,
+      "Bim": 232
+    }
+  ]
+}
