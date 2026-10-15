@@ -1,6 +1,7 @@
-# Encoding checks: writer output and round trips through `toJson`/`fromJson`.
+# Encoding checks: writer output and round trips through `checkedToJson`/`checkedFromJson`.
 import std/assertions
 import kroki
+import exception_adapter
 import helpers
 
 proc integerSerializationBoundaries() =

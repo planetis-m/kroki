@@ -1,13 +1,14 @@
-# `jsonLines` checks: bad lines, empty lines, CRLF line endings, and error
+# `checkedJsonLines` checks: bad lines, empty lines, CRLF line endings, and error
 # positions counted from the start of the whole input.
 import std/[assertions, result]
 import kroki
+import exception_adapter
 import helpers
 
 proc jsonLinesBasics() =
   var collected: seq[int] = @[]
   var failures: seq[int] = @[]
-  for line in jsonLines[int]("1\n\n2 \r\nx\n3"):
+  for line in checkedJsonLines[int]("1\n\n2 \r\nx\n3"):
     case line
     of Ok(value): collected.add value
     of Err(e): failures.add e.pos
@@ -18,19 +19,19 @@ proc jsonLinesBasics() =
 proc jsonLinesEmptyAndCrlf() =
   var values: seq[int] = @[]
   var errors = 0
-  for line in jsonLines[int]("1\r\n2\r\n"):
+  for line in checkedJsonLines[int]("1\r\n2\r\n"):
     case line
     of Ok(value): values.add value
     of Err(_): inc errors
   check values == @[1, 2] and errors == 0
 
   var empty = 0
-  for _ in jsonLines[int](""):
+  for _ in checkedJsonLines[int](""):
     inc empty
   check empty == 0
 
   var trailing: seq[int] = @[]
-  for line in jsonLines[int]("5\n"):
+  for line in checkedJsonLines[int]("5\n"):
     case line
     of Ok(value): trailing.add value
     of Err(_): check false

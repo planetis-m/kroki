@@ -3,15 +3,12 @@
 ## Use `fromJson` and `toJson` for ordinary values. Custom types can provide
 ## `readJson` and `writeJson` overloads.
 ##
-## Nothing raises. A parser that hits malformed input records the first
-## error, moves to the end of the input and turns every later read into a no-op,
-## so custom readers stay straight-line code. `fromJson` and `jsonLines` check
-## once per value and return a `Result[T, JsonError]`; `toJson` likewise
-## returns the output or the first error a writer recorded.
+## Experimental object exceptions. Entry points return ordinary values and
+## raise `JsonException`. Custom readers and writers declare the same effect.
 
 {.feature: "staticContracts".}
 
-import std/[options, result, sets, tables]
+import std/[options, sets, tables]
 from std/parseutils import parseFloat
 
 type
@@ -61,12 +58,18 @@ type
     kind*: JsonErrorKind
     pos*: int  ## byte offset into the input, or the output when writing
 
+  JsonException* = ref object of Exception
+    ## Owns the code, byte position and descriptive `msg`.
+    code*: JsonErrorKind
+    pos*: int
+
   JsonParser* = object
     ## Parses JSON for custom `readJson` overloads. A cursor over a borrowed
     ## view of the input.
     data: openArray[char]
     pos: Natural
     depth: int
+    offset: int
     error: JsonError  ## the first error; later ones are ignored
 
   JsonWriter* = object
@@ -86,10 +89,10 @@ type
     ## Object field order and number spellings are preserved.
 
   JsonReadable = concept of HasDefault
-    proc readJson(dst: var Self; p: var JsonParser; unknownFields: UnknownFieldPolicy)
+    proc readJson(dst: var Self; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException.}
 
   JsonWritable = concept
-    proc writeJson(w: var JsonWriter; value: Self)
+    proc writeJson(w: var JsonWriter; value: Self) {.raises: JsonException.}
 
 func `$`*(value: RawJson): string {.borrow.}
 func `$`*(value: CanonRawJson): string {.borrow.}
@@ -133,28 +136,27 @@ const
 
 # ── errors ────────────────────────────────────────────────────────────────
 
-proc parseError*(p: var JsonParser; kind = jeInvalid) {.noinline.} =
-  ## Records a parse error. The first one wins; the parser then stands at the
-  ## end of the input, so every later read fails without doing work and every
-  ## loop over fields or elements ends.
+proc `$`*(e: JsonError): string =
+  ## `JSON at byte N: message`. Text is only ever built here.
+  {.assume: e.kind >= low(JsonErrorKind) and e.kind <= high(JsonErrorKind).}
+  result = "JSON at byte " & $e.pos & ": " & ErrorMessages[e.kind]
+
+proc parseError*(p: var JsonParser; kind = jeInvalid) {.raises: JsonException, noinline.} =
+  ## Records and raises the first error, ending the current decode.
   if p.error.kind == jeNone:
-    p.error = JsonError(kind: kind, pos: p.pos)
+    p.error = JsonError(kind: kind, pos: p.pos + p.offset)
   p.pos = p.data.len
+  raise JsonException(code: p.error.kind, pos: p.error.pos, msg: $p.error)
 
 func hasError*(p: JsonParser): bool {.inline.} =
   ## Whether a parse error has been recorded.
   p.error.kind != jeNone
 
-proc writeError*(w: var JsonWriter; kind = jeInvalid) {.noinline.} =
-  ## Records a write error. The first one wins; writing carries on, but
-  ## `toJson` returns the error instead of the output.
+proc writeError*(w: var JsonWriter; kind = jeInvalid) {.raises: JsonException, noinline.} =
+  ## Records and raises the first error, ending the current encode.
   if w.error.kind == jeNone:
     w.error = JsonError(kind: kind, pos: w.data.len)
-
-proc `$`*(e: JsonError): string =
-  ## `JSON at byte N: message`. Text is only ever built here.
-  {.assume: e.kind >= low(JsonErrorKind) and e.kind <= high(JsonErrorKind).}
-  result = "JSON at byte " & $e.pos & ": " & ErrorMessages[e.kind]
+  raise JsonException(code: w.error.kind, pos: w.error.pos, msg: $w.error)
 
 # ── spans ─────────────────────────────────────────────────────────────────
 
@@ -222,7 +224,7 @@ proc addCodePoint(dst: var string; codePoint: int) =
     dst.add char(0x80 or ((codePoint shr 6) and 0x3f))
     dst.add char(0x80 or (codePoint and 0x3f))
 
-proc readHex(p: var JsonParser): int =
+proc readHex(p: var JsonParser): int {.raises: JsonException.} =
   ## Four hex digits; the cursor must stand on the first.
   let i = p.pos
   if i >= p.data.len - 3:
@@ -248,7 +250,7 @@ template scanStringRun(p: JsonParser) =
     inc pos
   p.pos = pos
 
-proc parseStringBody(p: var JsonParser; dst: var string): bool =
+proc parseStringBody(p: var JsonParser; dst: var string): bool {.raises: JsonException.} =
   ## The cursor stands just past the opening quote and ends just past the
   ## closing one. Returns whether the string had escapes: if so it is decoded
   ## into `dst`, which is cleared at the first one; otherwise `dst` is left
@@ -305,7 +307,7 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
   if not closed:
     p.parseError(jeStringUnterminated)
 
-proc openString(p: var JsonParser): bool {.inline.} =
+proc openString(p: var JsonParser): bool {.raises: JsonException, inline.} =
   ## Consumes the opening quote of the next value.
   p.skip()
   result = p.pos < p.data.len and p.data[p.pos] == '"'
@@ -314,7 +316,7 @@ proc openString(p: var JsonParser): bool {.inline.} =
   else:
     p.parseError(jeStringExpected)
 
-proc readString(p: var JsonParser; dst: var string) =
+proc readString(p: var JsonParser; dst: var string) {.raises: JsonException.} =
   if p.openString():
     let start = p.pos
     if not p.parseStringBody(dst) and not p.hasError:
@@ -330,11 +332,11 @@ proc consumeNull(p: var JsonParser): bool {.inline.} =
     p.pos = i + 4
     result = true
 
-proc readNull(p: var JsonParser) =
+proc readNull(p: var JsonParser) {.raises: JsonException.} =
   if not p.consumeNull():
     p.parseError(jeNullExpected)
 
-proc readBool(p: var JsonParser; dst: var bool) =
+proc readBool(p: var JsonParser; dst: var bool) {.raises: JsonException.} =
   p.skip()
   let i = p.pos
   if i < p.data.len - 3 and p.data[i] == 't' and p.data[i + 1] == 'r' and
@@ -365,7 +367,7 @@ proc scanNumber(p: var JsonParser): int =
     while pos < p.data.len and isDigit(p.data[pos]): inc pos
   p.pos = pos
 
-proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
+proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) {.raises: JsonException.} =
   p.skip()
   var pos = p.pos
   var negative = false
@@ -424,12 +426,12 @@ template readFloat(p: var JsonParser; dst: untyped) =
 
 # ── containers ────────────────────────────────────────────────────────────
 
-proc containerError(p: var JsonParser; objectErr: JsonErrorKind; bracket: char) {.noinline.} =
+proc containerError(p: var JsonParser; objectErr: JsonErrorKind; bracket: char) {.raises: JsonException, noinline.} =
   # Kept out of line so `nextItem` stays small enough to inline. Every object
   # error is followed by its array twin in `JsonErrorKind`.
   p.parseError(if bracket == '{' or bracket == '}': objectErr else: succ(objectErr))
 
-proc beginContainer(p: var JsonParser; open: char) {.inline.} =
+proc beginContainer(p: var JsonParser; open: char) {.raises: JsonException, inline.} =
   ## Consumes `open`, which is `{` or `[`.
   p.skip()
   if p.pos >= p.data.len or p.data[p.pos] != open:
@@ -440,7 +442,7 @@ proc beginContainer(p: var JsonParser; open: char) {.inline.} =
     inc p.pos
     inc p.depth
 
-proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.inline.} =
+proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.raises: JsonException, inline.} =
   ## Moves to the next item of an open container, or consumes `close`, which
   ## is `}` or `]`, and returns false.
   p.skip()
@@ -468,7 +470,7 @@ proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.inline.} 
       result = true
 
 proc nextField(p: var JsonParser; first: var bool; nameStart, nameStop: var int;
-               escaped: var bool; name: var string): bool =
+               escaped: var bool; name: var string): bool {.raises: JsonException.} =
   ## Moves to the next field of an open object and leaves the cursor at its
   ## value. An unescaped name is `p.data[nameStart ..< nameStop]`; an escaped
   ## one is decoded into `name`.
@@ -496,7 +498,7 @@ proc nextField(p: var JsonParser; first: var bool; nameStart, nameStop: var int;
       else:
         inc p.pos
 
-iterator jsonFields*(p: var JsonParser): openArray[char] {.sideEffect.} =
+iterator jsonFields*(p: var JsonParser): openArray[char] {.raises: JsonException, sideEffect.} =
   ## Iterates object-field names and leaves `p` at the corresponding value.
   ##
   ## Each name is borrowed and remains valid only during the current iteration.
@@ -512,7 +514,7 @@ iterator jsonFields*(p: var JsonParser): openArray[char] {.sideEffect.} =
     else:
       yield p.data.toOpenArray(start, stop - 1)
 
-iterator jsonStrings(p: var JsonParser): openArray[char] {.sideEffect.} =
+iterator jsonStrings(p: var JsonParser): openArray[char] {.raises: JsonException, sideEffect.} =
   ## The next string value, borrowed (yielded once, or not at all on error).
   if p.openString():
     let start = p.pos
@@ -524,7 +526,7 @@ iterator jsonStrings(p: var JsonParser): openArray[char] {.sideEffect.} =
       else:
         yield p.data.toOpenArray(start, p.pos - 2)
 
-proc skipString(p: var JsonParser) =
+proc skipString(p: var JsonParser) {.raises: JsonException.} =
   if p.openString():
     var closed = false
     while not closed and p.pos < p.data.len:
@@ -544,7 +546,7 @@ proc skipString(p: var JsonParser) =
     if not closed:
       p.parseError(jeStringUnterminated)
 
-proc skipJson*(p: var JsonParser) =
+proc skipJson*(p: var JsonParser) {.raises: JsonException.} =
   ## Consumes and validates one JSON value without materializing it.
   p.skip()
   if p.pos >= p.data.len:
@@ -567,7 +569,7 @@ proc skipJson*(p: var JsonParser) =
     else:
       p.parseError(jeValueExpected)
 
-proc kind*(p: var JsonParser): JsonKind =
+proc kind*(p: var JsonParser): JsonKind {.raises: JsonException.} =
   ## Returns the kind of the next JSON value without consuming it. After an
   ## error it reports `jkNull`.
   p.skip()
@@ -584,7 +586,7 @@ proc kind*(p: var JsonParser): JsonKind =
     of '-', '.', '0'..'9': result = jkNumber
     else: p.parseError(jeValueExpected)
 
-proc finish(p: var JsonParser) =
+proc finish(p: var JsonParser) {.raises: JsonException.} =
   if p.depth != 0:
     p.parseError(jeContainerUnterminated)
   p.skip()
@@ -593,26 +595,28 @@ proc finish(p: var JsonParser) =
 
 # ── readers ───────────────────────────────────────────────────────────────
 
-proc readJson*(dst: var string; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+# `noinline` on raising overloads and entry points avoids a Nimony inliner
+# bug that can drop the error code. See comparison/REPORT.md and probes.
+proc readJson*(dst: var string; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.readString(dst)
 
-proc readJson*(dst: var bool; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var bool; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.readBool(dst)
 
 proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy) =
+                               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.readInt(dst)
 
-proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
+proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.readFloat(dst)
 
-proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
+proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.readFloat(dst)
 
 # Ordinal and holey enums need separate overloads: a checked generic over
 # `enum` cannot dispatch to either, and only ordinal enums iterate with `..`.
 
-proc readEnum[T: OrdinalEnum](p: var JsonParser; dst: var T): bool =
+proc readEnum[T: OrdinalEnum](p: var JsonParser; dst: var T): bool {.raises: JsonException.} =
   ## Matches the next string against each value's exact spelling.
   result = false
   for name in p.jsonStrings:
@@ -621,7 +625,7 @@ proc readEnum[T: OrdinalEnum](p: var JsonParser; dst: var T): bool =
         dst = e
         result = true
 
-proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool =
+proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool {.raises: JsonException.} =
   ## Walks the ordinal range; holes spell as "", so an empty name never matches.
   result = false
   for name in p.jsonStrings:
@@ -633,29 +637,29 @@ proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool =
           result = true
 
 proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy) =
+                               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   if not p.readEnum(dst) and not p.hasError:
     p.parseError(jeEnumExpected)
 
 proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy) =
+                             unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   if not p.readEnum(dst) and not p.hasError:
     p.parseError(jeEnumExpected)
 
 proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy; fallback: T) =
+                               unknownFields: UnknownFieldPolicy; fallback: T) {.raises: JsonException, noinline.} =
   ## Reads an enum using its exact JSON spelling, or stores `fallback` when the
   ## input string is unknown.
   if not p.readEnum(dst) and not p.hasError:
     dst = fallback
 
 proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy; fallback: T) =
+                             unknownFields: UnknownFieldPolicy; fallback: T) {.raises: JsonException, noinline.} =
   if not p.readEnum(dst) and not p.hasError:
     dst = fallback
 
 proc readJson*[T: JsonReadable](dst: var Option[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+                  unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   if p.consumeNull():
     dst = none[T]()
   else:
@@ -664,7 +668,7 @@ proc readJson*[T: JsonReadable](dst: var Option[T]; p: var JsonParser;
     dst = some(value)
 
 proc readJson*[T: JsonReadable](dst: var seq[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+                  unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
@@ -673,7 +677,7 @@ proc readJson*[T: JsonReadable](dst: var seq[T]; p: var JsonParser;
     readJson(dst[dst.len - 1], p, unknownFields)
 
 proc readJson*[T: Ordinal and JsonReadable](dst: var set[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+                  unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
@@ -682,7 +686,7 @@ proc readJson*[T: Ordinal and JsonReadable](dst: var set[T]; p: var JsonParser;
     dst.incl item
 
 proc readJson*[T: Keyable and JsonReadable](dst: var HashSet[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+                  unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
@@ -691,7 +695,7 @@ proc readJson*[T: Keyable and JsonReadable](dst: var HashSet[T]; p: var JsonPars
     dst.incl item
 
 proc readJson*[T: JsonReadable](dst: var Table[string, T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+                  unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for name in p.jsonFields:
     let key = $name
     var value = default(T)
@@ -699,7 +703,7 @@ proc readJson*[T: JsonReadable](dst: var Table[string, T]; p: var JsonParser;
     dst[key] = value
 
 proc readJson*[I; T: JsonReadable](dst: var array[I, T]; p: var JsonParser;
-                     unknownFields: UnknownFieldPolicy) =
+                     unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.beginContainer('[')
   var first = true
   for item in mitems(dst):
@@ -711,7 +715,7 @@ proc readJson*[I; T: JsonReadable](dst: var array[I, T]; p: var JsonParser;
     p.parseError(jeLengthMismatch)
 
 proc readObjectFields[T: object|tuple](dst: var T; p: var JsonParser;
-                         unknownFields: UnknownFieldPolicy) {.inline.} =
+                         unknownFields: UnknownFieldPolicy) {.raises: JsonException, inline.} =
   for name in p.jsonFields:
     var known = false
     for fieldName, field in fieldPairs(dst):
@@ -732,7 +736,7 @@ proc isNamedTuple[T: tuple](value: T): bool {.inline.} =
       result = false
 
 proc readJson*[T: tuple](dst: var T; p: var JsonParser;
-                         unknownFields: UnknownFieldPolicy) =
+                         unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   ## A named tuple reads as an object, an anonymous one as an array.
   if isNamedTuple(dst):
     readObjectFields(dst, p, unknownFields)
@@ -748,11 +752,11 @@ proc readJson*[T: tuple](dst: var T; p: var JsonParser;
       p.parseError(jeLengthMismatch)
 
 proc readJson*[T: object](dst: var T; p: var JsonParser;
-                          unknownFields: UnknownFieldPolicy) =
+                          unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   readObjectFields(dst, p, unknownFields)
 
 proc readJson*[T: JsonReadable](dst: var (nil ref T); p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy) =
+                             unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   if p.consumeNull():
     dst = nil
   else:
@@ -806,13 +810,13 @@ proc escapeJson*(w: var JsonWriter; value: string) =
   ## Writes one JSON string, including quotes and required escapes.
   w.escapeJson(value.toOpenArray(0, value.len - 1))
 
-proc writeJson*(w: var JsonWriter; value: string) =
+proc writeJson*(w: var JsonWriter; value: string) {.raises: JsonException, noinline.} =
   w.escapeJson(value)
 
-proc writeJson*(w: var JsonWriter; value: bool) =
+proc writeJson*(w: var JsonWriter; value: bool) {.raises: JsonException, noinline.} =
   w.write(if value: "true" else: "false")
 
-proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
+proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) {.raises: JsonException, noinline.} =
   when T is SomeUnsignedInt:
     w.data.addInt(uint64(value))
   else:
@@ -825,16 +829,16 @@ template writeFloat(w: var JsonWriter; value: untyped) =
   else:
     w.data.addFloat(value)
 
-proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
+proc writeJson*(w: var JsonWriter; value: float64) {.raises: JsonException, noinline.} =
   w.writeFloat(value)
 
-proc writeJson*(w: var JsonWriter; value: float32) {.inline.} =
+proc writeJson*(w: var JsonWriter; value: float32) {.raises: JsonException, noinline.} =
   w.writeFloat(value)
 
-proc writeJson*[T: enum](w: var JsonWriter; value: T) =
+proc writeJson*[T: enum](w: var JsonWriter; value: T) {.raises: JsonException, noinline.} =
   w.escapeJson($value)
 
-proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Option[T]) =
+proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Option[T]) {.raises: JsonException, noinline.} =
   if value.isSome:
     writeJson(w, value.unsafeGet)
   else:
@@ -848,13 +852,13 @@ template writeArray(w: var JsonWriter; value: untyped) =
     writeJson(w, item)
   w.put ']'
 
-proc writeJson*[T: JsonWritable](w: var JsonWriter; value: seq[T]) =
+proc writeJson*[T: JsonWritable](w: var JsonWriter; value: seq[T]) {.raises: JsonException, noinline.} =
   writeArray(w, value)
 
-proc writeJson*[I; T: JsonWritable](w: var JsonWriter; value: array[I, T]) =
+proc writeJson*[I; T: JsonWritable](w: var JsonWriter; value: array[I, T]) {.raises: JsonException, noinline.} =
   writeArray(w, value)
 
-proc writeJson*[T: Ordinal and JsonWritable](w: var JsonWriter; value: set[T]) =
+proc writeJson*[T: Ordinal and JsonWritable](w: var JsonWriter; value: set[T]) {.raises: JsonException, noinline.} =
   w.put '['
   var comma = false
   for item in low(T)..high(T):
@@ -863,10 +867,10 @@ proc writeJson*[T: Ordinal and JsonWritable](w: var JsonWriter; value: set[T]) =
       writeJson(w, item)
   w.put ']'
 
-proc writeJson*[T: Keyable and JsonWritable](w: var JsonWriter; value: HashSet[T]) =
+proc writeJson*[T: Keyable and JsonWritable](w: var JsonWriter; value: HashSet[T]) {.raises: JsonException, noinline.} =
   writeArray(w, value)
 
-proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Table[string, T]) =
+proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Table[string, T]) {.raises: JsonException, noinline.} =
   w.put '{'
   var comma = false
   for key, item in pairs(value):
@@ -876,7 +880,7 @@ proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Table[string, T]) =
     writeJson(w, item)
   w.put '}'
 
-proc writeObject[T: object|tuple](w: var JsonWriter; value: T) {.inline.} =
+proc writeObject[T: object|tuple](w: var JsonWriter; value: T) {.raises: JsonException, inline.} =
   w.put '{'
   var comma = false
   for name, field in fieldPairs(value):
@@ -887,7 +891,7 @@ proc writeObject[T: object|tuple](w: var JsonWriter; value: T) {.inline.} =
     writeJson(w, field)
   w.put '}'
 
-proc writeJson*[T: tuple](w: var JsonWriter; value: T) =
+proc writeJson*[T: tuple](w: var JsonWriter; value: T) {.raises: JsonException, noinline.} =
   if isNamedTuple(value):
     writeObject(w, value)
   else:
@@ -898,10 +902,10 @@ proc writeJson*[T: tuple](w: var JsonWriter; value: T) =
       writeJson(w, field)
     w.put ']'
 
-proc writeJson*[T: object](w: var JsonWriter; value: T) =
+proc writeJson*[T: object](w: var JsonWriter; value: T) {.raises: JsonException, noinline.} =
   writeObject(w, value)
 
-proc writeJson*[T: JsonWritable](w: var JsonWriter; value: (nil ref T)) =
+proc writeJson*[T: JsonWritable](w: var JsonWriter; value: (nil ref T)) {.raises: JsonException, noinline.} =
   if value == nil:
     w.write "null"
   else:
@@ -909,17 +913,17 @@ proc writeJson*[T: JsonWritable](w: var JsonWriter; value: (nil ref T)) =
 
 # ── raw values ────────────────────────────────────────────────────────────
 
-proc readJson*(dst: var RawJson; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var RawJson; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   p.skip()
   let start = p.pos
   p.skipJson()
   if not p.hasError:
     dst = RawJson(toString(p.data, start, p.pos))
 
-proc writeJson*(w: var JsonWriter; value: RawJson) =
+proc writeJson*(w: var JsonWriter; value: RawJson) {.raises: JsonException, noinline.} =
   w.write string(value)
 
-proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) =
+proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) {.raises: JsonException.} =
   case p.kind
   of jkNull:
     p.readNull()
@@ -955,55 +959,53 @@ proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) =
     w.put '}'
 
 proc readJson*(dst: var CanonRawJson; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   var writer = JsonWriter(data: "")
   p.canonicalizeValue(writer)
   if not p.hasError:
     dst = CanonRawJson(writer.data)
 
-proc writeJson*(w: var JsonWriter; value: CanonRawJson) =
+proc writeJson*(w: var JsonWriter; value: CanonRawJson) {.raises: JsonException, noinline.} =
   w.write string(value)
 
 # ── entry points ──────────────────────────────────────────────────────────
 
 proc decode[T: JsonReadable](data: openArray[char]; offset: int;
-                             unknownFields: UnknownFieldPolicy): Result[T, JsonError] =
-  # One complete value. `offset` places error positions within a larger input.
-  var value = default(T)
-  var p = JsonParser(data: data)
-  readJson(value, p, unknownFields)
+                             unknownFields: UnknownFieldPolicy): T {.raises: JsonException, noinline.} =
+  result = default(T)
+  var p = JsonParser(data: data, offset: offset)
+  readJson(result, p, unknownFields)
   p.finish()
-  if p.hasError:
-    p.error.pos += offset
-    result = err[T, JsonError](p.error)
-  else:
-    result = ok[T, JsonError](value)
 
 proc fromJson*[T: JsonReadable](input: string; typ: typedesc[T];
-                                unknownFields = ufSkip): Result[T, JsonError] =
-  ## Decodes one complete JSON value, or reports the first error in it.
+                                unknownFields = ufSkip): T {.raises: JsonException, noinline.} =
+  ## Returns a complete decoded value; raises the first error.
   decode[T](input, 0, unknownFields)
 
 iterator jsonLines*[T: JsonReadable](input: string;
-                                     unknownFields = ufSkip): Result[T, JsonError] {.sideEffect.} =
-  ## Decodes JSON Lines: one value per line, each with its own result, so a
-  ## malformed line does not stop the rest. Empty lines are skipped; error
-  ## positions are byte offsets into `input`.
+    onError: proc(e: JsonException) {.closure.};
+    unknownFields = ufSkip): T {.sideEffect.} =
+  ## Yields valid lines and handles each bad line before continuing.
+  ## The handler must not raise. Positions are offsets into the whole input.
   var start = 0
   while start < input.len:
     var stop = start
     while stop < input.len and input[stop] != '\n':
       inc stop
     if stop > start:
-      yield decode[T](input.toOpenArray(start, stop - 1), start, unknownFields)
+      var value = default(T)
+      var valid = false
+      try:
+        value = decode[T](input.toOpenArray(start, stop - 1), start, unknownFields)
+        valid = true
+      except JsonException as e:
+        onError(e)
+      # Keep caller code outside the try: its failures are not decode errors.
+      if valid: yield value
     start = stop + 1
 
-proc toJson*[T: JsonWritable](value: T): Result[string, JsonError] =
-  ## Serializes `value` as JSON, or reports why it has no JSON form: NaN,
-  ## infinity, or a custom writer's `writeError`.
+proc toJson*[T: JsonWritable](value: T): string {.raises: JsonException, noinline.} =
+  ## Returns JSON or raises the first writer error.
   var writer = JsonWriter(data: "")
   writeJson(writer, value)
-  if writer.error.kind != jeNone:
-    result = err[string, JsonError](writer.error)
-  else:
-    result = ok[string, JsonError](writer.data)
+  result = writer.data

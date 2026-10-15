@@ -1,5 +1,4 @@
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -13,7 +12,7 @@ type
     entries: seq[Entry]
 
 proc readJson(dst: var OpenFields; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
+              unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for field in p.jsonFields:
     var value = 0
     readJson(value, p, unknownFields)
@@ -29,16 +28,14 @@ proc makePayload(): string =
     result.add "\"field_" & $index & "\":" & $index
   result.add '}'
 
-proc main() =
+proc main() {.raises: JsonException.} =
   let payload = makePayload()
   var checksum = 0
   for iteration in 0..<20:
-    case fromJson(payload, OpenFields)
-    of Ok(fields):
-      check fields.entries.len == Count
-      checksum += fields.entries[iteration].value
-    of Err(_):
-      check false
+    let fields = fromJson(payload, OpenFields)
+    check fields.entries.len == Count
+    checksum += fields.entries[iteration].value
   echo checksum
 
-main()
+try: main()
+except: check false

@@ -4,3 +4,9 @@ nimcache/
 
 # Cachegrind output from manual `valgrind --tool=cachegrind` runs.
 cachegrind.out.*
+
+# Error-handling experiment build artifacts.
+comparison/build/
+comparison/probes/nimcache/
+comparison/__pycache__/
+comparison/results/*.out

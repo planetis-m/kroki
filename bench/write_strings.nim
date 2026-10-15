@@ -1,11 +1,10 @@
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
   if not cond: raiseAssert("bench check failed")
 
-proc main() =
+proc main() {.raises: JsonException.} =
   var plain = newSeq[string](400)
   var escaped = newSeq[string](400)
   for index in 0..<plain.len:
@@ -14,16 +13,11 @@ proc main() =
 
   var checksum = 0
   for iteration in 0..<200:
-    case toJson(plain)
-    of Ok(text):
-      checksum += text.len
-    of Err(_):
-      check false
-    case toJson(escaped)
-    of Ok(text):
-      checksum += text.len
-    of Err(_):
-      check false
+    let text = toJson(plain)
+    checksum += text.len
+    let escapedText = toJson(escaped)
+    checksum += escapedText.len
   echo checksum
 
-main()
+try: main()
+except: check false

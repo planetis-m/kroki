@@ -3,7 +3,7 @@ import std/[os, syncio]
 # Run from the repository root: `nimony c -r tests/tester.nim`.
 
 const
-  Tests = ["tdecode", "tencode", "terrors", "tcustom", "tjsonl", "tfloats", "treadme"]
+  Tests = ["tdecode", "tencode", "terrors", "tcustom", "tjsonl", "tfloats", "treadme", "tlegacy_examples", "texceptions"]
   # Nimony strings are always SSO, so there is no string-layout variant to
   # cover. ASan sees the stack, globals and libc calls; heap blocks come from
   # Nimony's own allocator, which ASan does not instrument.

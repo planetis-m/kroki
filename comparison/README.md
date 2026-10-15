@@ -1,0 +1,1 @@
+This branch uses exception objects. The shared reproducible harness and raw measurements are committed on `experiment/error-code` under `comparison/`. The copy of REPORT.md here contains the complete conclusions and tables. Both worktrees were tested independently.

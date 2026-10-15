@@ -3,38 +3,39 @@
 # writers) that more than one file uses.
 import std/[assertions, options, result]
 import kroki
+import exception_adapter
 
 template check*(cond: bool; msg = "") =
   # Unlike `assert`, never compiled out.
-  if not cond: raiseAssert(msg)
+  if not cond: raiseAssert(msg & " " & astToStr(cond))
 
 proc decoded*[T](input: string; typ: typedesc[T];
                 unknownFields = ufSkip): T {.untyped.} =
   # `case` on a Result does not compile in an untyped generic yet.
-  let decoded = fromJson(input, T, unknownFields)
+  let decoded = checkedFromJson(input, T, unknownFields)
   if decoded.isErr: raiseAssert($decoded.error(JsonError()))
   result = decoded.get(default(T))
 
 proc errorOf*[T](input: string; typ: typedesc[T];
                 unknownFields = ufSkip): string {.untyped.} =
-  let decoded = fromJson(input, T, unknownFields)
+  let decoded = checkedFromJson(input, T, unknownFields)
   result = if decoded.isErr: $decoded.error(JsonError()) else: ""
 
 proc rejects*[T](input: string; typ: typedesc[T];
                 unknownFields = ufSkip): bool {.untyped.} =
-  fromJson(input, T, unknownFields).isErr
+  checkedFromJson(input, T, unknownFields).isErr
 
 proc encoded*[T](value: T): string {.untyped.} =
-  let output = toJson(value)
+  let output = checkedToJson(value)
   if output.isErr: raiseAssert($output.error(JsonError()))
   result = output.get("")
 
 proc writeErrorOf*[T](value: T): string {.untyped.} =
-  let output = toJson(value)
+  let output = checkedToJson(value)
   result = if output.isErr: $output.error(JsonError()) else: ""
 
 proc writeFails*[T](value: T): bool {.untyped.} =
-  toJson(value).isErr
+  checkedToJson(value).isErr
 
 type
   Colour* = enum
@@ -78,7 +79,7 @@ type
     colours*: set[Colour]
 
 proc readJson*(dst: var Page; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for field in p.jsonFields:
     if field == "number":
       readJson(dst.number, p, unknownFields)
@@ -90,18 +91,18 @@ proc readJson*(dst: var Page; p: var JsonParser;
       p.skipJson()
 
 proc readJson*(dst: var OpenObject; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for field in p.jsonFields:
     var value = 0
     readJson(value, p, unknownFields)
     dst.fields.add ($field, value)
 
 proc readJson*(dst: var ResponseStatus; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   readJson(dst, p, unknownFields, unknown)
 
 proc readJson*(dst: var Content; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   case p.kind
   of jkString:
     dst = Content(kind: text, body: "")
@@ -112,19 +113,19 @@ proc readJson*(dst: var Content; p: var JsonParser;
   else:
     p.parseError()
 
-proc writeJson*(w: var JsonWriter; value: Content) =
+proc writeJson*(w: var JsonWriter; value: Content) {.raises: JsonException, noinline.} =
   case value.kind
   of text: writeJson(w, value.body)
   of parts: writeJson(w, value.items)
 
-proc writeJson*(w: var JsonWriter; value: Page) =
+proc writeJson*(w: var JsonWriter; value: Page) {.raises: JsonException, noinline.} =
   w.write "{\"number\":"
   writeJson(w, value.number)
   w.write ",\"status\":"
   writeJson(w, value.status)
   w.write "}"
 
-proc writeJson*(w: var JsonWriter; value: FailingWrite) =
+proc writeJson*(w: var JsonWriter; value: FailingWrite) {.raises: JsonException, noinline.} =
   w.write "allocated writer storage"
   w.writeError()
 

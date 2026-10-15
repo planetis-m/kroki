@@ -1,6 +1,5 @@
 import std/options
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -16,7 +15,7 @@ type
     alias: Option[string]
     labels: seq[string]
 
-proc main() =
+proc main() {.raises: JsonException.} =
   var values = newSeq[Record](200)
   for index in 0..<values.len:
     values[index] = Record(
@@ -30,11 +29,9 @@ proc main() =
 
   var checksum = 0
   for iteration in 0..<200:
-    case toJson(values)
-    of Ok(text):
-      checksum += text.len
-    of Err(_):
-      check false
+    let text = toJson(values)
+    checksum += text.len
   echo checksum
 
-main()
+try: main()
+except: check false

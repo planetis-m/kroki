@@ -2,6 +2,7 @@
 # `parseError`, `writeError` and unknown-field policy.
 import std/[assertions, strutils]
 import kroki
+import exception_adapter
 import helpers
 
 proc customUnion() =

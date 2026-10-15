@@ -1,6 +1,5 @@
 import std/tables
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -16,16 +15,14 @@ proc makePayload(): string =
     result.add $index
   result.add '}'
 
-proc main() =
+proc main() {.raises: JsonException.} =
   let payload = makePayload()
   var checksum = 0
   for iteration in 0..<100:
-    case fromJson(payload, Table[string, int])
-    of Ok(values):
-      check values.len == 200
-      checksum += values.getOrDefault("key" & $(iteration mod 200))
-    of Err(_):
-      check false
+    let values = fromJson(payload, Table[string, int])
+    check values.len == 200
+    checksum += values.getOrDefault("key" & $(iteration mod 200))
   echo checksum
 
-main()
+try: main()
+except: check false

@@ -2,6 +2,7 @@
 # refs read straight into their Nim types.
 import std/[assertions, math, parseutils, sets, strutils, tables]
 import kroki
+import exception_adapter
 import helpers
 
 proc objectRoundTrip() =

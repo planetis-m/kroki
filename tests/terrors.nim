@@ -2,6 +2,7 @@
 # and the first error wins. Write errors report the output byte.
 import std/[assertions, math, result, strutils, tables]
 import kroki
+import exception_adapter
 import helpers
 
 type
@@ -9,9 +10,9 @@ type
     value: int
 
 proc readJson(dst: var UnclosedObject; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
+              unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   # Abandons the object after its first field, leaving the container open so
-  # `fromJson`'s final depth check reports `jeContainerUnterminated`.
+  # `checkedFromJson`'s final depth check reports `jeContainerUnterminated`.
   for _ in p.jsonFields:
     readJson(dst.value, p, unknownFields)
     return
@@ -19,7 +20,7 @@ proc readJson(dst: var UnclosedObject; p: var JsonParser;
 proc expectError[T](input: string; typ: typedesc[T]; kind: JsonErrorKind; pos: int;
                     uf = ufSkip) {.untyped.} =
   # `case` on a Result does not compile in an untyped generic yet.
-  let r = fromJson(input, T, uf)
+  let r = checkedFromJson(input, T, uf)
   if r.isErr:
     let e = r.error(JsonError())
     check e.kind == kind, input
@@ -68,7 +69,7 @@ proc errorMessages() =
   # The first error wins and names the byte where it was found.
   var msg = errorOf("[1,2,x,y]", seq[int])
   check msg == "JSON at byte 5: expected digit", msg
-  case fromJson("[1,2,x,y]", seq[int])
+  case checkedFromJson("[1,2,x,y]", seq[int])
   of Ok(_): check false
   of Err(e): check e.kind == jeDigitExpected and e.pos == 5
   msg = errorOf("[1,2", seq[int])

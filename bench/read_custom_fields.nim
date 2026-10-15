@@ -1,5 +1,4 @@
 import kroki
-import std/result
 import std/[assertions, syncio]
 
 template check(cond: bool) =
@@ -11,7 +10,7 @@ type Response = object
   retry: int
 
 proc readJson*(dst: var Response; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for field in p.jsonFields:
     if field == "id":
       readJson(dst.id, p, unknownFields)
@@ -31,16 +30,14 @@ proc makePayload(): string =
     result.add "{\"id\":" & $index & ",\"active\":true,\"retry\":3}"
   result.add ']'
 
-proc main() =
+proc main() {.raises: JsonException.} =
   let payload = makePayload()
   var checksum = 0
   for iteration in 0..<20:
-    case fromJson(payload, seq[Response])
-    of Ok(values):
-      check values.len == 2_000
-      checksum += values[iteration].retry
-    of Err(_):
-      check false
+    let values = fromJson(payload, seq[Response])
+    check values.len == 2_000
+    checksum += values[iteration].retry
   echo checksum
 
-main()
+try: main()
+except: check false

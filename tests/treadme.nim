@@ -1,132 +1,48 @@
-# The examples in this file mirror the code blocks in ../README.md by hand;
-# keep the type definitions and operations identical. README.md says the same
-# at the top, so the two never drift silently.
-import std/[assertions, result]
+# Mirrors README.md; original example assertions live in tlegacy_examples.
+import std/assertions
 import kroki
 
-template check(cond: bool; msg = "") =
-  if not cond: raiseAssert(msg)
+template check(cond: bool) =
+  if not cond: raiseAssert("README example failed")
 
-type
-  Person = object
-    name: string
-    age: int
-    active: bool
+type Person = object
+  name: string
+  age: int
+  active: bool
 
-  Event = object
-    id: int
-    name: string
+type Page = object
+  number: int
+  status: string
 
-  Tool = object
-    name: string
-    schema: RawJson
-
-  ContentKind = enum
-    text, parts
-
-  Content = object
-    case kind: ContentKind
-    of text:
-      body: string
-    of parts:
-      items: seq[string]
-
-  Page = object
-    number: int
-    status: string
-
-  ResponseStatus = enum
-    completed, inProgress = "in_progress", unknown
-
-proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
-  case p.kind
-  of jkString:
-    dst = Content(kind: text)
-    readJson(dst.body, p, unknownFields)
-  of jkArray:
-    dst = Content(kind: parts)
-    readJson(dst.items, p, unknownFields)
-  else:
-    p.parseError()
-
-proc writeJson(w: var JsonWriter; value: Content) =
-  case value.kind
-  of text:
-    writeJson(w, value.body)
-  of parts:
-    writeJson(w, value.items)
-
-proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Page; p: var JsonParser;
+              policy: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
   for field in p.jsonFields:
-    if field == "number":
-      readJson(dst.number, p, unknownFields)
-    elif field == "status":
-      readJson(dst.status, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
-    else:
-      p.skipJson()
+    if field == "number": readJson(dst.number, p, policy)
+    elif field == "status": readJson(dst.status, p, policy)
+    elif policy == ufReject: p.parseError(jeUnknownField)
+    else: p.skipJson()
 
-proc readJson(dst: var ResponseStatus; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
+proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonException, noinline.} =
+  w.write "{\"number\":"
+  writeJson(w, page.number)
+  w.write ",\"status\":"
+  writeJson(w, page.status)
+  w.write "}"
 
-proc quickStart() =
-  case fromJson("""{"name":"Ada","age":37,"active":true}""", Person)
-  of Ok(person):
-    check person.name == "Ada"
-    check person.age == 37
-    check person.active
-    check toJson(person).get("") == """{"name":"Ada","age":37,"active":true}"""
-  of Err(e):
-    check false, $e
-
-proc unknownFields() =
-  let payload = """{"name":"Ada","age":37,"active":true,"extra":1}"""
-  let compatible = fromJson(payload, Person)
-  let exact = fromJson(payload, Person, unknownFields = ufReject)
-  check compatible.isOk
-  check exact.isErr
-
-proc jsonLinesExample() =
+proc main() {.raises: JsonException.} =
+  let person = fromJson("""{"name":"Ada","age":37,"active":true}""", Person)
+  check person.name == "Ada" and person.age == 37 and person.active
+  check toJson(person) == """{"name":"Ada","age":37,"active":true}"""
   var ids: seq[int] = @[]
-  var names: seq[string] = @[]
-  for line in jsonLines[Event]("{\"id\":1,\"name\":\"opened\"}\n{\"id\":2,\"name\":\"closed\"}\n"):
-    case line
-    of Ok(event):
-      ids.add event.id
-      names.add event.name
-    of Err(e):
-      check false, $e
-  check ids == @[1, 2]
-  check names == @["opened", "closed"]
+  var failures: seq[int] = @[]
+  let onError = proc(e: JsonException) {.closure.} =
+    failures.add JsonError(kind: e.code, pos: e.pos).pos
+  for id in jsonLines[int]("1\nx\n2", onError):
+    ids.add id
+  check ids == @[1, 2] and failures == @[2]
+  let page = fromJson("{\"number\":4,\"status\":\"ok\"}", Page)
+  check page.number == 4 and page.status == "ok"
+  check toJson(page) == "{\"number\":4,\"status\":\"ok\"}"
 
-proc rawJsonExample() =
-  let tool = fromJson(
-    """{"name":"search","schema": { "type": "object" }}""", Tool).get(Tool())
-  check $tool.schema == "{ \"type\": \"object\" }"
-  check toJson(tool).get("") == """{"name":"search","schema":{ "type": "object" }}"""
-
-proc customShapes() =
-  let content = fromJson("[\"first\",\"second\"]", Content).get(Content())
-  check toJson(content).get("") == "[\"first\",\"second\"]"
-
-proc customObjectReader() =
-  let page = fromJson("{\"number\":4,\"status\":\"ok\"}", Page).get(Page())
-  check page.number == 4
-  check page.status == "ok"
-
-proc enumFallback() =
-  check fromJson("\"in_progress\"", ResponseStatus).get(completed) == inProgress
-  check fromJson("\"delayed\"", ResponseStatus).get(completed) == unknown
-
-proc main() =
-  quickStart()
-  unknownFields()
-  jsonLinesExample()
-  rawJsonExample()
-  customShapes()
-  customObjectReader()
-  enumFallback()
-
-main()
+try: main()
+except: check false
