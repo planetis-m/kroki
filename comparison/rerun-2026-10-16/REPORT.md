@@ -319,7 +319,7 @@ message construction and allocation remain measurable costs.
 
 ## Reproduce
 
-In `/tmp/kroki-error-code`, with the recorded Nimony checkout on PATH:
+In `/home/ageralis/Projects/kroki-error-comparison/code`, with the recorded Nimony checkout on PATH:
 
 ```sh
 python3 comparison/run.py build
@@ -330,6 +330,10 @@ python3 comparison/run.py timings
 python3 comparison/refine_scalars.py
 python3 comparison/rerun-2026-10-16/summarize.py
 ```
+
+The worktrees were moved after measurement. Original absolute `/tmp` paths
+in raw records are retained as provenance; current build paths are resolved
+from the relocated worktrees.
 
 The default run directory is this dated run; `KROKI_RUN_DIR` overrides it.
 Run the timing stage without concurrent builds or profiler runs. Full raw
