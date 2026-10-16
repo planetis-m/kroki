@@ -12,7 +12,7 @@ type
     entries: seq[Entry]
 
 proc readJson(dst: var OpenFields; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
+              unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode.} =
   for field in p.jsonFields:
     var value = 0
     readJson(value, p, unknownFields)

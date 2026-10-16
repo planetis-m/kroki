@@ -1,0 +1,6 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-wide-code /tmp/kroki-error-code/comparison/probes/wide-code.nim
+exit: 1
+../../../../tmp/kroki-error-code/comparison/probes/wide-code.nim(6, 23) Error: `.raises` takes `ErrorCode` or a `ref` object type, not `Code`
+../../../../tmp/kroki-error-code/comparison/probes/wide-code.nim(7, 25) Error: `.raises` takes `ErrorCode` or a `ref` object type, not `Code`
+nifmake: command failed (exit code 1): /home/ageralis/Projects/nimony/bin/nimsem --base:/tmp/kroki-error-code/comparison/probes --d:release --nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-wide-code --define:nimNativeAlloc --define:nimNativeIo m --isMain /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-wide-code/widehp2mi.p.nif
+FAILURE: /home/ageralis/Projects/nimony/bin/nifmake --base:/tmp/kroki-error-code/comparison/probes --rerun -j run --progress:0:50 /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-wide-code/widehp2mi.build.nif

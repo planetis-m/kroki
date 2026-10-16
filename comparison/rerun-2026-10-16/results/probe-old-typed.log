@@ -1,0 +1,6 @@
+$ nimony c -r -d:release --nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-old-typed /tmp/kroki-error-code/comparison/probes/typed.nim
+exit: 1
+../../../../tmp/kroki-error-code/comparison/probes/typed.nim(11, 36) Error: `.raises` takes `ErrorCode` or a `ref` object type, not `JsonErrorCode`
+../../../../tmp/kroki-error-code/comparison/probes/typed.nim(14, 38) Error: `.raises` takes `ErrorCode` or a `ref` object type, not `JsonErrorCode`
+nifmake: command failed (exit code 1): /home/ageralis/Projects/nimony/bin/nimsem --base:/tmp/kroki-error-code/comparison/probes --d:release --nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-old-typed --define:nimNativeAlloc --define:nimNativeIo m --isMain /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-old-typed/typxrse43.p.nif
+FAILURE: /home/ageralis/Projects/nimony/bin/nifmake --base:/tmp/kroki-error-code/comparison/probes --rerun -j run --progress:0:50 /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/probe-old-typed/typxrse43.build.nif

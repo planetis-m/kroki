@@ -10,3 +10,5 @@ comparison/build/
 comparison/probes/nimcache/
 comparison/__pycache__/
 comparison/results/*.out
+comparison/rerun-*/build/
+comparison/rerun-*/results/*.out

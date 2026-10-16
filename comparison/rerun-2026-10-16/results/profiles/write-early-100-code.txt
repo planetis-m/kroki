@@ -1,0 +1,204 @@
+--------------------------------------------------------------------------------
+-- Metadata
+--------------------------------------------------------------------------------
+Invocation:       /usr/bin/cg_annotate --auto=no /tmp/kroki-error-code/comparison/rerun-2026-10-16/results/cachegrind-write-early-100-code.out
+Command:          /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code.exe write-early 100 2000
+Events recorded:  Ir Bc Bcm Bi Bim
+Events shown:     Ir Bc Bcm Bi Bim
+Event sort order: Ir Bc Bcm Bi Bim
+Threshold:        0.1%
+Annotation:       off
+
+--------------------------------------------------------------------------------
+-- Summary
+--------------------------------------------------------------------------------
+Ir______________ Bc______________ Bcm___________ Bi____________ Bim_________ 
+
+649,598 (100.0%) 108,098 (100.0%) 3,845 (100.0%) 2,802 (100.0%) 234 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+-- File:function summary
+--------------------------------------------------------------------------------
+  Ir____________________ Bc___________________ Bcm_______________ Bi__________________ Bim_______________  file:function
+
+< 237,795 (36.6%, 36.6%) 24,890 (23.0%, 23.0%)  80  (2.1%,  2.1%)     1  (0.0%,  0.0%)   1  (0.4%,  0.4%)  /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/wor4alx7q1.c:
+   97,627 (15.0%)        12,845 (11.9%)         52  (1.4%)            1  (0.0%)          1  (0.4%)           main_0_wor4alx7q1
+   86,000 (13.2%)         8,000  (7.4%)          4  (0.1%)            0                  0                   toJson_0_I4ab1fy_wor4alx7q1
+   54,000  (8.3%)         4,000  (3.7%)          0                    0                  0                   consumeWrite_0_wor4alx7q1
+
+< 160,513 (24.7%, 61.3%) 27,180 (25.1%, 48.2%) 362  (9.4%, 11.5%)     1  (0.0%,  0.1%)   1  (0.4%,  0.9%)  /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c:
+   78,085 (12.0%)        14,013 (13.0%)         12  (0.3%)            0                  0                   equalStringsLong_0_sysvq0asl
+   20,804  (3.2%)         3,504  (3.2%)         17  (0.4%)            0                  0                   add_1_sysvq0asl
+   18,240  (2.8%)         3,625  (3.4%)         57  (1.5%)            0                  0                   dollarQ_1_sysvq0asl
+   13,421  (2.1%)         1,766  (1.6%)         19  (0.5%)            0                  0                   add_2_sysvq0asl
+   11,861  (1.8%)         1,452  (1.3%)         40  (1.0%)            0                  0                   ensureUniqueLong_0_sysvq0asl
+   10,000  (1.5%)         2,000  (1.9%)          0                    0                  0                   equalStrings_0_sysvq0asl
+    2,719  (0.4%)           242  (0.2%)         24  (0.6%)            0                  0                   getBigChunk_0_sysvq0asl
+    1,456  (0.2%)           168  (0.2%)         49  (1.3%)            0                  0                   rawAlloc_0_sysvq0asl
+      955  (0.1%)            92  (0.1%)         10  (0.3%)            0                  0                   splitChunk2_0_sysvq0asl
+      684  (0.1%)            57  (0.1%)          6  (0.2%)            0                  0                   addChunkToMatrix_0_sysvq0asl
+
+<  64,230  (9.9%, 71.2%) 23,889 (22.1%, 70.3%) 231  (6.0%, 17.5%) 2,426 (86.6%, 86.7%)  25 (10.7%, 11.5%)  ???:
+   38,019  (5.9%)         8,004  (7.4%)          3  (0.1%)            0                  0                   __memcmp_avx2_movbe
+   13,022  (2.0%)        12,993 (12.0%)         14  (0.4%)            0                  0                   __memset_avx2_unaligned_erms
+    7,133  (1.1%)         2,279  (2.1%)         73  (1.9%)            0                  0                   __memcpy_avx_unaligned_erms
+    2,609  (0.4%)            16  (0.0%)         12  (0.3%)        2,420 (86.4%)         19  (8.1%)           ???
+      722  (0.1%)           133  (0.1%)         11  (0.3%)            0                  0                   __ptmalloc_init
+
+<  53,128  (8.2%, 79.4%)  7,835  (7.2%, 77.5%) 374  (9.7%, 27.2%)     0  (0.0%, 86.7%)   0  (0.0%, 11.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c:
+   35,293  (5.4%)         5,656  (5.2%)        322  (8.4%)            0                  0                   do_lookup_x
+   10,734  (1.7%)         1,320  (1.2%)         24  (0.6%)            0                  0                   _dl_lookup_symbol_x
+    7,101  (1.1%)           859  (0.8%)         28  (0.7%)            0                  0                   check_match
+
+<  26,032  (4.0%, 83.4%)  4,009  (3.7%, 81.2%)   5  (0.1%, 27.4%)     0  (0.0%, 86.7%)   0  (0.0%, 11.5%)  /tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/kro9gjfk71.c:
+   26,000  (4.0%)         4,000  (3.7%)          1  (0.0%)            0                  0                   writeError_0_kro9gjfk71
+
+<  16,465  (2.5%, 85.9%)  3,980  (3.7%, 84.9%) 451 (11.7%, 39.1%)     0  (0.0%, 86.7%)   0  (0.0%, 11.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c:
+   16,268  (2.5%)         3,959  (3.7%)        442 (11.5%)            0                  0                   _dl_relocate_object_no_relro
+
+<  12,904  (2.0%, 87.9%)  2,824  (2.6%, 87.5%) 209  (5.4%, 44.5%)     0  (0.0%, 86.7%)   0  (0.0%, 11.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c:
+   12,100  (1.9%)         2,692  (2.5%)        164  (4.3%)            0                  0                   __GI___tunables_init
+
+<  10,782  (1.7%, 89.6%)  1,778  (1.6%, 89.2%) 156  (4.1%, 48.6%)     0  (0.0%, 86.7%)   0  (0.0%, 11.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-new-hash.h:_dl_lookup_symbol_x
+
+<   9,301  (1.4%, 91.0%)  1,054  (1.0%, 90.1%) 223  (5.8%, 54.4%)    68  (2.4%, 89.1%)  48 (20.5%, 32.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S:
+    9,244  (1.4%)         1,046  (1.0%)        221  (5.7%)           67  (2.4%)         47 (20.1%)           strcmp
+
+<   7,079  (1.1%, 92.1%)    960  (0.9%, 91.0%) 117  (3.0%, 57.4%)     0  (0.0%, 89.1%)   0  (0.0%, 32.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h:
+    7,034  (1.1%)           955  (0.9%)        114  (3.0%)            0                  0                   _dl_relocate_object_no_relro
+
+<   5,828  (0.9%, 93.0%)  1,370  (1.3%, 92.3%) 143  (3.7%, 61.1%)     0  (0.0%, 89.1%)   0  (0.0%, 32.1%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c:
+    5,756  (0.9%)         1,359  (1.3%)        139  (3.6%)            0                  0                   _dl_check_map_versions
+
+<   5,465  (0.8%, 93.8%)  1,219  (1.1%, 93.4%)  16  (0.4%, 61.6%)   214  (7.6%, 96.7%) 102 (43.6%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h:
+    5,435  (0.8%)         1,213  (1.1%)         15  (0.4%)          214  (7.6%)        102 (43.6%)           _dl_relocate_object_no_relro
+
+<   5,246  (0.8%, 94.6%)  1,212  (1.1%, 94.5%) 149  (3.9%, 65.4%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h:
+    4,275  (0.7%)         1,097  (1.0%)        107  (2.8%)            0                  0                   intel_check_word.constprop.0
+
+<   3,669  (0.6%, 95.2%)    717  (0.7%, 95.2%) 174  (4.5%, 70.0%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c:
+    1,855  (0.3%)           443  (0.4%)        119  (3.1%)            0                  0                   _dl_map_object_from_fd
+
+<   3,435  (0.5%, 95.7%)    687  (0.6%, 95.8%)  52  (1.4%, 71.3%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.h:__GI___tunables_init
+
+<   1,928  (0.3%, 96.0%)    276  (0.3%, 96.1%)  38  (1.0%, 72.3%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S:memset
+
+<   1,881  (0.3%, 96.3%)    445  (0.4%, 96.5%)  56  (1.5%, 73.8%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c:
+    1,273  (0.2%)           346  (0.3%)         34  (0.9%)            0                  0                   _dl_cache_libcmp
+
+<   1,860  (0.3%, 96.6%)    324  (0.3%, 96.8%)  38  (1.0%, 74.7%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../bits/stdlib-bsearch.h:intel_check_word.constprop.0
+
+<   1,581  (0.2%, 96.8%)    367  (0.3%, 97.1%)  78  (2.0%, 76.8%)     0  (0.0%, 96.7%)   0  (0.0%, 75.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c:
+    1,471  (0.2%)           367  (0.3%)         78  (2.0%)            0                  0                   _dl_map_object_deps
+
+<   1,565  (0.2%, 97.1%)    288  (0.3%, 97.4%) 118  (3.1%, 79.8%)    11  (0.4%, 97.1%)   7  (3.0%, 78.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c:
+    1,186  (0.2%)           231  (0.2%)         93  (2.4%)           11  (0.4%)          7  (3.0%)           dl_main
+
+<   1,129  (0.2%, 97.3%)    302  (0.3%, 97.7%)  68  (1.8%, 81.6%)     0  (0.0%, 97.1%)   0  (0.0%, 78.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/get-dynamic-info.h:_dl_map_object_from_fd
+
+<   1,059  (0.2%, 97.4%)    156  (0.1%, 97.8%)  46  (1.2%, 82.8%)     0  (0.0%, 97.1%)   0  (0.0%, 78.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-misc.c:
+    1,015  (0.2%)           153  (0.1%)         44  (1.1%)            0                  0                   _dl_name_match_p
+
+<     968  (0.1%, 97.6%)    115  (0.1%, 97.9%)   8  (0.2%, 83.0%)     0  (0.0%, 97.1%)   0  (0.0%, 78.6%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-protected.h:do_lookup_x
+
+<     922  (0.1%, 97.7%)    135  (0.1%, 98.1%)  59  (1.5%, 84.6%)     8  (0.3%, 97.4%)   2  (0.9%, 79.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-object.c:
+      772  (0.1%)           122  (0.1%)         52  (1.4%)            0                  0                   _dl_new_object
+
+<     719  (0.1%, 97.8%)     70  (0.1%, 98.1%)  14  (0.4%, 84.9%)     0  (0.0%, 97.4%)   0  (0.0%, 79.5%)  /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-runtime.c:_dl_fixup
+
+--------------------------------------------------------------------------------
+-- Function:file summary
+--------------------------------------------------------------------------------
+  Ir___________________ Bc___________________ Bcm_______________ Bi__________________ Bim_______________  function:file
+
+> 97,627 (15.0%, 15.0%) 12,845 (11.9%, 11.9%)  52  (1.4%,  1.4%)     1  (0.0%,  0.0%)   1  (0.4%,  0.4%)  main_0_wor4alx7q1:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/wor4alx7q1.c
+
+> 86,000 (13.2%, 28.3%)  8,000  (7.4%, 19.3%)   4  (0.1%,  1.5%)     0  (0.0%,  0.0%)   0  (0.0%,  0.4%)  toJson_0_I4ab1fy_wor4alx7q1:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/wor4alx7q1.c
+
+> 78,085 (12.0%, 40.3%) 14,013 (13.0%, 32.2%)  12  (0.3%,  1.8%)     0  (0.0%,  0.0%)   0  (0.0%,  0.4%)  equalStringsLong_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+> 54,000  (8.3%, 48.6%)  4,000  (3.7%, 35.9%)   0  (0.0%,  1.8%)     0  (0.0%,  0.0%)   0  (0.0%,  0.4%)  consumeWrite_0_wor4alx7q1:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/wor4alx7q1.c
+
+> 38,019  (5.9%, 54.5%)  8,004  (7.4%, 43.4%)   3  (0.1%,  1.8%)     0  (0.0%,  0.0%)   0  (0.0%,  0.4%)  __memcmp_avx2_movbe:???
+
+> 36,836  (5.7%, 60.1%)  5,771  (5.3%, 48.7%) 330  (8.6%, 10.4%)     0  (0.0%,  0.0%)   0  (0.0%,  0.4%)  do_lookup_x:
+  35,293  (5.4%)         5,656  (5.2%)        322  (8.4%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+     968  (0.1%)           115  (0.1%)          8  (0.2%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-protected.h
+
+> 29,125  (4.5%, 64.6%)  6,127  (5.7%, 54.4%) 571 (14.9%, 25.3%)   214  (7.6%,  7.7%) 102 (43.6%, 44.0%)  _dl_relocate_object_no_relro:
+  16,268  (2.5%)         3,959  (3.7%)        442 (11.5%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-reloc.c
+   7,034  (1.1%)           955  (0.9%)        114  (3.0%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/do-rel.h
+   5,435  (0.8%)         1,213  (1.1%)         15  (0.4%)          214  (7.6%)        102 (43.6%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86_64/dl-machine.h
+
+> 26,000  (4.0%, 68.6%)  4,000  (3.7%, 58.1%)   1  (0.0%, 25.3%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  writeError_0_kro9gjfk71:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/kro9gjfk71.c
+
+> 21,516  (3.3%, 71.9%)  3,098  (2.9%, 60.9%) 180  (4.7%, 30.0%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  _dl_lookup_symbol_x:
+  10,782  (1.7%)         1,778  (1.6%)        156  (4.1%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/generic/dl-new-hash.h
+  10,734  (1.7%)         1,320  (1.2%)         24  (0.6%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+
+> 20,804  (3.2%, 75.1%)  3,504  (3.2%, 64.2%)  17  (0.4%, 30.4%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  add_1_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+> 18,240  (2.8%, 77.9%)  3,625  (3.4%, 67.5%)  57  (1.5%, 31.9%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  dollarQ_1_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+> 15,535  (2.4%, 80.3%)  3,379  (3.1%, 70.6%) 216  (5.6%, 37.5%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  __GI___tunables_init:
+  12,100  (1.9%)         2,692  (2.5%)        164  (4.3%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.c
+   3,435  (0.5%)           687  (0.6%)         52  (1.4%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-tunables.h
+
+> 13,421  (2.1%, 82.4%)  1,766  (1.6%, 72.3%)  19  (0.5%, 38.0%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  add_2_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+> 13,022  (2.0%, 84.4%) 12,993 (12.0%, 84.3%)  14  (0.4%, 38.4%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  __memset_avx2_unaligned_erms:???
+
+> 11,861  (1.8%, 86.2%)  1,452  (1.3%, 85.6%)  40  (1.0%, 39.4%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  ensureUniqueLong_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+> 10,000  (1.5%, 87.8%)  2,000  (1.9%, 87.5%)   0  (0.0%, 39.4%)     0  (0.0%,  7.7%)   0  (0.0%, 44.0%)  equalStrings_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+>  9,264  (1.4%, 89.2%)  1,050  (1.0%, 88.5%) 221  (5.7%, 45.2%)    67  (2.4%, 10.1%)  47 (20.1%, 64.1%)  strcmp:
+   9,244  (1.4%)         1,046  (1.0%)        221  (5.7%)           67  (2.4%)         47 (20.1%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/strcmp-sse2.S
+
+>  7,263  (1.1%, 90.3%)    874  (0.8%, 89.3%)  31  (0.8%, 46.0%)     0  (0.0%, 10.1%)   0  (0.0%, 64.1%)  check_match:
+   7,101  (1.1%)           859  (0.8%)         28  (0.7%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-lookup.c
+
+>  7,133  (1.1%, 91.4%)  2,279  (2.1%, 91.4%)  73  (1.9%, 47.9%)     0  (0.0%, 10.1%)   0  (0.0%, 64.1%)  __memcpy_avx_unaligned_erms:???
+
+>  6,135  (0.9%, 92.3%)  1,421  (1.3%, 92.7%) 145  (3.8%, 51.7%)     0  (0.0%, 10.1%)   0  (0.0%, 64.1%)  intel_check_word.constprop.0:
+   4,275  (0.7%)         1,097  (1.0%)        107  (2.8%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../sysdeps/x86/dl-cacheinfo.h
+   1,860  (0.3%)           324  (0.3%)         38  (1.0%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/../bits/stdlib-bsearch.h
+
+>  5,768  (0.9%, 93.2%)  1,359  (1.3%, 94.0%) 139  (3.6%, 55.3%)     4  (0.1%, 10.2%)   1  (0.4%, 64.5%)  _dl_check_map_versions:
+   5,756  (0.9%)         1,359  (1.3%)        139  (3.6%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-version.c
+
+>  3,580  (0.6%, 93.8%)    837  (0.8%, 94.7%) 223  (5.8%, 61.1%)     0  (0.0%, 10.2%)   0  (0.0%, 64.5%)  _dl_map_object_from_fd:
+   1,855  (0.3%)           443  (0.4%)        119  (3.1%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-load.c
+   1,129  (0.2%)           302  (0.3%)         68  (1.8%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/get-dynamic-info.h
+
+>  2,719  (0.4%, 94.2%)    242  (0.2%, 94.9%)  24  (0.6%, 61.7%)     0  (0.0%, 10.2%)   0  (0.0%, 64.5%)  getBigChunk_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+>  2,609  (0.4%, 94.6%)     16  (0.0%, 95.0%)  12  (0.3%, 62.0%) 2,420 (86.4%, 96.6%)  19  (8.1%, 72.6%)  ???:???
+
+>  1,978  (0.3%, 94.9%)    290  (0.3%, 95.2%)  44  (1.1%, 63.1%)     0  (0.0%, 96.6%)   0  (0.0%, 72.6%)  memset:
+   1,928  (0.3%)           276  (0.3%)         38  (1.0%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
+
+>  1,570  (0.2%, 95.2%)    329  (0.3%, 95.5%) 120  (3.1%, 66.3%)    11  (0.4%, 97.0%)   7  (3.0%, 75.6%)  dl_main:
+   1,186  (0.2%)           231  (0.2%)         93  (2.4%)           11  (0.4%)          7  (3.0%)           /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/rtld.c
+
+>  1,495  (0.2%, 95.4%)    368  (0.3%, 95.9%)  79  (2.1%, 68.3%)     4  (0.1%, 97.1%)   2  (0.9%, 76.5%)  _dl_map_object_deps:
+   1,471  (0.2%)           367  (0.3%)         78  (2.0%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-deps.c
+
+>  1,456  (0.2%, 95.6%)    168  (0.2%, 96.0%)  49  (1.3%, 69.6%)     0  (0.0%, 97.1%)   0  (0.0%, 76.5%)  rawAlloc_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+>  1,273  (0.2%, 95.8%)    346  (0.3%, 96.4%)  34  (0.9%, 70.5%)     0  (0.0%, 97.1%)   0  (0.0%, 76.5%)  _dl_cache_libcmp:/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-cache.c
+
+>  1,015  (0.2%, 96.0%)    153  (0.1%, 96.5%)  44  (1.1%, 71.6%)     0  (0.0%, 97.1%)   0  (0.0%, 76.5%)  _dl_name_match_p:/usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-misc.c
+
+>    955  (0.1%, 96.1%)     92  (0.1%, 96.6%)  10  (0.3%, 71.9%)     0  (0.0%, 97.1%)   0  (0.0%, 76.5%)  splitChunk2_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+
+>    841  (0.1%, 96.2%)    122  (0.1%, 96.7%)  52  (1.4%, 73.2%)     7  (0.2%, 97.4%)   2  (0.9%, 77.4%)  _dl_new_object:
+     772  (0.1%)           122  (0.1%)         52  (1.4%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-object.c
+
+>    737  (0.1%, 96.3%)     70  (0.1%, 96.8%)  14  (0.4%, 73.6%)     4  (0.1%, 97.5%)   4  (1.7%, 79.1%)  _dl_fixup:
+     719  (0.1%)            70  (0.1%)         14  (0.4%)            0                  0                   /usr/src/debug/glibc-2.43-9.fc44.x86_64/elf/dl-runtime.c
+
+>    722  (0.1%, 96.5%)    133  (0.1%, 96.9%)  11  (0.3%, 73.9%)     0  (0.0%, 97.5%)   0  (0.0%, 79.1%)  __ptmalloc_init:???
+
+>    684  (0.1%, 96.6%)     57  (0.1%, 96.9%)   6  (0.2%, 74.0%)     0  (0.0%, 97.5%)   0  (0.0%, 79.1%)  addChunkToMatrix_0_sysvq0asl:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code/c/wor4alx7q1/sysvq0asl.c
+

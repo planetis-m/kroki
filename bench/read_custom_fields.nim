@@ -10,7 +10,7 @@ type Response = object
   retry: int
 
 proc readJson*(dst: var Response; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode.} =
   for field in p.jsonFields:
     if field == "id":
       readJson(dst.id, p, unknownFields)

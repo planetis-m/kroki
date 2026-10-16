@@ -14,16 +14,16 @@ var cleanups {.threadvar.}: int
 var reachedAfterError {.threadvar.}: int
 
 proc readJson(dst: var Custom; p: var JsonParser;
-              policy: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
+              policy: UnknownFieldPolicy) {.raises: JsonErrorCode.} =
   defer: inc cleanups
   readJson(dst.value, p, policy)
 
-proc writeJson(w: var JsonWriter; v: Failing) {.raises: JsonErrorCode, noinline.} =
+proc writeJson(w: var JsonWriter; v: Failing) {.raises: JsonErrorCode.} =
   w.write "allocated writer storage"
   w.writeError()
   inc reachedAfterError
 
-proc parent(input: string): Custom {.raises: JsonErrorCode, noinline.} =
+proc parent(input: string): Custom {.raises: JsonErrorCode.} =
   result = fromJson(input, Custom)
 
 proc main() =
@@ -40,7 +40,7 @@ proc main() =
     let detail = lastJsonError
     check detail.kind == jeDigitExpected and detail.pos == 0, "line 41"
     check $detail == "JSON at byte 0: expected digit", "line 42"
-    check e == detail.kind, "line 43"
+    check e == SyntaxError, "line 43"
     # A saved diagnostic survives a nested parse failure in this handler.
     try: discard fromJson("[1,]", seq[int])
     except: discard

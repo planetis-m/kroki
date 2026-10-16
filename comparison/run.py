@@ -12,8 +12,9 @@ import subprocess
 import time
 
 HERE=Path(__file__).resolve().parent
-RESULTS=HERE/'results'
-BUILD=HERE/'build'
+RUN_DIR=Path(os.environ.get('KROKI_RUN_DIR',str(HERE/'rerun-2026-10-16')))
+RESULTS=RUN_DIR/'results'
+BUILD=RUN_DIR/'build'
 BASELINE=Path(os.environ.get('KROKI_BASELINE','/home/ageralis/Projects/kroki'))
 ROOTS={'baseline': BASELINE, 'code': HERE.parent, 'object': Path(os.environ.get('KROKI_OBJECT','/tmp/kroki-error-object'))}
 SCENARIOS=['scalar','deep','diagnostic','record-early','record-late','array','string','unknown','write-early','write-late','jsonlines']
@@ -39,7 +40,10 @@ def build():
               'cpu':run(['lscpu']).stdout, 'pinned_cpu':CPU,
               'memory_manager':'default atomicArc', 'allocator':'default native',
               'date_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
-              'counter_iterations':COUNTER_N,'commands':[], 'sources':{}}
+              'counter_iterations':COUNTER_N,'commands':[], 'sources':{},
+              'nimony_dirty':run(['git','-C',BASELINE.parent/'nimony','status','--short']).stdout,
+              'workload_sha256':hashlib.sha256((HERE/'workload.nim').read_bytes()).hexdigest(),
+              'result_sha256':hashlib.sha256((BASELINE.parent/'nimony/lib/std/result.nim').read_bytes()).hexdigest()}
     for mode,root in ROOTS.items():
         metadata['sources'][mode]={'path':str(root),'sha256':hashlib.sha256((root/'src/kroki.nim').read_bytes()).hexdigest()}
         for alloc in [False,True]:
@@ -121,9 +125,9 @@ def timings():
         for frequency in FREQUENCIES:
             # Same iteration count for the three modes in a comparison. Aim for
             # >=150 ms per baseline sample, minimizing startup and timer noise.
-            n=10000
+            n=100000
             start=time.perf_counter();run(command('baseline',scenario,frequency,n));elapsed=time.perf_counter()-start
-            n=max(10000,min(10000000,int(n*0.2/max(elapsed,0.00001))))
+            n=max(10000,min(30000000,int(n*0.12/max(elapsed,0.00001))))
             n=((n+99)//100)*100
             file=RESULTS/f'timing-{scenario}-{frequency}.json'
             commands=[shlex.join(map(str,command(mode,scenario,frequency,n))) for mode in MODES]

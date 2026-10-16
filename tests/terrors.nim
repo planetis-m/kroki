@@ -10,7 +10,7 @@ type
     value: int
 
 proc readJson(dst: var UnclosedObject; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
+              unknownFields: UnknownFieldPolicy) {.raises: JsonErrorCode.} =
   # Abandons the object after its first field, leaving the container open so
   # `checkedFromJson`'s final depth check reports `jeContainerUnterminated`.
   for _ in p.jsonFields:

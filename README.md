@@ -3,7 +3,7 @@
 
 Typed JSON for Nimony. This isolated branch compares `JsonErrorCode` exceptions
 with the unchanged Result API at commit `90f5ada` and the other experimental
-branch. See [the comparison report](comparison/REPORT.md) for measurements,
+branch. See [the current comparison report](comparison/rerun-2026-10-16/REPORT.md) for measurements,
 compiler limitations, and the recommendation. Nothing has been merged.
 
 `fromJson` returns the requested value and `toJson` returns a string. Both
@@ -32,10 +32,11 @@ except JsonErrorCode as e: echo $lastJsonError
 except: echo "unexpected exception type"
 ```
 
-`JsonErrorCode` aliases `JsonErrorKind`. Catch the enum and immediately copy
+`JsonErrorCode` aliases the system `ErrorCode`. Parsing raises `SyntaxError`
+and encoding raises `ValueError`. Catch the code and immediately copy
 `lastJsonError` if you need its `kind` and byte `pos`. This thread-local slot
-is overwritten by the next failure on the same thread; it is a workaround
-for a compiler bug with plain object exception values. `$lastJsonError`
+is overwritten by the next failure on the same thread. Current Nimony
+intentionally rejects domain enums and plain objects as raised values. `$lastJsonError`
 formats the same descriptive message as the baseline. Text is created on demand.
 
 ## Recover after bad JSON Lines
@@ -59,7 +60,7 @@ from the consumer's loop body are outside the iterator's decode handler.
 ## Custom readers and writers
 
 Use the same `readJson` / `writeJson` overloads and parser/writer operations as
-the baseline. Add the typed effect and `noinline` to custom overloads:
+the baseline. Add the typed effect to custom overloads:
 
 ```nim
 type Page = object
@@ -67,14 +68,14 @@ type Page = object
   status: string
 
 proc readJson(dst: var Page; p: var JsonParser;
-              policy: UnknownFieldPolicy) {.raises: JsonErrorCode, noinline.} =
+              policy: UnknownFieldPolicy) {.raises: JsonErrorCode.} =
   for field in p.jsonFields:
     if field == "number": readJson(dst.number, p, policy)
     elif field == "status": readJson(dst.status, p, policy)
     elif policy == ufReject: p.parseError(jeUnknownField)
     else: p.skipJson()
 
-proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonErrorCode, noinline.} =
+proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonErrorCode.} =
   w.write "{\"number\":"
   writeJson(w, page.number)
   w.write ",\"status\":"
@@ -84,9 +85,7 @@ proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonErrorCode, noinline.
 
 `parseError` and `writeError` immediately propagate the first failure. Code
 after a failed read/write does not execute; `defer` still executes. The
-`noinline` annotations work around a verified Nimony inliner bug that can
-lose a raised error. Small raising library overloads and entry points carry
-the same protection. This requirement affects both speed and maintainability.
+current compiler passes the former inliner reproducer; the old extra `noinline` annotations have been removed and all tests pass.
 
 ## Build and validate
 

@@ -1,0 +1,277 @@
+[
+  {
+    "scenario": "scalar",
+    "frequency": 0,
+    "output": "246913578000 2000 0"
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 1,
+    "output": "244444442940 1980 20"
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 10,
+    "output": "222222227400 1800 200"
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 50,
+    "output": "123456825000 1000 1000"
+  },
+  {
+    "scenario": "scalar",
+    "frequency": 100,
+    "output": "72000 0 2000"
+  },
+  {
+    "scenario": "deep",
+    "frequency": 0,
+    "output": "246913578000 2000 0"
+  },
+  {
+    "scenario": "deep",
+    "frequency": 1,
+    "output": "244444442940 1980 20"
+  },
+  {
+    "scenario": "deep",
+    "frequency": 10,
+    "output": "222222227400 1800 200"
+  },
+  {
+    "scenario": "deep",
+    "frequency": 50,
+    "output": "123456825000 1000 1000"
+  },
+  {
+    "scenario": "deep",
+    "frequency": 100,
+    "output": "72000 0 2000"
+  },
+  {
+    "scenario": "diagnostic",
+    "frequency": 0,
+    "output": "246913578000 2000 0"
+  },
+  {
+    "scenario": "diagnostic",
+    "frequency": 1,
+    "output": "244444443520 1980 20"
+  },
+  {
+    "scenario": "diagnostic",
+    "frequency": 10,
+    "output": "222222233200 1800 200"
+  },
+  {
+    "scenario": "diagnostic",
+    "frequency": 50,
+    "output": "123456854000 1000 1000"
+  },
+  {
+    "scenario": "diagnostic",
+    "frequency": 100,
+    "output": "130000 0 2000"
+  },
+  {
+    "scenario": "record-early",
+    "frequency": 0,
+    "output": "212000 2000 0"
+  },
+  {
+    "scenario": "record-early",
+    "frequency": 1,
+    "output": "210200 1980 20"
+  },
+  {
+    "scenario": "record-early",
+    "frequency": 10,
+    "output": "194000 1800 200"
+  },
+  {
+    "scenario": "record-early",
+    "frequency": 50,
+    "output": "122000 1000 1000"
+  },
+  {
+    "scenario": "record-early",
+    "frequency": 100,
+    "output": "32000 0 2000"
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 0,
+    "output": "212000 2000 0"
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 1,
+    "output": "213880 1980 20"
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 10,
+    "output": "230800 1800 200"
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 50,
+    "output": "306000 1000 1000"
+  },
+  {
+    "scenario": "record-late",
+    "frequency": 100,
+    "output": "400000 0 2000"
+  },
+  {
+    "scenario": "array",
+    "frequency": 0,
+    "output": "512000 2000 0"
+  },
+  {
+    "scenario": "array",
+    "frequency": 1,
+    "output": "525720 1980 20"
+  },
+  {
+    "scenario": "array",
+    "frequency": 10,
+    "output": "649200 1800 200"
+  },
+  {
+    "scenario": "array",
+    "frequency": 50,
+    "output": "1198000 1000 1000"
+  },
+  {
+    "scenario": "array",
+    "frequency": 100,
+    "output": "1884000 0 2000"
+  },
+  {
+    "scenario": "string",
+    "frequency": 0,
+    "output": "146000 2000 0"
+  },
+  {
+    "scenario": "string",
+    "frequency": 1,
+    "output": "146220 1980 20"
+  },
+  {
+    "scenario": "string",
+    "frequency": 10,
+    "output": "148200 1800 200"
+  },
+  {
+    "scenario": "string",
+    "frequency": 50,
+    "output": "157000 1000 1000"
+  },
+  {
+    "scenario": "string",
+    "frequency": 100,
+    "output": "168000 0 2000"
+  },
+  {
+    "scenario": "unknown",
+    "frequency": 0,
+    "output": "84000 2000 0"
+  },
+  {
+    "scenario": "unknown",
+    "frequency": 1,
+    "output": "85440 1980 20"
+  },
+  {
+    "scenario": "unknown",
+    "frequency": 10,
+    "output": "98400 1800 200"
+  },
+  {
+    "scenario": "unknown",
+    "frequency": 50,
+    "output": "156000 1000 1000"
+  },
+  {
+    "scenario": "unknown",
+    "frequency": 100,
+    "output": "228000 0 2000"
+  },
+  {
+    "scenario": "write-early",
+    "frequency": 0,
+    "output": "750000 2000 0"
+  },
+  {
+    "scenario": "write-early",
+    "frequency": 1,
+    "output": "743100 1980 20"
+  },
+  {
+    "scenario": "write-early",
+    "frequency": 10,
+    "output": "681000 1800 200"
+  },
+  {
+    "scenario": "write-early",
+    "frequency": 50,
+    "output": "405000 1000 1000"
+  },
+  {
+    "scenario": "write-early",
+    "frequency": 100,
+    "output": "60000 0 2000"
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 0,
+    "output": "750000 2000 0"
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 1,
+    "output": "750460 1980 20"
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 10,
+    "output": "754600 1800 200"
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 50,
+    "output": "773000 1000 1000"
+  },
+  {
+    "scenario": "write-late",
+    "frequency": 100,
+    "output": "796000 0 2000"
+  },
+  {
+    "scenario": "jsonlines",
+    "frequency": 0,
+    "output": "84000 2000 0"
+  },
+  {
+    "scenario": "jsonlines",
+    "frequency": 1,
+    "output": "83360 1980 20"
+  },
+  {
+    "scenario": "jsonlines",
+    "frequency": 10,
+    "output": "105800 1800 200"
+  },
+  {
+    "scenario": "jsonlines",
+    "frequency": 50,
+    "output": "173000 1000 1000"
+  },
+  {
+    "scenario": "jsonlines",
+    "frequency": 100,
+    "output": "218000 0 2000"
+  }
+]

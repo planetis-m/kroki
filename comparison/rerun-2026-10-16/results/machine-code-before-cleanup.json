@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    ".text": "0186ebeedc5ad88600991de09bba1ff338d66b95b52b3c4e3097f01e46b70138",
+    ".rodata": "877b7069c9ec1e0398776b5dd5f0b6ce89bb380b08d3e26a7612bdf7c0f53b89",
+    ".data": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  "code": {
+    ".text": "d375fa2ae08e92f16049ed9efb1a710d86e70c26e04718bfbc7ea27045022610",
+    ".rodata": "fda2953ffba8727f0f3f444007af4135390904b15720d5cef51bbe5f5ca7d5f4",
+    ".data": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  "object": {
+    ".text": "c2eb2a5094be0f6abaf2e45406be49a9d724f355982770f76c66c72771999b1d",
+    ".rodata": "b7707df932ea0b204bac057dd2d7b9dcc515938ee629f2abde08ab3a87faf44d",
+    ".data": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  }
+}

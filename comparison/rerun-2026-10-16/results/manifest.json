@@ -1,0 +1,125 @@
+{
+  "baseline_commit": "90f5ada28939e512a4d572ba72e53352bd644426",
+  "nimony_commit": "470692f7164e10e27daa2385f279629d53038593",
+  "nimony_version": "0.6.3 [linux; amd64]",
+  "gcc": "gcc (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)",
+  "uname": "Linux toolbx 7.2.10-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Oct 11 18:11:51 UTC 2026 x86_64 GNU/Linux",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           42 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  14\nOn-line CPU(s) list:                     0-13\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 5 225H\nCPU family:                              6\nModel:                                   197\nThread(s) per core:                      1\nCore(s) per socket:                      14\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      44%\nCPU max MHz:                             4900.0000\nCPU min MHz:                             400.0000\nBogoMIPS:                                7372.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lass lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               448 KiB (12 instances)\nL1i cache:                               768 KiB (12 instances)\nL2 cache:                                22 MiB (7 instances)\nL3 cache:                                18 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-13\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "pinned_cpu": 0,
+  "memory_manager": "default atomicArc",
+  "allocator": "default native",
+  "date_utc": "2026-10-16T20:54:13Z",
+  "counter_iterations": 2000,
+  "commands": [
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/home/ageralis/Projects/kroki/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/baseline",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/baseline.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/home/ageralis/Projects/kroki/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/baseline-alloc",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/baseline-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-code/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "-d:codeExceptions",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-code/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code-alloc",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:codeExceptions",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-object/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/object",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/object.exe",
+      "--cc:/tmp/kroki-error-code/comparison/profile-gcc",
+      "-d:objectExceptions",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ],
+    [
+      "nimony",
+      "c",
+      "--ff",
+      "-d:release",
+      "--path:/tmp/kroki-error-object/src",
+      "--nimcache:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/object-alloc",
+      "--out:/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/object-alloc.exe",
+      "--cc:/tmp/kroki-error-code/comparison/alloc-gcc",
+      "-d:objectExceptions",
+      "-d:allocationProbe",
+      "/tmp/kroki-error-code/comparison/workload.nim"
+    ]
+  ],
+  "sources": {
+    "baseline": {
+      "path": "/home/ageralis/Projects/kroki",
+      "sha256": "c70a7077b424947f50b121deab0d6b6b4fa110ae62944d226b4ce151ab1f38e6",
+      "binary_bytes": 742616,
+      "stripped_bytes": 121592,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 116431\t    636\t  11104\t 128171\t  1f4ab\t/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/baseline.exe\n"
+    },
+    "code": {
+      "path": "/tmp/kroki-error-code",
+      "sha256": "d0dff31ad9ad6ac24bec631f6fbd95bd52b4a76f14127cb9ddfdf7021c9e6bc0",
+      "binary_bytes": 785768,
+      "stripped_bytes": 129784,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 120543\t    636\t  11112\t 132291\t  204c3\t/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/code.exe\n"
+    },
+    "object": {
+      "path": "/tmp/kroki-error-object",
+      "sha256": "92e7c62d15e3dd1b2786cbf2e6e5f379f610f2fc0e8f9d69f9cdb0990b55a59c",
+      "binary_bytes": 822104,
+      "stripped_bytes": 133880,
+      "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n 123871\t    636\t  11096\t 135603\t  211b3\t/tmp/kroki-error-code/comparison/rerun-2026-10-16/build/object.exe\n"
+    }
+  },
+  "nimony_dirty": "",
+  "workload_sha256": "542950a89b47ef582f22b5c3649f287a6e92cb839cf254d481696d1f1eee35eb",
+  "result_sha256": "d45d709eac9669faaf5a3f5fb1c32b507d90806e9ab4ecfccf17573c035d0421",
+  "compiler_binary_sha256": {
+    "nimony": "2d2823e2f052b828e35fa22c2a222fe0f3848c46b6b663bd7ca55e5193156c29",
+    "nimsem": "6a2fb86ea8c27b4d470c4eb1e0a36b222824e3cf76ca003bde33f6c3e1269e7b",
+    "hastur": "da8e77fc5637689b857d5d8642c416f16a5381164bc0b8746614df21380018fc",
+    "shoggoth": "1c1d728de7da2074088e31006ade90e96f8635a444d8229e5a4223b0dfd3a67b"
+  },
+  "adaptations": [
+    "Domain enum raises rejected on new compiler; JsonErrorCode aliases ErrorCode; raise SyntaxError/ValueError and keep exact JsonError in lastJsonError.",
+    "Removed exception-specific noinline workarounds and restored baseline inline choices; fixed inliner probe and full suites pass."
+  ],
+  "syntax_cleanup": "Removed redundant duplicate inline pragma tokens after measurement. Executable text, rodata, data are identical after rebuilding; see machine-code-verification.json. Pre-cleanup measured source copies are in measured-sources/."
+}
