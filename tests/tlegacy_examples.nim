@@ -39,7 +39,7 @@ type
   ResponseStatus = enum
     completed, inProgress = "in_progress", unknown
 
-proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException.} =
   case p.kind
   of jkString:
     dst = Content(kind: text)
@@ -50,14 +50,14 @@ proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPo
   else:
     p.parseError()
 
-proc writeJson(w: var JsonWriter; value: Content) {.raises: JsonException, noinline.} =
+proc writeJson(w: var JsonWriter; value: Content) {.raises: JsonException.} =
   case value.kind
   of text:
     writeJson(w, value.body)
   of parts:
     writeJson(w, value.items)
 
-proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.raises: JsonException.} =
   for field in p.jsonFields:
     if field == "number":
       readJson(dst.number, p, unknownFields)
@@ -69,7 +69,7 @@ proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolic
       p.skipJson()
 
 proc readJson(dst: var ResponseStatus; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+              unknownFields: UnknownFieldPolicy) {.raises: JsonException.} =
   readJson(dst, p, unknownFields, unknown)
 
 proc quickStart() =

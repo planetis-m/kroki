@@ -9,7 +9,7 @@ type ResponseStatus = enum
   completed, inProgress = "in_progress", failed, cancelled, queued, incomplete, unknown
 
 proc readJson*(dst: var ResponseStatus; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+               unknownFields: UnknownFieldPolicy) {.raises: JsonException.} =
   readJson(dst, p, unknownFields, unknown)
 
 const Count = 20_000

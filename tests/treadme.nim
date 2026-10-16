@@ -15,14 +15,14 @@ type Page = object
   status: string
 
 proc readJson(dst: var Page; p: var JsonParser;
-              policy: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+              policy: UnknownFieldPolicy) {.raises: JsonException.} =
   for field in p.jsonFields:
     if field == "number": readJson(dst.number, p, policy)
     elif field == "status": readJson(dst.status, p, policy)
     elif policy == ufReject: p.parseError(jeUnknownField)
     else: p.skipJson()
 
-proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonException, noinline.} =
+proc writeJson(w: var JsonWriter; page: Page) {.raises: JsonException.} =
   w.write "{\"number\":"
   writeJson(w, page.number)
   w.write ",\"status\":"

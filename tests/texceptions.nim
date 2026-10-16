@@ -14,16 +14,16 @@ var cleanups {.threadvar.}: int
 var reachedAfterError {.threadvar.}: int
 
 proc readJson(dst: var Custom; p: var JsonParser;
-              policy: UnknownFieldPolicy) {.raises: JsonException, noinline.} =
+              policy: UnknownFieldPolicy) {.raises: JsonException.} =
   defer: inc cleanups
   readJson(dst.value, p, policy)
 
-proc writeJson(w: var JsonWriter; v: Failing) {.raises: JsonException, noinline.} =
+proc writeJson(w: var JsonWriter; v: Failing) {.raises: JsonException.} =
   w.write "allocated writer storage"
   w.writeError()
   inc reachedAfterError
 
-proc parent(input: string): Custom {.raises: JsonException, noinline.} =
+proc parent(input: string): Custom {.raises: JsonException.} =
   result = fromJson(input, Custom)
 
 proc main() =
