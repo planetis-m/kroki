@@ -914,9 +914,8 @@ proc writeObject[T: object|tuple](w: var JsonWriter; value: T) {.inline.} =
   var comma = false
   for name, field in fieldPairs(value):
     w.putComma(comma)
-    w.put '"'
-    w.write name
-    w.write "\":"
+    const key = "\"" & name & "\":"
+    w.write key
     writeJson(w, field)
   w.put '}'
 
