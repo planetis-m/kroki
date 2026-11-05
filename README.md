@@ -21,9 +21,9 @@ string, without building a JSON DOM or scalar token objects.
 
 ## Requirements
 
-Nimony 0.6.3 or later, plus the `sink` change to `ok`/`err` in `std/result`
-(a pull request pending upstream). The library is a single file with no
-dependencies beyond the Nimony stdlib.
+Nimony 0.6.3 or later, from a checkout that has the `sink` change to
+`ok`/`err` in `std/result` (nim-lang/nimony#2683). The library is a single
+file with no dependencies beyond the Nimony stdlib.
 
 ## Install
 

@@ -13,8 +13,9 @@ Keep the public surface this small:
 - Customization is ordinary `readJson`/`writeJson` overloads, with
   `JsonParser` (`kind`, `jsonFields`, `skipJson`, `hasError`, `parseError`)
   and `JsonWriter` (`write`, `escapeJson`, `writeError`).
-- Also public: `RawJson`, `CanonRawJson`, `JsonError`, `JsonErrorKind` and
-  `UnknownFieldPolicy`.
+- Also public: `RawJson`, `CanonRawJson`, `JsonError`, `JsonErrorKind`,
+  `JsonKind`, `UnknownFieldPolicy`, and `==`/`$` on borrowed
+  `openArray[char]` field names.
 
 Don't add hooks, visitors, registries or runtime polymorphism. Anything new
 public needs a reason that a custom reader or writer can't work around.
@@ -51,6 +52,8 @@ public needs a reason that a custom reader or writer can't work around.
   code blocks, so change both together.
 - Add a focused test for every parser fast path or fallback change, and an
   `expectError` line in `terrors.nim` for every new error kind.
+  `jeOutOfMemory` needs a capped heap instead, so `toom.nim` runs with the
+  per-test flags in `tester.nim`.
 - `case` on a `Result` doesn't compile inside `{.untyped.}` generics yet, so
   test helpers use `isErr`/`get`/`error`. Avoid `unsafeGet`, which raises.
 
