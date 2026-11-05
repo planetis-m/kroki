@@ -242,12 +242,37 @@ proc readHex(p: var JsonParser): int =
       result = (a shl 12) or (b shl 8) or (c shl 4) or d
       p.pos = i + 4
 
-template scanStringRun(p: JsonParser) =
-  # Advances `p` over the next run of bytes that are neither `"` nor `\`.
-  # The cursor lives in a local so the code generator keeps it in a register.
+template byteMatches(word, pattern: uint64): uint64 =
+  # The high bit of every byte of `word` that equals the byte repeated in
+  # `pattern`. Bits above the lowest one can be false positives.
+  let x = word xor pattern
+  (x - 0x0101010101010101'u64) and not x and 0x8080808080808080'u64
+
+template scanStringRun(p: JsonParser; byWords: bool) =
+  # Advances `p` to the next `"` or `\`, or to the end. The cursor lives in a
+  # local so the code generator keeps it in a register. `byWords` tests eight
+  # bytes at a time while eight remain: a win for decoded string values, a
+  # loss for object keys and skipped strings, which are usually short.
   var pos = p.pos
-  while pos < p.data.len and p.data[pos] != '"' and p.data[pos] != '\\':
-    inc pos
+  var scanning = true
+  when byWords and not defined(bigEndian):
+    while scanning and pos < p.data.len - 7:
+      var word = 0'u64  # the first input byte is the low byte
+      copyMem(addr word, addr p.data[pos], 8)
+      let stops = byteMatches(word, 0x2222222222222222'u64) or
+        byteMatches(word, 0x5c5c5c5c5c5c5c5c'u64)
+      if stops == 0'u64:
+        inc pos, 8
+      else:
+        # The bits below the first stop bit fill the bytes before it; count
+        # those bytes by summing one bit of each into the top byte.
+        let below = ((stops - 1'u64) and not stops) shr 8
+        let sums = (below and 0x0101010101010101'u64) * 0x0101010101010101'u64
+        inc pos, int(sums shr 56)
+        scanning = false
+  if scanning:
+    while pos < p.data.len and p.data[pos] != '"' and p.data[pos] != '\\':
+      inc pos
   p.pos = pos
 
 proc parseStringBody(p: var JsonParser; dst: var string): bool =
@@ -259,7 +284,7 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
   var runStart = p.pos
   var closed = false
   while not closed and p.pos < p.data.len:
-    scanStringRun(p)
+    scanStringRun(p, true)
     if p.pos < p.data.len:
       let c = p.data[p.pos]
       if c == '"':
@@ -485,7 +510,7 @@ proc nextField(p: var JsonParser; first: var bool; nameStart, nameStop: var int;
     else:
       inc p.pos
       let start = p.pos
-      scanStringRun(p)
+      scanStringRun(p, false)
       if p.pos < p.data.len and p.data[p.pos] == '"':
         escaped = false
         nameStart = start
@@ -533,7 +558,7 @@ proc skipString(p: var JsonParser) =
   if p.openString():
     var closed = false
     while not closed and p.pos < p.data.len:
-      scanStringRun(p)
+      scanStringRun(p, false)
       if p.pos < p.data.len:
         if p.data[p.pos] == '"':
           inc p.pos

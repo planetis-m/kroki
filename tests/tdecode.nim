@@ -182,8 +182,24 @@ proc parsejsonCompatibleDepth() =
   let rejected = repeat('[', 1_002) & repeat(']', 1_002)
   check rejects(rejected, RawJson)
 
+proc stringScanBoundaries() =
+  # String values are scanned eight bytes at a time: put the first quote or
+  # backslash at every offset of the first two words and of the short tail,
+  # next to bytes that differ from `"` or `\` only in the high bit.
+  for length in 0..20:
+    for at in 0..length:
+      let before = repeat('a', at)
+      let after = repeat("\xa2\xdc", length - at)
+      check decoded("\"" & before & "\"", string) == before
+      check decoded("\"" & before & "\\n" & after & "\"", string) ==
+        before & "\n" & after
+      check decoded("[\"" & before & "\",\"" & after & "\"]", seq[string]) ==
+        @[before, after]
+      check rejects("\"" & before & after, string)
+
 proc main() =
   objectRoundTrip()
+  stringScanBoundaries()
   strictEnum()
   escapedFieldNames()
   rawValues()
