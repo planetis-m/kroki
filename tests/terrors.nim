@@ -59,6 +59,24 @@ proc everyErrorKind() =
   expectError("{\"name\":\"x\",\"extra\":1}", Sample, jeUnknownField, 20, ufReject)
   expectError("[1,\"x\"]", Triple, jeLengthMismatch, 7)
 
+proc integerErrorPositions() =
+  # Overflow is reported at the first digit that does not fit.
+  expectError("128", int8, jeIntOverflow, 2)
+  expectError("-129", int8, jeIntOverflow, 3)
+  expectError("1000", int8, jeIntOverflow, 3)
+  expectError("256", uint8, jeIntOverflow, 2)
+  expectError("-256", uint8, jeIntOverflow, 3)
+  expectError("-1", uint8, jeUnsignedNegative, 2)
+  expectError("9223372036854775808", int64, jeIntOverflow, 18)
+  expectError("-9223372036854775809", int64, jeIntOverflow, 19)
+  expectError("18446744073709551616", uint64, jeIntOverflow, 19)
+  expectError("184467440737095516150", uint64, jeIntOverflow, 20)
+  expectError("0018446744073709551616", uint64, jeIntOverflow, 21)
+  expectError("-x", int8, jeDigitExpected, 1)
+  expectError(" -", uint8, jeIntIncomplete, 1)
+  expectError("12e3", uint16, jeIntExpected, 2)
+  expectError("-7E1", int32, jeIntExpected, 2)
+
 proc firstErrorWins() =
   # Later failures are ignored; only the first recorded error is reported.
   expectError("[x,y,z]", seq[int], jeDigitExpected, 1)
@@ -88,6 +106,7 @@ proc errorMessages() =
 
 proc main() =
   everyErrorKind()
+  integerErrorPositions()
   firstErrorWins()
   errorMessages()
 
