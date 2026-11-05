@@ -11,7 +11,7 @@
 
 {.feature: "staticContracts".}
 
-import std/[options, result, sets, tables]
+import std/[opt, result, sets, tables]
 from std/parseutils import parseFloat
 
 type
@@ -704,7 +704,7 @@ proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
   if not p.readEnum(dst) and not p.hasError:
     dst = fallback
 
-proc readJson*[T: JsonReadable](dst: var Option[T]; p: var JsonParser;
+proc readJson*[T: JsonReadable](dst: var Opt[T]; p: var JsonParser;
                   unknownFields: UnknownFieldPolicy) =
   if p.consumeNull():
     dst = none[T]()
@@ -894,9 +894,9 @@ proc writeJson*(w: var JsonWriter; value: float32) {.inline.} =
 proc writeJson*[T: enum](w: var JsonWriter; value: T) =
   w.escapeJson($value)
 
-proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Option[T]) =
+proc writeJson*[T: JsonWritable](w: var JsonWriter; value: Opt[T]) =
   if value.isSome:
-    writeJson(w, value.unsafeGet)
+    writeJson(w, value.getOrQuit)
   else:
     w.write "null"
 

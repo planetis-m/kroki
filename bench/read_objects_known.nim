@@ -1,4 +1,4 @@
-import std/options
+import std/opt
 import kroki
 import std/result
 import std/[assertions, syncio]
@@ -13,7 +13,7 @@ type
     state: State
     title: string
     enabled: bool
-    alias: Option[string]
+    alias: Opt[string]
     labels: seq[string]
 
 proc makePayload(): string =

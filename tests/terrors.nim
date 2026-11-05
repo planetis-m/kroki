@@ -1,6 +1,6 @@
 # Error checks: every `JsonErrorKind` reports the right kind and byte offset,
 # and the first error wins. Write errors report the output byte.
-import std/[assertions, math, result, strutils, tables]
+import std/[assertions, math, opt, result, strutils, tables]
 import kroki
 import helpers
 

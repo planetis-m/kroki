@@ -1,6 +1,6 @@
 # Decoding-focused checks: scalars, containers, objects, tuples, enums and
 # refs read straight into their Nim types.
-import std/[assertions, math, parseutils, sets, strutils, tables]
+import std/[assertions, math, opt, parseutils, sets, strutils, tables]
 import kroki
 import helpers
 
@@ -18,9 +18,18 @@ proc objectRoundTrip() =
   check value.name == "Αθήνα"
   check value.count == -42
   check value.colour == blue
-  check value.child.unsafeGet.value == 7
+  check value.child.get(Child()).value == 7
   check value.values == @[1, 2, 3]
   check sameSample(decoded(encoded(value), Sample), value)
+
+proc optionalValues() =
+  # null and an absent field both read as none; none writes null.
+  check decoded("{\"child\":null}", Sample).child.isNone
+  check decoded("{}", Sample).child.isNone
+  check decoded("null", Opt[int]).isNone
+  check decoded("5", Opt[int]).get(0) == 5
+  check encoded(none[int]()) == "null"
+  check encoded(some(5)) == "5"
 
 proc strictEnum() =
   check decoded("\"wire_ready\"", WireStatus) == ready
@@ -212,6 +221,7 @@ proc stringScanBoundaries() =
 
 proc main() =
   objectRoundTrip()
+  optionalValues()
   stringScanBoundaries()
   strictEnum()
   escapedFieldNames()

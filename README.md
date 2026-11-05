@@ -8,7 +8,7 @@ string, without building a JSON DOM or scalar token objects.
 
 ## Why try it?
 
-- **Direct typed mapping.** Objects, tuples, sequences, arrays, options, sets,
+- **Direct typed mapping.** Objects, tuples, sequences, arrays, `Opt`, sets,
   tables, enums, and references map to their natural types.
 - **A deliberately small API.** Most code only needs `fromJson` and `toJson`;
   custom formats use ordinary `readJson` and `writeJson` overloads.
@@ -210,9 +210,9 @@ with `w.writeError()`.
   conversion.
 - JSON arrays map to `seq`, `array`, unnamed tuples, `set`, and `HashSet`.
 - JSON objects map to objects, named tuples, and `Table[string, T]`.
-- JSON `null` maps to `none(T)` and `nil` for `nil ref` types.
+- JSON `null` maps to `none[T]()` for `Opt[T]` and `nil` for `nil ref` types.
 
-Import `std/options`, `std/sets`, or `std/tables` when using the corresponding
+Import `std/opt`, `std/sets`, or `std/tables` when using the corresponding
 container type.
 
 ## Performance

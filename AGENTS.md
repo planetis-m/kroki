@@ -38,6 +38,9 @@ public needs a reason that a custom reader or writer can't work around.
   stdlib concepts. No `{.untyped.}` and no `std/typetraits` in `src`.
 - Inside the parser, positions are `int` half-open `[start, stop)` ranges.
   Make an `openArray` view only where bytes leave the parser.
+- Optional values are `std/opt` `Opt[T]` (null or absent reads as none, none
+  writes null). A module that decodes a type with an `Opt` field must import
+  `std/opt` itself, or `default(T)` is ambiguous (a Nimony bug).
 - Don't write `move` on a last use, because Nimony already moves it.
 - Use `{.assume.}` only for a fact the code already guarantees and the prover
   can't see, never for anything that depends on input.

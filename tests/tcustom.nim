@@ -1,6 +1,6 @@
 # Customization checks: `readJson`/`writeJson` overloads, `jsonFields`,
 # `parseError`, `writeError` and unknown-field policy.
-import std/[assertions, strutils]
+import std/[assertions, opt, strutils]
 import kroki
 import helpers
 

@@ -1,7 +1,7 @@
 # Shared scaffolding for the topic test files: the `check` template, the
 # decode/encode helpers, and the fixtures (types plus their custom readers and
 # writers) that more than one file uses.
-import std/[assertions, options, result]
+import std/[assertions, opt, result]
 import kroki
 
 template check*(cond: bool; msg = "") =
@@ -46,7 +46,7 @@ type
     count*: int64
     enabled*: bool
     colour*: Colour
-    child*: Option[Child]
+    child*: Opt[Child]
     values*: seq[int]
   ContentKind* = enum
     text, parts
@@ -132,7 +132,7 @@ proc sameSample*(a, b: Sample): bool =
   result = a.name == b.name and a.count == b.count and a.enabled == b.enabled and
     a.colour == b.colour and a.child.isSome == b.child.isSome and a.values == b.values
   if result and a.child.isSome:
-    result = a.child.unsafeGet.value == b.child.unsafeGet.value
+    result = a.child.get(Child()).value == b.child.get(Child()).value
 
 proc samePage*(a: Page; number: int; status: string): bool =
   a.number == number and a.status == status
