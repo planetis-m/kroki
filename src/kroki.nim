@@ -55,6 +55,7 @@ type
     jeNonFinite
     jeUnknownField
     jeLengthMismatch
+    jeOutOfMemory
 
   JsonError* = object
     ## The first error a decode or encode ran into.
@@ -128,7 +129,8 @@ const
     jeEnumExpected: "expected a known enum value",
     jeNonFinite: "NaN or infinity has no JSON form",
     jeUnknownField: "unknown field",
-    jeLengthMismatch: "wrong number of elements"
+    jeLengthMismatch: "wrong number of elements",
+    jeOutOfMemory: "out of memory"
   ]
 
 # ── errors ────────────────────────────────────────────────────────────────
@@ -669,9 +671,12 @@ proc readJson*[T: JsonReadable](dst: var seq[T]; p: var JsonParser;
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
+    let last = dst.len
     dst.add default(T)
-    {.assume: dst.len > 0.}
-    readJson(dst[dst.len - 1], p, unknownFields)
+    if last < dst.len:
+      readJson(dst[last], p, unknownFields)
+    else: # the allocator refused to grow `dst`
+      p.parseError(jeOutOfMemory)
 
 proc readJson*[T: Ordinal and JsonReadable](dst: var set[T]; p: var JsonParser;
                   unknownFields: UnknownFieldPolicy) =

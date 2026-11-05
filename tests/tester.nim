@@ -3,7 +3,11 @@ import std/[os, syncio]
 # Run from the repository root: `nimony c -r tests/tester.nim`.
 
 const
-  Tests = ["tdecode", "tencode", "terrors", "tcustom", "tjsonl", "tfloats", "treadme"]
+  Tests = [
+    ("tdecode", ""), ("tencode", ""), ("terrors", ""), ("tcustom", ""),
+    ("tjsonl", ""), ("tfloats", ""), ("treadme", ""),
+    ("toom", "-d:nimMaxHeap=4 -d:nimHardenOutOfMem")
+  ]
   # Nimony strings are always SSO, so there is no string-layout variant to
   # cover. ASan sees the stack, globals and libc calls; heap blocks come from
   # Nimony's own allocator, which ASan does not instrument.
@@ -17,10 +21,10 @@ const
   ]
 
 proc main() =
-  for test in Tests:
+  for (test, testFlags) in Tests:
     for (name, flags) in Configs:
       echo "Testing ", test, " with ", name
-      let command = "ASAN_OPTIONS=detect_leaks=0 nimony c -r " & flags &
+      let command = "ASAN_OPTIONS=detect_leaks=0 nimony c -r " & flags & " " & testFlags &
         " --nimcache:tests/nimcache/" & name & " tests/" & test & ".nim"
       if execShellCmd(command) != 0:
         quit "FAILURE " & command
