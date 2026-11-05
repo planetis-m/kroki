@@ -12,7 +12,7 @@
 {.feature: "staticContracts".}
 
 import std/[opt, result, sets, tables]
-from std/parseutils import parseFloat
+from std/parseutils import parseFloat, parseBiggestInt, parseBiggestUInt
 
 type
   JsonKind* = enum
@@ -462,6 +462,108 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
       else:
         dst = T(signed)
 
+proc readIntStd[T: SomeInteger](p: var JsonParser; dst: var T) =
+  # Variant B: the stdlib parsers plus a range check for narrow `T`.
+  p.skip()
+  let start = p.pos
+  # Both locals live outside the `when`: Nimony loses `when`-branch locals.
+  var uvalue = 0'u64
+  var svalue = 0'i64
+  var n = 0
+  when T is SomeUnsignedInt:
+    n = parseBiggestUInt(p.data.toOpenArray(start, p.data.len - 1), uvalue)
+  else:
+    n = parseBiggestInt(p.data.toOpenArray(start, p.data.len - 1), svalue)
+  if n == 0:
+    var pos = start
+    if pos < p.data.len and (p.data[pos] == '-' or p.data[pos] == '+'): inc pos
+    if pos >= p.data.len:
+      p.parseError(jeIntIncomplete)
+    else:
+      p.pos = pos
+      p.parseError(jeDigitExpected)
+  else:
+    # A negative count means out of range; the stdlib still consumed the
+    # whole digit run, so the error is at its end.
+    let consumed = abs(n)
+    if consumed > 0 and start <= p.data.len and consumed <= p.data.len:
+      p.pos = start + consumed
+    let pos = p.pos
+    var inRange = n > 0
+    when T is SomeUnsignedInt:
+      if inRange and sizeof(T) < 8: inRange = uvalue <= uint64(high(T))
+    else:
+      if inRange and sizeof(T) < 8: inRange = svalue >= int64(low(T)) and svalue <= int64(high(T))
+    if not inRange:
+      when T is SomeUnsignedInt:
+        # `parseBiggestUInt` reports any negative number as out of range.
+        p.parseError(if p.data[start] == '-': jeUnsignedNegative else: jeIntOverflow)
+      else:
+        p.parseError(jeIntOverflow)
+    elif pos < p.data.len and (p.data[pos] == '.' or p.data[pos] == 'e' or p.data[pos] == 'E'):
+      p.parseError(jeIntExpected)
+    else:
+      when T is SomeUnsignedInt:
+        dst = T(uvalue)
+      else:
+        dst = T(svalue)
+
+proc readIntC[T: SomeInteger](p: var JsonParser; dst: var T) =
+  # Variant C: A with each limit and flag read explained; same machine code.
+  # Errors point at the first digit that does not fit.
+  p.skip()
+  var pos = p.pos
+  var negative = false
+  if pos < p.data.len and p.data[pos] == '-':
+    negative = true
+    inc pos
+  if pos >= p.data.len:
+    p.parseError(jeIntIncomplete)
+  elif not isDigit(p.data[pos]):
+    p.pos = pos
+    p.parseError(jeDigitExpected)
+  else:
+    var overflow = false
+    var value = 0'u64   # unsigned `T`
+    var signed = 0'i64  # signed `T`
+    when T is SomeUnsignedInt:
+      let cutoff = uint64(high(T)) div 10  # the largest value that takes another digit
+      let cutlim = uint64(high(T)) mod 10  # the largest digit `cutoff` takes
+      while pos < p.data.len and isDigit(p.data[pos]):
+        let digit = uint64(ord(p.data[pos]) - ord('0'))
+        if value >= cutoff and (value > cutoff or digit > cutlim):
+          overflow = true
+          break
+        value = value * 10 + digit
+        inc pos
+    else:
+      # Accumulate toward the sign, so `low(T)` needs no special case. gcc
+      # moves the sign test out of the loop.
+      {.keepOverflowFlag.}:
+        while pos < p.data.len and isDigit(p.data[pos]):
+          let digit = int64(ord(p.data[pos]) - ord('0'))
+          signed = signed * 10
+          let wrapped = overflowFlag()  # `* 10` left int64
+          signed = if negative: signed - digit else: signed + digit
+          if wrapped or overflowFlag() or  # `± digit` left int64
+              (sizeof(T) < 8 and (signed < int64(low(T)) or signed > int64(high(T)))):
+            overflow = true
+            break
+          inc pos
+    p.pos = pos
+    if overflow:
+      p.parseError(jeIntOverflow)
+    elif pos < p.data.len and (p.data[pos] == '.' or p.data[pos] == 'e' or p.data[pos] == 'E'):
+      p.parseError(jeIntExpected)
+    else:
+      when T is SomeUnsignedInt:
+        if negative and value != 0'u64:
+          p.parseError(jeUnsignedNegative)
+        else:
+          dst = T(value)
+      else:
+        dst = T(signed)
+
 template readFloat(p: var JsonParser; dst: untyped) =
   # The number is whatever `parseFloat` reads.
   p.skip()
@@ -651,7 +753,9 @@ proc readJson*(dst: var bool; p: var JsonParser; unknownFields: UnknownFieldPoli
 
 proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser;
                                unknownFields: UnknownFieldPolicy) =
-  p.readInt(dst)
+  when defined(krokiIntStd): p.readIntStd(dst)
+  elif defined(krokiIntC): p.readIntC(dst)
+  else: p.readInt(dst)
 
 proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
   p.readFloat(dst)
