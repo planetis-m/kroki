@@ -308,10 +308,11 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
 proc openString(p: var JsonParser): bool {.inline.} =
   ## Consumes the opening quote of the next value.
   p.skip()
-  result = p.pos < p.data.len and p.data[p.pos] == '"'
-  if result:
+  if p.pos < p.data.len and p.data[p.pos] == '"':
     inc p.pos
+    result = true
   else:
+    result = false
     p.parseError(jeStringExpected)
 
 proc readString(p: var JsonParser; dst: var string) =
