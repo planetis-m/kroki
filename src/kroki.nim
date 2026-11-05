@@ -417,7 +417,7 @@ template readFloat(p: var JsonParser; dst: untyped) =
   p.skip()
   let start = p.pos
   let consumed = parseFloat(p.data.toOpenArray(start, p.data.len - 1), dst)
-  if consumed > 0:
+  if consumed > 0 and start <= p.data.len and consumed <= p.data.len:
     p.pos = start + consumed
   else:
     p.parseError(jeNumberExpected)
