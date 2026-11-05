@@ -409,6 +409,7 @@ proc scanNumber(p: var JsonParser): int =
   p.pos = pos
 
 proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
+  # Errors point at the first digit that does not fit.
   p.skip()
   var pos = p.pos
   var negative = false
@@ -422,28 +423,28 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
     p.parseError(jeDigitExpected)
   else:
     var overflow = false
-    var value = 0'u64
-    var signed = 0'i64
+    var value = 0'u64   # unsigned `T`
+    var signed = 0'i64  # signed `T`
     when T is SomeUnsignedInt:
-      # Stop before `value * 10 + digit` passes `high(T)`.
-      let cutoff = uint64(high(T)) div 10
-      let cutlim = uint64(high(T)) mod 10
+      let cutoff = uint64(high(T)) div 10  # the largest value that takes another digit
+      let cutlim = uint64(high(T)) mod 10  # the largest digit `cutoff` takes
       while pos < p.data.len and isDigit(p.data[pos]):
         let digit = uint64(ord(p.data[pos]) - ord('0'))
         if value >= cutoff and (value > cutoff or digit > cutlim):
           overflow = true
           break
-        value = value * 10'u64 + digit
+        value = value * 10 + digit
         inc pos
     else:
-      # Accumulate toward the sign, so `low(T)` needs no special case.
+      # Accumulate toward the sign, so `low(T)` needs no special case. gcc
+      # moves the sign test out of the loop.
       {.keepOverflowFlag.}:
         while pos < p.data.len and isDigit(p.data[pos]):
           let digit = int64(ord(p.data[pos]) - ord('0'))
           signed = signed * 10
-          let wrapped = overflowFlag()
+          let wrapped = overflowFlag()  # `* 10` left int64
           signed = if negative: signed - digit else: signed + digit
-          if wrapped or overflowFlag() or
+          if wrapped or overflowFlag() or  # `± digit` left int64
               (sizeof(T) < 8 and (signed < int64(low(T)) or signed > int64(high(T)))):
             overflow = true
             break
