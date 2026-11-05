@@ -160,19 +160,27 @@ proc `$`*(e: JsonError): string =
 
 # ── spans ─────────────────────────────────────────────────────────────────
 
-proc addSpan(dst: var string; src: openArray[char]; start, stop: int) {.inline.} =
-  ## Appends src[start ..< stop]; callers pass a span inside `src`.
+proc addSpan(dst: var string; src: openArray[char]; start, stop: int): bool {.inline.} =
+  ## Appends src[start ..< stop]; callers pass a span inside `src`. Returns
+  ## false if the allocator refused, leaving `dst` as the out-of-memory marker.
+  result = true
   if start < stop:
     {.assume: start >= 0 and stop <= src.len.}
     let length = stop - start
     let oldLength = dst.len
-    copyMem(beginStore(dst, oldLength + length, oldLength), addr src[start], length)
-    if oldLength < 8:
-      endStore(dst)
+    let store = beginStore(dst, oldLength + length, oldLength)
+    # Only a string past the 14 bytes kept inline allocates. A refused one is
+    # the 7-byte out-of-memory marker.
+    if oldLength + length > 14 and dst.len != oldLength + length:
+      result = false
+    else:
+      copyMem(store, addr src[start], length)
+      if oldLength < 8:
+        endStore(dst)
 
 proc toString(src: openArray[char]; start, stop: int): string {.inline.} =
   result = ""
-  result.addSpan(src, start, stop)
+  discard result.addSpan(src, start, stop)
 
 func `==`*(a: openArray[char]; b: string): bool {.inline.} =
   ## Compares a borrowed field name with a string.
@@ -288,18 +296,21 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
     if p.pos < p.data.len:
       let c = p.data[p.pos]
       if c == '"':
-        if result:
-          dst.addSpan(p.data, runStart, p.pos)
+        let stop = p.pos
         inc p.pos
         closed = true
+        if result and not dst.addSpan(p.data, runStart, stop):
+          p.parseError(jeOutOfMemory)
       else: # a backslash
         if not result:
           result = true
           dst.setLen(0)
-        dst.addSpan(p.data, runStart, p.pos)
+        let stored = dst.addSpan(p.data, runStart, p.pos)
         inc p.pos
         if p.pos >= p.data.len:
           p.parseError(jeEscape)
+        elif not stored:
+          p.parseError(jeOutOfMemory)
         else:
           let escaped = p.data[p.pos]
           inc p.pos
@@ -328,6 +339,9 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
           else:
             dst.add '\\'
             dst.add escaped
+          # A refused `add` leaves the marker, which the next append would
+          # turn back into an ordinary string.
+          if isOom(dst): p.parseError(jeOutOfMemory)
           runStart = p.pos
   if not closed:
     p.parseError(jeStringUnterminated)
@@ -347,7 +361,8 @@ proc readString(p: var JsonParser; dst: var string) =
     let start = p.pos
     if not p.parseStringBody(dst) and not p.hasError:
       dst.setLen(0)
-      dst.addSpan(p.data, start, p.pos - 1)
+      if not dst.addSpan(p.data, start, p.pos - 1):
+        p.parseError(jeOutOfMemory)
 
 proc consumeNull(p: var JsonParser): bool {.inline.} =
   p.skip()
@@ -720,14 +735,23 @@ proc readJson*[T: Keyable and JsonReadable](dst: var HashSet[T]; p: var JsonPars
     var item = default(T)
     readJson(item, p, unknownFields)
     dst.incl item
+    # `len` counts the whole set, so test the flag the default out-of-memory
+    # handler sets, and only then the set itself.
+    if threadOutOfMem() and item notin dst:
+      p.parseError(jeOutOfMemory)
 
 proc readJson*[T: JsonReadable](dst: var Table[string, T]; p: var JsonParser;
                   unknownFields: UnknownFieldPolicy) =
   for name in p.jsonFields:
-    let key = $name
+    var key = ""
+    if not key.addSpan(name, 0, name.len):
+      p.parseError(jeOutOfMemory)
     var value = default(T)
     readJson(value, p, unknownFields)
+    let count = dst.len
     dst[key] = value
+    if dst.len == count and not dst.hasKey($name): # refused, not a repeated key
+      p.parseError(jeOutOfMemory)
 
 proc readJson*[I; T: JsonReadable](dst: var array[I, T]; p: var JsonParser;
                      unknownFields: UnknownFieldPolicy) =
@@ -815,7 +839,7 @@ proc escapeJson(w: var JsonWriter; data: openArray[char]) =
   for i in 0 ..< data.len:
     let c = data[i]
     if c == '"' or c == '\\' or c < ' ':
-      w.data.addSpan(data, runStart, i)
+      discard w.data.addSpan(data, runStart, i)
       case c
       of '"': w.write "\\\""
       of '\\': w.write "\\\\"
@@ -830,7 +854,7 @@ proc escapeJson(w: var JsonWriter; data: openArray[char]) =
         w.put HexChars[(ord(c) shr 4) and 0xf]
         w.put HexChars[ord(c) and 0xf]
       runStart = i + 1
-  w.data.addSpan(data, runStart, data.len)
+  discard w.data.addSpan(data, runStart, data.len)
   w.put '"'
 
 proc escapeJson*(w: var JsonWriter; value: string) =
@@ -944,7 +968,10 @@ proc readJson*(dst: var RawJson; p: var JsonParser; unknownFields: UnknownFieldP
   let start = p.pos
   p.skipJson()
   if not p.hasError:
-    dst = RawJson(toString(p.data, start, p.pos))
+    var raw = ""
+    if not raw.addSpan(p.data, start, p.pos):
+      p.parseError(jeOutOfMemory)
+    dst = RawJson(raw)
 
 proc writeJson*(w: var JsonWriter; value: RawJson) =
   w.write string(value)
@@ -964,7 +991,7 @@ proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) =
     w.writeJson(value)
   of jkNumber:
     let start = p.scanNumber()
-    w.data.addSpan(p.data, start, p.pos)
+    discard w.data.addSpan(p.data, start, p.pos)
   of jkArray:
     p.beginContainer('[')
     w.put '['
