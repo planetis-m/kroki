@@ -233,6 +233,8 @@ be measured one dimension at a time with Cachegrind instruction counts.
 - `parser.parseError(kind)` records a decoding failure (default `jeInvalid`).
 - `writer.writeError(kind)` records an encoding failure (default `jeInvalid`).
 - `writeJson(writer, value)` customizes encoding.
+- `writer.escapeJson(text)` writes a quoted, escaped JSON string from a `string`
+  or a borrowed `openArray[char]`, such as a field name.
 - `RawJson` preserves a captured JSON representation.
 - `CanonRawJson` produces a compact normalized representation.
 

@@ -12,7 +12,8 @@ Keep the public surface this small:
   `Result[_, JsonError]`.
 - Customization is ordinary `readJson`/`writeJson` overloads, with
   `JsonParser` (`kind`, `jsonFields`, `skipJson`, `hasError`, `parseError`)
-  and `JsonWriter` (`write`, `escapeJson`, `writeError`).
+  and `JsonWriter` (`write`, `escapeJson` on a string or borrowed
+  `openArray[char]`, `writeError`).
 - Also public: `RawJson`, `CanonRawJson`, `JsonError`, `JsonErrorKind`,
   `JsonKind`, `UnknownFieldPolicy`, and `==`/`$` on borrowed
   `openArray[char]` field names.

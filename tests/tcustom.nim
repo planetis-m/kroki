@@ -24,6 +24,19 @@ proc customOpenObject() =
   let value = decoded("{\"one\":1,\"t\\u0077o\":2,\"\":3}", OpenObject)
   check value.fields == @[("one", 1), ("two", 2), ("", 3)]
 
+type Prefixed = object
+  ## Writes only the part of `text` before the first `|`.
+  text: string
+
+proc writeJson(w: var JsonWriter; value: Prefixed) =
+  let stop = value.text.find('|')
+  w.escapeJson(value.text.toOpenArray(0, (if stop < 0: value.text.len else: stop) - 1))
+
+proc customEscapedView() =
+  check encoded(Prefixed(text: "a\"b\n|rest")) == "\"a\\\"b\\n\""
+  check encoded(Prefixed(text: "|rest")) == "\"\""
+  check encoded(Prefixed(text: "plain")) == "\"plain\""
+
 proc customEnumFallback() =
   check decoded("\"in_progress\"", ResponseStatus) == inProgress
   check decoded("\"incompl\\u0065te\"", ResponseStatus) == incomplete
@@ -39,6 +52,7 @@ proc main() =
   customUnion()
   customObjectAndWriter()
   customOpenObject()
+  customEscapedView()
   customEnumFallback()
   unknownFieldPolicy()
 

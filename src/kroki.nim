@@ -832,7 +832,9 @@ proc putComma(w: var JsonWriter; comma: var bool) {.inline.} =
   if comma: w.put ','
   else: comma = true
 
-proc escapeJson(w: var JsonWriter; data: openArray[char]) =
+proc escapeJson*(w: var JsonWriter; data: openArray[char]) =
+  ## Writes one JSON string, including quotes and required escapes. Takes a
+  ## string or a borrowed view, such as a field name, without copying it.
   const HexChars = "0123456789ABCDEF"
   w.put '"'
   var runStart = 0
@@ -856,10 +858,6 @@ proc escapeJson(w: var JsonWriter; data: openArray[char]) =
       runStart = i + 1
   discard w.data.addSpan(data, runStart, data.len)
   w.put '"'
-
-proc escapeJson*(w: var JsonWriter; value: string) =
-  ## Writes one JSON string, including quotes and required escapes.
-  w.escapeJson(value.toOpenArray(0, value.len - 1))
 
 proc writeJson*(w: var JsonWriter; value: string) =
   w.escapeJson(value)
