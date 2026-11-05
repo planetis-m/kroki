@@ -421,20 +421,31 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
     p.pos = pos
     p.parseError(jeDigitExpected)
   else:
-    let limit =
-      when T is SomeUnsignedInt:
-        uint64(high(T))
-      else:
-        uint64(high(T)) + uint64(ord(negative))
-    var value = 0'u64
     var overflow = false
-    while pos < p.data.len and isDigit(p.data[pos]):
-      let digit = uint64(ord(p.data[pos]) - ord('0'))
-      if value > (limit - digit) div 10'u64:
-        overflow = true
-        break
-      value = value * 10'u64 + digit
-      inc pos
+    var value = 0'u64
+    var signed = 0'i64
+    when T is SomeUnsignedInt:
+      let limit = uint64(high(T))
+      while pos < p.data.len and isDigit(p.data[pos]):
+        let digit = uint64(ord(p.data[pos]) - ord('0'))
+        if value > (limit - digit) div 10'u64:
+          overflow = true
+          break
+        value = value * 10'u64 + digit
+        inc pos
+    else:
+      # Accumulate toward the sign, so `low(T)` needs no special case.
+      {.keepOverflowFlag.}:
+        while pos < p.data.len and isDigit(p.data[pos]):
+          let digit = int64(ord(p.data[pos]) - ord('0'))
+          signed = signed * 10
+          let wrapped = overflowFlag()
+          signed = if negative: signed - digit else: signed + digit
+          if wrapped or overflowFlag() or
+              (sizeof(T) < 8 and (signed < int64(low(T)) or signed > int64(high(T)))):
+            overflow = true
+            break
+          inc pos
     p.pos = pos
     if overflow:
       p.parseError(jeIntOverflow)
@@ -447,13 +458,7 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
         else:
           dst = T(value)
       else:
-        if negative:
-          if value == limit:
-            dst = low(T)
-          else:
-            dst = T(-int64(value))
-        else:
-          dst = T(value)
+        dst = T(signed)
 
 template readFloat(p: var JsonParser; dst: untyped) =
   # The number is whatever `parseFloat` reads.
