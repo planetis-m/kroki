@@ -70,6 +70,10 @@ proc integerLimits() =
   check rejects("9223372036854775808", int64)
   check rejects("-9223372036854775809", int64)
   check rejects("18446744073709551616", uint64)
+  # Past the cutoff before the last digit, not only on it.
+  check rejects("1000", int8)
+  check rejects("-1290", int8)
+  check rejects("184467440737095516150", uint64)
   check rejects("-1", uint8)
   check decoded("-0", uint8) == 0'u8
 

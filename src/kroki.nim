@@ -386,11 +386,13 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
         uint64(high(T))
       else:
         uint64(high(T)) + uint64(ord(negative))
+    let cutoff = limit div 10'u64
+    let lastDigit = limit mod 10'u64
     var value = 0'u64
     var overflow = false
     while pos < p.data.len and isDigit(p.data[pos]):
       let digit = uint64(ord(p.data[pos]) - ord('0'))
-      if value > (limit - digit) div 10'u64:
+      if value >= cutoff and (value > cutoff or digit > lastDigit):
         overflow = true
         break
       value = value * 10'u64 + digit
