@@ -123,8 +123,8 @@ func fromStrRadix*[T: SomeInteger and IntegerArithmetic](src: openArray[char]; r
 func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
                                                value: var T): int =
   ## Reads a decimal integer from the start of `s`: an optional `-` and one or
-  ## more digits. Returns the number of characters read and stores the
-  ## number in `value`; returns 0 if `s` does not start with an integer. If
+  ## more digits; as in JSON, a leading `0` is the whole number. Returns the
+  ## number of characters read and stores the number in `value`; returns 0 if `s` does not start with an integer. If
   ## the number does not fit in `T` it returns `-n`, `n` being the length of
   ## the whole number, and leaves `value` unchanged. For an unsigned `T` a `-`
   ## followed by a digit starts a number that is always out of range.
@@ -159,6 +159,11 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
         inc i
   if i >= s.len or s[i] < '0' or s[i] > '9':
     return 0
+  if s[i] == '0':
+    inc i
+    if outOfRange: return -i
+    value = T(0)
+    return i
   var res = T(0)
   # The wrapping loop: at most `safeDigits` digits.
   let fastEnd = min(s.len, i + safeDigits)

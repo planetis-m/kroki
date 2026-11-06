@@ -51,15 +51,16 @@ proc roundingAndFallback() =
     checkNumber(text)
 
 proc longSpellings() =
-  # Leading zeros count toward the stdlib converter's bounded scratch buffer,
-  # even though kroki does not count them as significant digits. Very large
-  # fraction/exponent counters can also cancel to a small combined exponent.
+  # Zeros after the point count toward the stdlib converter's bounded scratch
+  # buffer, even though kroki does not count them as significant digits. Very
+  # large fraction/exponent counters can also cancel to a small combined
+  # exponent. Leading zeros before the point are not JSON.
   for zeros in [45, 46, 47, 480, 490, 500, 99980, 99999, 100001]:
     for exponent in [zeros - 2, zeros, zeros + 2, 100000, 100001, 1000000]:
       for sign in ["", "-"]:
         checkNumber(sign & "0." & repeat('0', zeros) & "9734442705030664e" & $exponent)
   for zeros in [45, 46, 47, 480, 490, 500]:
-    checkNumber(repeat('0', zeros) & "9734442705030664e-16")
+    check rejects(repeat('0', zeros) & "9734442705030664e-16", float64)
 
 proc decimalExponentRange() =
   # Exercise every cached exponent, including fallback at each end, with
@@ -76,27 +77,30 @@ proc deterministicDecimals() =
     var text = if rng.rand(1) == 0: "" else: "-"
     text.add char(ord('1') + rng.rand(8))
     text.add '.'
-    for digit in 0..<rng.rand(30):
+    for digit in 0..rng.rand(29):     # JSON needs a digit after the `.`
       text.add char(ord('0') + rng.rand(9))
     text.add 'e'
     text.add $(rng.rand(800) - 400)
     checkNumber(text)
 
-proc permissiveGrammar() =
+proc jsonGrammar() =
   check cast[uint64](decoded("-0e999999999999999999999", float64)) ==
     0x8000000000000000'u64
-  # A number is whatever `dec2flt` reads: a token without digits is none.
-  for text in [".", "-.", "e1", ".e1", "-.e1"]:
+  # A number is JSON's: `-` only, no leading zeros, digits on both sides of
+  # a `.`, and no `_`, `nan` or `inf`.
+  for text in [".", "-.", "e1", ".e1", "-.e1", ".9734442705030664",
+               "-.9734442705030664", "009007199254740993.0",
+               "9007199254740993.", "1.e5", "01", "-01", "+1", "+1.5",
+               "nan", "-inf", "Infinity"]:
     check rejects(text, float64), text
-  for text in [".9734442705030664", "-.9734442705030664",
-               "009007199254740993.0", "9007199254740993."]:
-    var expected = 0.0
-    check parseFloat(text, expected) == text.len
-    check cast[uint64](decoded(text, float64)) == cast[uint64](expected)
-  # `_` is not part of a number.
+    check rejects(text, float32), text
   for text in ["", "-", "1e", "1e+", "1e-", "1.2.3", "1e3junk", "1_0", "1._5",
                "1.5_0", "1e1_0", "100000000000000000000_1"]:
     check rejects(text, float64), text
+  for text in ["0", "-0", "0.5", "-0.5e+1", "0e5", "1E-2"]:
+    var expected = 0.0
+    check parseFloat(text, expected) == text.len
+    check cast[uint64](decoded(text, float64)) == cast[uint64](expected), text
 
 proc significandCompleteness() =
   # The accumulation threshold must retain exactly 19 significant digits;
@@ -104,7 +108,7 @@ proc significandCompleteness() =
   for text in ["999999999999999999", "1000000000000000000",
                "9999999999999999999", "10000000000000000000",
                "10000000000000000001", "99999999999999999999",
-               "0000000000000000000010000000000000000000e-19"]:
+               "0.0000000000000000000010000000000000000000e19"]:
     # Force std/json to use its float reader; its integer reader can overflow.
     let number = if 'e' in text: text else: text & "e0"
     checkNumber(number)
@@ -134,7 +138,7 @@ proc main() =
   longSpellings()
   decimalExponentRange()
   deterministicDecimals()
-  permissiveGrammar()
+  jsonGrammar()
   significandCompleteness()
   cachedRoundingBoundaries()
 

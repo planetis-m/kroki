@@ -6,8 +6,8 @@ encodes straight into a string: no DOM, no token objects.
 
 `src/kroki/` holds number conversion copied from the Nimony stdlib and kept
 here: `intparse` (integers, read by `readInt`), `dec2flt` (floats, read by
-`readFloat`), `formatint` and `formatfloat` (the writer). None of them accepts
-`_` in a number, and `intparse` does not accept `+`. `addInt` and `addFloat`
+`readFloat`), `formatint` and `formatfloat` (the writer). `parseDecimal` and
+`dec2flt` read exactly JSON's number grammar. `addInt` and `addFloat`
 clash with `system`'s, so `kroki.nim` calls them qualified, from a proc: in a
 template with an untyped parameter Nimony drops the qualifier of an
 overloaded call (a Nimony bug).
@@ -37,9 +37,10 @@ public needs a reason that a custom reader or writer can't work around.
   `ErrorMessages`. Object/array kinds stay adjacent pairs, because
   `containerError` uses `succ`.
 - Reject malformed structure, bad escapes, integer overflow and trailing data.
-  Integers are `-` and digits only; overflow is reported at the start of the
-  number, and any `-` number, `-0` included, overflows an unsigned type.
-  Float grammar stays as permissive as `dec2flt`. Unpaired surrogate
+  Numbers follow RFC 8259 in the parsers themselves: `-` only, a leading `0`
+  is the whole integer part, a `.` needs digits on both sides, no `_`, `nan`
+  or `inf`. Integer overflow is reported at the start of the number, and any
+  `-` number, `-0` included, overflows an unsigned type. Unpaired surrogate
   escapes are kept as-is. `RawJson` keeps the original bytes.
 
 ## Code

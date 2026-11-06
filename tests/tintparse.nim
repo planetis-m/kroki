@@ -187,7 +187,7 @@ block: # other types and radixes
   expectErr[int8]("+", 10, ikInvalidDigit)
 
 # `parseDecimal`, the prefix reader, must agree with `fromStrRadix` on every
-# string both accept: the whole string, no `+`.
+# string both accept: the whole string, no `+`, no leading zero.
 
 proc agrees[T: SomeInteger and IntegerArithmetic](s: string) =
   var a = T(7)
@@ -218,7 +218,9 @@ proc exhaustive[T: SomeInteger and IntegerArithmetic]() =
     var plus = T(7)
     assert parseDecimal("+" & $v, plus) == 0   # no `+`
     assert plus == T(7)
-    agrees[T]("000" & $v)
+    var zero = T(7)
+    assert parseDecimal("000" & $v, zero) == 1   # a leading `0` is the number
+    assert zero == T(0)
     inc v
 
 exhaustive[int8]()

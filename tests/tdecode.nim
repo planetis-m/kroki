@@ -85,10 +85,10 @@ proc integerLimits() =
   check rejects("184467440737095516150", uint64)
   check rejects("-1", uint8)
   check decoded("-0", int64) == 0'i64
-  # Leading zeros do not count toward the cutoff.
-  check decoded("007", int8) == 7'i8
-  check decoded("000000000018446744073709551615", uint64) == high(uint64)
-  check decoded("-00000000009223372036854775808", int64) == low(int64)
+  # As in JSON, a leading zero is the whole number.
+  check rejects("007", int8)
+  check rejects("-00", int64)
+  check decoded("[0,-0]", seq[int8]) == @[0'i8, 0'i8]
   check decoded("1000000000000000000", int64) == 1_000_000_000_000_000_000'i64
   check decoded("9999999999999999999", uint64) == 9_999_999_999_999_999_999'u64
   check decoded("10000000000000000000", uint64) == 10_000_000_000_000_000_000'u64
@@ -100,9 +100,10 @@ proc integerLimits() =
 proc floats() =
   check decoded("-12.5e-1", float64) == -1.25
   check decoded("1.25", float32) == 1.25'f32
-  check decoded(".1", float64) == 0.1
-  check decoded("01", float64) == 1.0
-  check decoded("1.", float64) == 1.0
+  check decoded("0.1", float64) == 0.1
+  check rejects(".1", float64)
+  check rejects("01", float64)
+  check rejects("1.", float64)
   check rejects(".", float64)
   check rejects("-.", float64)
   for input in ["0.1", "2.2250738585072012e-308", "1.0000000000000001",

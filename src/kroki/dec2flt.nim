@@ -871,22 +871,28 @@ func readDigits(s: openArray[char]; start: int; mantissa: var uint64;
   result = i
 
 func scanNumber(s: openArray[char]; n: var Number): int =
-  ## `[sign] digits ['.' [digits]] [('e'|'E') [sign] digits]`, or
-  ## `[sign] '.' digits ...`, in one pass without per-digit bookkeeping.
-  ## Returns the length, 0 if there are no
-  ## digits. An `e` without digits after it is not part of the number.
+  ## A JSON number, `['-'] ('0' | digits) ['.' digits] [('e'|'E') [sign]
+  ## digits]`, where a leading `0` is the whole integer part, in one pass
+  ## without per-digit bookkeeping. Returns the length, 0 if there is no
+  ## integer part. A `.` or an `e` without digits after it is not part of the
+  ## number.
   var i = 0
-  if i < s.len and (s[i] == '-' or s[i] == '+'):
-    n.negative = s[i] == '-'
+  if i < s.len and s[i] == '-':
+    n.negative = true
     inc i
   n.digitsStart = i
   var mantissa = 0'u64
   var digits = 0
-  i = readDigits(s, i, mantissa, digits)
-  var fraction = 0
-  if i < s.len and s[i] == '.':
+  if i < s.len and s[i] == '0':
+    digits = 1
     inc i
-    i = readDigits(s, i, mantissa, fraction)
+  else:
+    i = readDigits(s, i, mantissa, digits)
+  var fraction = 0
+  if digits > 0 and i < s.len and s[i] == '.':
+    let dot = i
+    i = readDigits(s, i + 1, mantissa, fraction)
+    if fraction == 0: i = dot
     digits = digits + fraction
   n.digitsEnd = i
   if digits == 0:
@@ -924,40 +930,6 @@ func scanNumber(s: openArray[char]; n: var Number): int =
       n.mantissa = taken.mantissa
       n.manyDigits = taken.manyDigits
       n.exponent = taken.exponent + n.explicitExp
-
-func matchesIgnoreCase(s: openArray[char]; i: int; word: string): bool {.
-    requires: i >= 0.} =
-  result = i + word.len <= s.len
-  for k in 0 ..< word.len:
-    if result:
-      let at = i + k
-      {.assume: 0 <= at and at < s.len.}  # `i + word.len <= s.len` holds while `result` does
-      let c = s[at]
-      let lower = if c >= 'A' and c <= 'Z': chr(ord(c) + (ord('a') - ord('A'))) else: c
-      if lower != word[k]: result = false
-
-func scanSpecial(s: openArray[char]; isNan, negative: var bool): int =
-  ## `[sign] (nan | inf | infinity)`, case-insensitive, not followed by an
-  ## identifier character. Returns the length, or 0.
-  const IdentChars = {'a'..'z', 'A'..'Z', '0'..'9', '_'}
-  var i = 0
-  if i < s.len and (s[i] == '+' or s[i] == '-'):
-    negative = s[i] == '-'
-    inc i
-  var len = 0
-  if matchesIgnoreCase(s, i, "nan"):
-    isNan = true
-    len = 3
-  elif matchesIgnoreCase(s, i, "infinity"):
-    len = 8
-  elif matchesIgnoreCase(s, i, "inf"):
-    len = 3
-  let after = i + len
-  {.assume: 0 <= after.}
-  if len > 0 and (after >= s.len or s[after] notin IdentChars):
-    result = i + len
-  else:
-    result = 0
 
 # ── Eisel–Lemire ──────────────────────────────────────────────────────────
 
@@ -1382,15 +1354,6 @@ func parseFloat64*(s: openArray[char]; number: var float64): int =
     if not fastPath64(n, value):
       value = cast[float64](decimalToBits(s, n, F64))
     number = if n.negative: -value else: value
-  else:
-    # Only text without digits can be a special value.
-    var isNan = false
-    var negative = false
-    result = scanSpecial(s, isNan, negative)
-    if result > 0:
-      if isNan: number = NaN
-      elif negative: number = -Inf
-      else: number = Inf
 
 func parseFloat32*(s: openArray[char]; number: var float32): int =
   ## Like `parseFloat64`, rounding once, directly to binary32 — never via a
@@ -1403,11 +1366,3 @@ func parseFloat32*(s: openArray[char]; number: var float32): int =
     if not fastPath32(n, value):
       value = cast[float32](uint32(decimalToBits(s, n, F32)))
     number = if n.negative: -value else: value
-  else:
-    var isNan = false
-    var negative = false
-    result = scanSpecial(s, isNan, negative)
-    if result > 0:
-      if isNan: number = float32(NaN)
-      elif negative: number = float32(-Inf)
-      else: number = float32(Inf)
