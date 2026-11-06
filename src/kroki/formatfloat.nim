@@ -6,7 +6,7 @@
 ##
 ## Both are derived from Nim's `std/private/{schubfach,dragonbox}` (Boost 1.0
 ## licensed). Every helper of the two algorithms has an `sf`/`db` prefix.
-## Only `FloatBufferLen` and the two `toChars` overloads are exported.
+## Only the two `addFloat` overloads are exported.
 ##
 ## No exceptions are used: the original `assert`s become the no-op `fmtAssert`.
 
@@ -20,10 +20,11 @@ template fmtAssert(x: untyped) =
   {.assume: x.}
   discard
 
-const FloatBufferLen* = 65
+const FloatBufferLen = 65
   ## Every position written below stays inside this many characters: the longest
   ## output is a sign, 17 significant digits, a point, `e`, a sign and three
-  ## exponent digits, plus the padding `formatDigits` clears.
+  ## exponent digits, plus the padding `formatDigits` clears. `addFloat` passes
+  ## exactly such a buffer.
 
 template put(buf: var openArray[char]; i: int; c: char) =
   let idx = i
@@ -371,7 +372,7 @@ func formatDigits(buffer: var openArray[char]; pos: int; digits: uint32; decimal
       inc(pos, 2)
   result = pos
 
-func toChars*(buffer: var openArray[char]; v: float32; forceTrailingDotZero = false): int =
+func float32ToChars(buffer: var openArray[char]; v: float32; forceTrailingDotZero = false): int =
   let single = constructSingle(v)
   let significand: uint32 = physicalSignificand(single)
   let exponent: uint32 = physicalExponent(single)
@@ -1530,7 +1531,7 @@ func formatDigits(buffer: var openArray[char]; pos: int; digits: uint64; decimal
       inc(pos, 2)
   result = pos
 
-func toChars*(buffer: var openArray[char]; v: float; forceTrailingDotZero = false): int =
+func toChars(buffer: var openArray[char]; v: float; forceTrailingDotZero = false): int =
   var pos = 0
   let double = constructDouble(v)
   let significand: uint64 = physicalSignificand(double)
@@ -1565,3 +1566,22 @@ func toChars*(buffer: var openArray[char]; v: float; forceTrailingDotZero = fals
     put(buffer, pos+2, 'n')
     put(buffer, pos+3, ' ')
     return pos + 3
+
+# ==================================================================================================
+#  Public API
+# ==================================================================================================
+
+func addFloat*(result: var string; x: float) =
+  ## Converts `x` to its shortest round-tripping decimal representation and
+  ## appends it to `result`. Whole-valued floats keep a trailing `.0`.
+  var buffer = default(array[FloatBufferLen, char])
+  let n = toChars(buffer, x, true)
+  fmtAssert(0 <= n and n <= FloatBufferLen)
+  for i in 0 ..< n: result.add buffer[i]
+
+func addFloat*(result: var string; x: float32) =
+  ## `float32` overload of `addFloat`.
+  var buffer = default(array[FloatBufferLen, char])
+  let n = float32ToChars(buffer, x, true)
+  fmtAssert(0 <= n and n <= FloatBufferLen)
+  for i in 0 ..< n: result.add buffer[i]

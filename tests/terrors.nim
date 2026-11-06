@@ -36,11 +36,10 @@ proc everyErrorKind() =
   expectError("123", string, jeStringExpected, 0)
   expectError("n", RawJson, jeNullExpected, 0)
   expectError("t", RawJson, jeBoolExpected, 0)
-  expectError("-", int64, jeIntIncomplete, 0)
+  expectError("-", int64, jeDigitExpected, 0)
   expectError("[1,2,x,y]", seq[int], jeDigitExpected, 5)
   expectError("99999999999999999999", int64, jeIntOverflow, 0)
   expectError("1.5", int64, jeIntExpected, 1)
-  expectError("-1", uint64, jeUnsignedNegative, 0)
   expectError("x", float64, jeNumberExpected, 0)
   expectError("[]", Sample, jeObjectExpected, 0)
   expectError("{}", seq[int], jeArrayExpected, 0)
@@ -61,15 +60,15 @@ proc everyErrorKind() =
 
 proc integerErrorPositions() =
   # Overflow is reported at the start of the number. For an unsigned type
-  # every number with a `-`, `-0` included, is negative.
+  # every number with a `-`, `-0` included, is out of range.
   expectError("128", int8, jeIntOverflow, 0)
   expectError("-129", int8, jeIntOverflow, 0)
   expectError("[1000]", seq[int8], jeIntOverflow, 1)
   expectError("256", uint8, jeIntOverflow, 0)
-  expectError("-256", uint8, jeUnsignedNegative, 0)
-  expectError("-1", uint8, jeUnsignedNegative, 0)
-  expectError(" -0", uint8, jeUnsignedNegative, 1)
-  expectError("-00", uint64, jeUnsignedNegative, 0)
+  expectError("-256", uint8, jeIntOverflow, 0)
+  expectError("-1", uint8, jeIntOverflow, 0)
+  expectError(" -0", uint8, jeIntOverflow, 1)
+  expectError("-00", uint64, jeIntOverflow, 0)
   expectError("9223372036854775808", int64, jeIntOverflow, 0)
   expectError("-9223372036854775809", int64, jeIntOverflow, 0)
   expectError("18446744073709551616", uint64, jeIntOverflow, 0)
@@ -77,8 +76,8 @@ proc integerErrorPositions() =
   expectError("0018446744073709551616", uint64, jeIntOverflow, 0)
   expectError("+1", int8, jeDigitExpected, 0)
   expectError("1_000", int64, jeTrailingData, 1)
-  expectError("-x", int8, jeDigitExpected, 1)
-  expectError(" -", uint8, jeIntIncomplete, 1)
+  expectError("-x", int8, jeDigitExpected, 0)
+  expectError(" -", uint8, jeDigitExpected, 1)
   expectError("12e3", uint16, jeIntExpected, 2)
   expectError("-7E1", int32, jeIntExpected, 2)
 

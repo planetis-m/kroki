@@ -32,11 +32,9 @@ type
     jeStringExpected
     jeNullExpected
     jeBoolExpected
-    jeIntIncomplete
     jeDigitExpected
     jeIntOverflow
     jeIntExpected
-    jeUnsignedNegative
     jeNumberExpected
     jeObjectExpected
     jeArrayExpected
@@ -107,11 +105,9 @@ const
     jeStringExpected: "expected string",
     jeNullExpected: "expected null",
     jeBoolExpected: "expected boolean",
-    jeIntIncomplete: "incomplete integer",
     jeDigitExpected: "expected digit",
     jeIntOverflow: "integer overflow",
     jeIntExpected: "expected integer",
-    jeUnsignedNegative: "negative value for unsigned integer",
     jeNumberExpected: "expected number",
     jeObjectExpected: "expected object",
     jeArrayExpected: "expected array",
@@ -177,9 +173,6 @@ proc addSpan(dst: var string; src: openArray[char]; start, stop: int): bool {.in
       copyMem(store, addr src[start], length)
       if oldLength < 8:
         endStore(dst)
-
-proc addNumber(dst: var string; text: openArray[char]) {.inline.} =
-  discard dst.addSpan(text, 0, text.len)
 
 proc toString(src: openArray[char]; start, stop: int): string {.inline.} =
   result = ""
@@ -412,34 +405,18 @@ proc scanNumber(p: var JsonParser): int =
   p.pos = pos
 
 proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
-  # The number is whatever `parseDecimal` reads.
+  # The number is whatever `parseDecimal` reads; it leaves `dst` alone if
+  # there is none or it does not fit.
   p.skip()
   let start = p.pos
-  var value = T(0)
-  let n = parseDecimal(p.data.toOpenArray(start, p.data.len - 1), value)
+  let n = parseDecimal(p.data.toOpenArray(start, p.data.len - 1), dst)
   if n > 0 and start <= p.data.len and n <= p.data.len:
     p.pos = start + n
     if p.pos < p.data.len and (p.data[p.pos] == '.' or p.data[p.pos] == 'e' or
         p.data[p.pos] == 'E'):
       p.parseError(jeIntExpected)
-    else:
-      dst = value
   elif n < 0:
-    when T is SomeUnsignedInt:
-      if start < p.data.len and p.data[start] == '-':
-        p.parseError(jeUnsignedNegative)
-      else:
-        p.parseError(jeIntOverflow)
-    else:
-      p.parseError(jeIntOverflow)
-  elif start < p.data.len and p.data[start] == '-':
-    if start + 1 >= p.data.len:
-      p.parseError(jeIntIncomplete)
-    else:
-      p.pos = start + 1
-      p.parseError(jeDigitExpected)
-  elif start >= p.data.len:
-    p.parseError(jeIntIncomplete)
+    p.parseError(jeIntOverflow)
   else:
     p.parseError(jeDigitExpected)
 
@@ -854,26 +831,21 @@ proc writeJson*(w: var JsonWriter; value: bool) =
   w.write(if value: "true" else: "false")
 
 proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
-  var buf {.noinit.}: formatint.NumBuffer
   when T is SomeUnsignedInt:
-    w.data.addNumber(formatint.formatInto(buf, uint64(value)))
+    formatint.addInt(w.data, uint64(value))
   else:
-    w.data.addNumber(formatint.formatInto(buf, int64(value)))
+    formatint.addInt(w.data, int64(value))
 
-template writeFloat(w: var JsonWriter; value: untyped) =
-  # NaN and infinity have no JSON spelling: they fail the writer.
-  if value != value or value - value != value - value:
-    w.writeError(jeNonFinite)
-  else:
-    var buffer = default(array[FloatBufferLen, char])
-    let n = formatfloat.toChars(buffer, value, true)
-    discard w.data.addSpan(buffer, 0, n)
+# NaN and infinity have no JSON spelling: they fail the writer.
+template isFinite(x: untyped): bool = x == x and x - x == x - x
 
 proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
-  w.writeFloat(value)
+  if isFinite(value): formatfloat.addFloat(w.data, value)
+  else: w.writeError(jeNonFinite)
 
 proc writeJson*(w: var JsonWriter; value: float32) {.inline.} =
-  w.writeFloat(value)
+  if isFinite(value): formatfloat.addFloat(w.data, value)
+  else: w.writeError(jeNonFinite)
 
 proc writeJson*[T: enum](w: var JsonWriter; value: T) =
   w.escapeJson($value)

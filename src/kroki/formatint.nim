@@ -3,7 +3,7 @@
 ## Digits are produced from the least significant end, right-aligned in a
 ## fixed buffer: four at a time from a table of the two-digit pairs
 ## `00`..`99`, then two, then the last one. `NumBuffer` and `formatInto` are
-## the allocation-free interface.
+## the allocation-free interface; `addInt` is built on them.
 
 {.feature: "staticContracts".}
 
@@ -75,3 +75,25 @@ func formatInto*(buf: var NumBuffer; x: int64): openArray[char] {.establishesBor
     offset = offset - 1
     buf.buf[offset] = '-'
   result = toOpenArray(buf.buf, offset, buf.buf.len - 1)
+
+func addChars(s: var string; chars: openArray[char]) {.inline.} =
+  if chars.len > 0:
+    let start = s.len
+    let p = beginStore(s, start + chars.len, start)
+    # nil: out of memory, and `s` is the OOM marker
+    if p != nil:
+      copyMem(p, addr chars[0], chars.len)
+      # `endStore` refreshes the chars cached inline (`sizeof(uint) - 1`);
+      # past them there is nothing to refresh.
+      if start < sizeof(uint) - 1:
+        endStore(s)
+
+func addInt*(s: var string; x: int64) =
+  ## Appends `x` in decimal to `s`.
+  var buf {.noinit.}: NumBuffer
+  s.addChars(buf.formatInto(x))
+
+func addInt*(s: var string; x: uint64) =
+  ## Appends `x` in decimal to `s`.
+  var buf {.noinit.}: NumBuffer
+  s.addChars(buf.formatInto(x))
