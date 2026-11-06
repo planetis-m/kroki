@@ -388,20 +388,31 @@ proc readBool(p: var JsonParser; dst: var bool) =
     p.parseError(jeBoolExpected)
 
 proc scanNumber(p: var JsonParser): int =
-  # Matches the permissive token shape used by `std/parsejson.parseNumber`.
-  # Typed readers validate the scanned token during conversion.
+  # A JSON number, the grammar `parseDecimal` and `dec2flt` read, checked
+  # but not converted. A `.` or an `e` without digits is not part of it.
   p.skip()
   result = p.pos
   var pos = p.pos
   if pos < p.data.len and p.data[pos] == '-': inc pos
-  while pos < p.data.len and isDigit(p.data[pos]): inc pos
+  if pos < p.data.len and p.data[pos] == '0':
+    inc pos
+  elif pos < p.data.len and isDigit(p.data[pos]):
+    while pos < p.data.len and isDigit(p.data[pos]): inc pos
+  else:
+    p.pos = pos
+    p.parseError(jeDigitExpected)
+    return result
   if pos < p.data.len and p.data[pos] == '.':
-    inc pos
-    while pos < p.data.len and isDigit(p.data[pos]): inc pos
+    var f = pos + 1
+    if f < p.data.len and isDigit(p.data[f]):
+      while f < p.data.len and isDigit(p.data[f]): inc f
+      pos = f
   if pos < p.data.len and (p.data[pos] == 'e' or p.data[pos] == 'E'):
-    inc pos
-    if pos < p.data.len and (p.data[pos] == '+' or p.data[pos] == '-'): inc pos
-    while pos < p.data.len and isDigit(p.data[pos]): inc pos
+    var e = pos + 1
+    if e < p.data.len and (p.data[e] == '+' or p.data[e] == '-'): inc e
+    if e < p.data.len and isDigit(p.data[e]):
+      while e < p.data.len and isDigit(p.data[e]): inc e
+      pos = e
   p.pos = pos
 
 proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
@@ -564,7 +575,7 @@ proc skipJson*(p: var JsonParser) =
       var value = false
       p.readBool(value)
     of '"': p.skipString()
-    of '-', '.', '0'..'9':
+    of '-', '0'..'9':
       discard p.scanNumber()
     of '[':
       p.beginContainer('[')
@@ -589,7 +600,7 @@ proc kind*(p: var JsonParser): JsonKind =
     of '"': result = jkString
     of '[': result = jkArray
     of '{': result = jkObject
-    of '-', '.', '0'..'9': result = jkNumber
+    of '-', '0'..'9': result = jkNumber
     else: p.parseError(jeValueExpected)
 
 proc finish(p: var JsonParser) =

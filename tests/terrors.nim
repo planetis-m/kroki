@@ -79,6 +79,9 @@ proc integerErrorPositions() =
   expectError("+1.5", float64, jeNumberExpected, 0)
   expectError("1.e1", float64, jeTrailingData, 1)
   expectError("NaN", float64, jeNumberExpected, 0)
+  # Skipped and raw numbers are checked with the same grammar.
+  expectError("{\"name\":\"x\",\"extra\":01}", Sample, jeObjectCommaExpected, 21)
+  expectError("{\"name\":\"x\",\"extra\":-}", Sample, jeDigitExpected, 21)
   expectError("1_000", int64, jeTrailingData, 1)
   expectError("-x", int8, jeDigitExpected, 0)
   expectError(" -", uint8, jeDigitExpected, 1)

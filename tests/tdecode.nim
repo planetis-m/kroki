@@ -53,8 +53,9 @@ proc rawValues() =
   let escapedKeys = decoded(
     """{"a\u0022b":1,"c\\d":2,"\u0001":3}""", CanonRawJson)
   check string(escapedKeys) == """{"a\"b":1,"c\\d":2,"\u0001":3}"""
-  check string(decoded("1e", RawJson)) == "1e"
-  check string(decoded("-", RawJson)) == "-"
+  check string(decoded("-0.5e+1", RawJson)) == "-0.5e+1"
+  for text in ["1e", "-", "01", ".5", "1.", "+1"]:
+    check rejects(text, RawJson), text
 
 proc integerLimits() =
   check decoded("-128", int8) == -128'i8
