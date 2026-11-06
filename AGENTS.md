@@ -1,8 +1,15 @@
 # kroki
 
-Typed JSON for Nimony. One file, `src/kroki.nim`, no dependencies beyond the
-Nimony stdlib. Decodes straight into Nim types and encodes straight into a
-string: no DOM, no token objects.
+Typed JSON for Nimony. `src/kroki.nim` plus its number code in `src/kroki/`,
+no dependencies beyond the Nimony stdlib. Decodes straight into Nim types and
+encodes straight into a string: no DOM, no token objects.
+
+`src/kroki/` holds number conversion copied from the Nimony stdlib and kept
+here: `intparse` (integers, read by `readInt`), `dec2flt` (floats, read by
+`readFloat`), `formatint` and `formatfloat` (the writer). None of them accepts
+`_` in a number, and `intparse` does not accept `+`. `formatint` and
+`formatfloat` export names that `system` also exports, so `kroki.nim` calls
+them qualified (`formatint.formatInto`, `formatfloat.toChars`).
 
 ## API
 
@@ -29,7 +36,9 @@ public needs a reason that a custom reader or writer can't work around.
   `ErrorMessages`. Object/array kinds stay adjacent pairs, because
   `containerError` uses `succ`.
 - Reject malformed structure, bad escapes, integer overflow and trailing data.
-  Number grammar stays as permissive as `parseFloat`. Unpaired surrogate
+  Integers are `-` and digits only; overflow is reported at the start of the
+  number, and any `-` number, `-0` included, is negative for an unsigned
+  type. Float grammar stays as permissive as `dec2flt`. Unpaired surrogate
   escapes are kept as-is. `RawJson` keeps the original bytes.
 
 ## Code
