@@ -153,7 +153,7 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
       if isSignedTy:
         isPositive = false
         inc i
-      elif i + 1 < s.len and s[i + 1] >= '0' and s[i + 1] <= '9':
+      elif i < s.len - 1 and s[i + 1] >= '0' and s[i + 1] <= '9':
         # a negative number is out of range for an unsigned type
         outOfRange = true
         inc i

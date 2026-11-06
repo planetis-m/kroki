@@ -402,14 +402,12 @@ proc scanNumber(p: var JsonParser): int =
     p.pos = pos
     p.parseError(jeDigitExpected)
     return result
-  if pos < p.data.len and p.data[pos] == '.':
-    var f = pos + 1
-    if f < p.data.len and isDigit(p.data[f]):
-      while f < p.data.len and isDigit(p.data[f]): inc f
-      pos = f
-  if pos < p.data.len and (p.data[pos] == 'e' or p.data[pos] == 'E'):
+  if pos < p.data.len - 1 and p.data[pos] == '.' and isDigit(p.data[pos + 1]):
+    inc pos, 2
+    while pos < p.data.len and isDigit(p.data[pos]): inc pos
+  if pos < p.data.len - 1 and (p.data[pos] == 'e' or p.data[pos] == 'E'):
     var e = pos + 1
-    if e < p.data.len and (p.data[e] == '+' or p.data[e] == '-'): inc e
+    if p.data[e] == '+' or p.data[e] == '-': inc e
     if e < p.data.len and isDigit(p.data[e]):
       while e < p.data.len and isDigit(p.data[e]): inc e
       pos = e

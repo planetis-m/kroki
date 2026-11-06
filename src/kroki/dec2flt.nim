@@ -889,10 +889,8 @@ func scanNumber(s: openArray[char]; n: var Number): int =
   else:
     i = readDigits(s, i, mantissa, digits)
   var fraction = 0
-  if digits > 0 and i < s.len and s[i] == '.':
-    let dot = i
+  if digits > 0 and i < s.len - 1 and s[i] == '.' and isDigit(s[i + 1]):
     i = readDigits(s, i + 1, mantissa, fraction)
-    if fraction == 0: i = dot
     digits = digits + fraction
   n.digitsEnd = i
   if digits == 0:
@@ -900,10 +898,10 @@ func scanNumber(s: openArray[char]; n: var Number): int =
   else:
     result = i
     var exponent = 0
-    if i < s.len and (s[i] == 'e' or s[i] == 'E'):
+    if i < s.len - 1 and (s[i] == 'e' or s[i] == 'E'):
       var j = i + 1
       var negative = false
-      if j < s.len and (s[j] == '+' or s[j] == '-'):
+      if s[j] == '+' or s[j] == '-':
         negative = s[j] == '-'
         inc j
       if j < s.len and isDigit(s[j]):
