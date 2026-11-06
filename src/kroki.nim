@@ -12,7 +12,7 @@
 {.feature: "staticContracts".}
 
 import std/[opt, result, sets, tables]
-from std/parseutils import parseFloat
+import kroki/[dec2flt, formatfloat, formatint, intparse]
 
 type
   JsonKind* = enum
@@ -177,6 +177,9 @@ proc addSpan(dst: var string; src: openArray[char]; start, stop: int): bool {.in
       copyMem(store, addr src[start], length)
       if oldLength < 8:
         endStore(dst)
+
+proc addNumber(dst: var string; text: openArray[char]) {.inline.} =
+  discard dst.addSpan(text, 0, text.len)
 
 proc toString(src: openArray[char]; start, stop: int): string {.inline.} =
   result = ""
@@ -409,64 +412,42 @@ proc scanNumber(p: var JsonParser): int =
   p.pos = pos
 
 proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
-  p.skip()
-  var pos = p.pos
-  var negative = false
-  if pos < p.data.len and p.data[pos] == '-':
-    negative = true
-    inc pos
-  if pos >= p.data.len:
-    p.parseError(jeIntIncomplete)
-  elif not isDigit(p.data[pos]):
-    p.pos = pos
-    p.parseError(jeDigitExpected)
-  else:
-    var overflow = false
-    var value = 0'u64
-    var signed = 0'i64
-    when T is SomeUnsignedInt:
-      # Stop before `value * 10 + digit` passes `high(T)`.
-      let cutoff = uint64(high(T)) div 10
-      let cutlim = uint64(high(T)) mod 10
-      while pos < p.data.len and isDigit(p.data[pos]):
-        let digit = uint64(ord(p.data[pos]) - ord('0'))
-        if value >= cutoff and (value > cutoff or digit > cutlim):
-          overflow = true
-          break
-        value = value * 10'u64 + digit
-        inc pos
-    else:
-      # Accumulate toward the sign, so `low(T)` needs no special case.
-      {.keepOverflowFlag.}:
-        while pos < p.data.len and isDigit(p.data[pos]):
-          let digit = int64(ord(p.data[pos]) - ord('0'))
-          signed = signed * 10
-          let wrapped = overflowFlag()
-          signed = if negative: signed - digit else: signed + digit
-          if wrapped or overflowFlag() or
-              (sizeof(T) < 8 and (signed < int64(low(T)) or signed > int64(high(T)))):
-            overflow = true
-            break
-          inc pos
-    p.pos = pos
-    if overflow:
-      p.parseError(jeIntOverflow)
-    elif pos < p.data.len and (p.data[pos] == '.' or p.data[pos] == 'e' or p.data[pos] == 'E'):
-      p.parseError(jeIntExpected)
-    else:
-      when T is SomeUnsignedInt:
-        if negative and value != 0'u64:
-          p.parseError(jeUnsignedNegative)
-        else:
-          dst = T(value)
-      else:
-        dst = T(signed)
-
-template readFloat(p: var JsonParser; dst: untyped) =
-  # The number is whatever `parseFloat` reads.
+  # The number is whatever `parseDecimal` reads.
   p.skip()
   let start = p.pos
-  let consumed = parseFloat(p.data.toOpenArray(start, p.data.len - 1), dst)
+  var value = T(0)
+  let n = parseDecimal(p.data.toOpenArray(start, p.data.len - 1), value)
+  if n > 0 and start <= p.data.len and n <= p.data.len:
+    p.pos = start + n
+    if p.pos < p.data.len and (p.data[p.pos] == '.' or p.data[p.pos] == 'e' or
+        p.data[p.pos] == 'E'):
+      p.parseError(jeIntExpected)
+    else:
+      dst = value
+  elif n < 0:
+    when T is SomeUnsignedInt:
+      if start < p.data.len and p.data[start] == '-':
+        p.parseError(jeUnsignedNegative)
+      else:
+        p.parseError(jeIntOverflow)
+    else:
+      p.parseError(jeIntOverflow)
+  elif start < p.data.len and p.data[start] == '-':
+    if start + 1 >= p.data.len:
+      p.parseError(jeIntIncomplete)
+    else:
+      p.pos = start + 1
+      p.parseError(jeDigitExpected)
+  elif start >= p.data.len:
+    p.parseError(jeIntIncomplete)
+  else:
+    p.parseError(jeDigitExpected)
+
+template readFloat(p: var JsonParser; dst, parse: untyped) =
+  # The number is whatever `parse` (`parseFloat64` or `parseFloat32`) reads.
+  p.skip()
+  let start = p.pos
+  let consumed = parse(p.data.toOpenArray(start, p.data.len - 1), dst)
   if consumed > 0 and start <= p.data.len and consumed <= p.data.len:
     p.pos = start + consumed
   else:
@@ -654,10 +635,10 @@ proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser;
   p.readInt(dst)
 
 proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
-  p.readFloat(dst)
+  p.readFloat(dst, parseFloat64)
 
 proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
-  p.readFloat(dst)
+  p.readFloat(dst, parseFloat32)
 
 # Ordinal and holey enums need separate overloads: a checked generic over
 # `enum` cannot dispatch to either, and only ordinal enums iterate with `..`.
@@ -873,17 +854,20 @@ proc writeJson*(w: var JsonWriter; value: bool) =
   w.write(if value: "true" else: "false")
 
 proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
+  var buf {.noinit.}: formatint.NumBuffer
   when T is SomeUnsignedInt:
-    w.data.addInt(uint64(value))
+    w.data.addNumber(formatint.formatInto(buf, uint64(value)))
   else:
-    w.data.addInt(int64(value))
+    w.data.addNumber(formatint.formatInto(buf, int64(value)))
 
 template writeFloat(w: var JsonWriter; value: untyped) =
   # NaN and infinity have no JSON spelling: they fail the writer.
   if value != value or value - value != value - value:
     w.writeError(jeNonFinite)
   else:
-    w.data.addFloat(value)
+    var buffer = default(array[FloatBufferLen, char])
+    let n = formatfloat.toChars(buffer, value, true)
+    discard w.data.addSpan(buffer, 0, n)
 
 proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
   w.writeFloat(value)
@@ -914,7 +898,8 @@ proc writeJson*[T: JsonWritable](w: var JsonWriter; value: seq[T]) =
 proc writeJson*[I; T: JsonWritable](w: var JsonWriter; value: array[I, T]) =
   writeArray(w, value)
 
-proc writeJson*[T: Ordinal and JsonWritable](w: var JsonWriter; value: set[T]) =
+proc writeJson*[T: Ordinal and Comparable and Orderable and JsonWritable](w: var JsonWriter;
+                  value: set[T]) =
   w.put '['
   var comma = false
   for item in low(T)..high(T):

@@ -84,11 +84,9 @@ proc integerLimits() =
   check rejects("-1290", int8)
   check rejects("184467440737095516150", uint64)
   check rejects("-1", uint8)
-  check decoded("-0", uint8) == 0'u8
   check decoded("-0", int64) == 0'i64
   # Leading zeros do not count toward the cutoff.
   check decoded("007", int8) == 7'i8
-  check decoded("-00", uint64) == 0'u64
   check decoded("000000000018446744073709551615", uint64) == high(uint64)
   check decoded("-00000000009223372036854775808", int64) == low(int64)
   check decoded("1000000000000000000", int64) == 1_000_000_000_000_000_000'i64

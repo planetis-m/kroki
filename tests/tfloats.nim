@@ -1,5 +1,6 @@
-# kroki reads numbers with `std/parseutils.parseFloat`, which rounds correctly
-# to each width; these cases check that every token reaches it intact.
+# kroki reads numbers with `kroki/dec2flt`, which rounds correctly to each
+# width; these cases check that every token reaches it intact, against
+# `std/parseutils.parseFloat` as the reference.
 import std/[assertions, parseutils, random, strutils]
 import kroki
 import helpers
@@ -84,7 +85,7 @@ proc deterministicDecimals() =
 proc permissiveGrammar() =
   check cast[uint64](decoded("-0e999999999999999999999", float64)) ==
     0x8000000000000000'u64
-  # A number is whatever `parseFloat` reads: a token without digits is none.
+  # A number is whatever `dec2flt` reads: a token without digits is none.
   for text in [".", "-.", "e1", ".e1", "-.e1"]:
     check rejects(text, float64), text
   for text in [".9734442705030664", "-.9734442705030664",
@@ -92,7 +93,9 @@ proc permissiveGrammar() =
     var expected = 0.0
     check parseFloat(text, expected) == text.len
     check cast[uint64](decoded(text, float64)) == cast[uint64](expected)
-  for text in ["", "-", "1e", "1e+", "1e-", "1.2.3", "1e3junk"]:
+  # `_` is not part of a number.
+  for text in ["", "-", "1e", "1e+", "1e-", "1.2.3", "1e3junk", "1_0", "1._5",
+               "1.5_0", "1e1_0", "100000000000000000000_1"]:
     check rejects(text, float64), text
 
 proc significandCompleteness() =

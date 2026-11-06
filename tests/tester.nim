@@ -5,7 +5,7 @@ import std/[os, syncio]
 const
   Tests = [
     ("tdecode", ""), ("tencode", ""), ("terrors", ""), ("tcustom", ""),
-    ("tjsonl", ""), ("tfloats", ""), ("treadme", ""),
+    ("tjsonl", ""), ("tfloats", ""), ("treadme", ""), ("tintparse", ""),
     ("toom", "-d:nimMaxHeap=4 -d:nimHardenOutOfMem")
   ]
   # Nimony strings are always SSO, so there is no string-layout variant to
