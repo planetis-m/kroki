@@ -1,0 +1,4 @@
+(stmts
+ (resolved)
+ (live
+  (mod "t5q61scx" `argc.0.t5q61scx `argv.0.t5q61scx `cchar.0.t5q61scx `cmdCount.0.t5q61scx `cmdLine.0.t5q61scx `envp.0.t5q61scx `iniGuard.0.t5q61scx `main.0.t5q61scx `nimEnviron.0.t5q61scx)))

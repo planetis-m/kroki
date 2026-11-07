@@ -1,0 +1,9 @@
+t4.nim(3, 20) [Error] expected expression but got: (expr@J,3,t4.nim
+ (stmts
+  (var :`constRefTemp`h.15 .
+   (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,11,../../../../nimony/lib/std/system/arithmetics.nim)
+  (keepovf
+   (mul
+    (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)2~6,2 3~3,2)`constRefTemp`h.15))`constRefTemp`h.15)
+nifmake: command failed (exit code 1): /home/ageralis/Projects/nimony/bin/lengc c --compileOnly --bits:64 --nimcache:nc-t4/c/t4dcvcqr --isMain nc-t4/c/t4dcvcqr/t4dcvcqr.c.nif
+FAILURE: /home/ageralis/Projects/nimony/bin/nifmake --rerun -j run --progress:50:100 nc-t4/c/t4dcvcqr.final.build.nif

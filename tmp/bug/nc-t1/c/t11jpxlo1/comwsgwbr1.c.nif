@@ -1,0 +1,69 @@
+(.nif27)
+(.indexat 1080             )
+(stmts@,1,../../../../nimony/lib/std/commonio.nim
+ (type@C,8 :FileMode.0.~A .~A
+  (enum@2
+   (u 8)
+   (efld~A,1 :fmRead.0. 0)
+   (efld~A,4 :fmWrite.0. 1)
+   (efld~A,7 :fmReadWrite.0. 2)
+   (efld~A,A :fmReadWriteExisting.0. 3)
+   (efld~A,D :fmAppend.0. 4)))
+ (type@F,P :FileSeekPos.0.~D .~D
+  (enum@2
+   (u 8)
+   (efld~D,3 :fspSet.0. 0)
+   (efld~D,4 :fspCur.0. 1)
+   (efld~D,5 :fspEnd.0. 2)))
+ (type@I,W :FilePermission.0.~G .~G
+  (enum@2
+   (u 8)
+   (efld~G,1 :fpUserExec.0. 0)
+   (efld~G,2 :fpUserWrite.0. 1)
+   (efld~G,3 :fpUserRead.0. 2)
+   (efld~G,4 :fpGroupExec.0. 3)
+   (efld~G,5 :fpGroupWrite.0. 4)
+   (efld~G,6 :fpGroupRead.0. 5)
+   (efld~G,7 :fpOthersExec.0. 6)
+   (efld~G,8 :fpOthersWrite.0. 7)
+   (efld~G,9 :fpOthersRead.0. 8)))
+ (type@J,p :`t.0.IAarrayAiS32ZS9. .
+  (array
+   (i@H 32)9@H))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl))))(.index@,1,../../../../nimony/lib/std/commonio.nim
+ (h FileMode.0. 87)
+ (x@E,8 fmRead.0. 49)
+ (x@E,8 fmWrite.0. 27)
+ (x@E,8 fmReadWrite.0. 28)
+ (x@E,8 fmReadWriteExisting.0. 32)
+ (x@E,8 fmAppend.0. 40)
+ (h FileSeekPos.0. 31)
+ (x@H,P fspSet.0. 52)
+ (x@H,P fspCur.0. 27)
+ (x@H,P fspEnd.0. 27)
+ (h FilePermission.0. 29)
+ (x@K,W fpUserExec.0. 55)
+ (x@K,W fpUserWrite.0. 31)
+ (x@K,W fpUserRead.0. 32)
+ (x@K,W fpGroupExec.0. 31)
+ (x@K,W fpGroupWrite.0. 32)
+ (x@K,W fpGroupRead.0. 33)
+ (x@K,W fpOthersExec.0. 32)
+ (x@K,W fpOthersWrite.0. 33)
+ (x@K,W fpOthersRead.0. 34)
+ (h `t.0.IAarrayAiS32ZS9. 35)
+ (h `iniGuard.0. 62)
+ (x `ini.0. 34))

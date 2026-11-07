@@ -1,0 +1,9 @@
+(.nif27)
+(link
+ (apptype "console")
+ (linker "gcc")
+ (output "nc-t5/c/t5q61scx/t5")
+ (file "nc-t5/c/t5q61scx/t5q61scx.o"
+  (kind "obj"))
+ (file "nc-t5/c/t5q61scx/sysvq0asl.o"
+  (kind "obj")))

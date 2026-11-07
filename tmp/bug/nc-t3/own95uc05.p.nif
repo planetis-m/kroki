@@ -1,0 +1,29 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,5,../../../../nimony/lib/std/system/ownedrefs.nim
+ (func arcDecOwned@5 x . .
+  (params@H
+   (param@1 memLoc . .
+    (mut@8 int@4).))bool@J
+  (pragmas@f inline@2).
+  (stmts@2,1
+   (comment)
+   (pragmax@,K
+    (pragmas
+     (cast@2 . noSideEffect@5))
+    (stmts@2,1
+     (if
+      (elif@3
+       (call@B arcIsUnique~B memLoc@1)
+       (stmts~1,1
+        (asgn@7 result~7 true@2)))
+      (else@,2
+       (stmts@2,1
+        (when
+         (elif@5
+          (call@7 defined~7 nimOwnedStrict@1)
+          (stmts~3,3
+           (cmd panic "\5BFATAL\5D dangling references exist\0A"@6))))
+        (asgn@7,4 result~7
+         (call@8 arcDec~6 memLoc@1))))))))))

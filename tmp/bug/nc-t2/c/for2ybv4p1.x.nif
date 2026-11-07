@@ -1,0 +1,23 @@
+(.nif27)
+(.indexat 406              )
+(stmts@,1,../../../../nimony/lib/std/formatfloat.nim
+ (dce
+  (roots)
+  (uses `ini.0. `ini.0.sysvq0asl `iniGuard.0.)
+  (offers))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl))))(.index@,1,../../../../nimony/lib/std/formatfloat.nim
+ (h `iniGuard.0. 165)
+ (x `ini.0. 34))

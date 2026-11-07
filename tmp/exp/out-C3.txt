@@ -1,0 +1,2 @@
+/home/ageralis/Projects/kroki-wt/intcmp/tmp/exp/src/kroki.nim(642, 7) Error: invalid indentation
+FAILURE: /home/ageralis/Projects/nimony/bin/nifler2 --portablePaths --deps parse ../src/kroki.nim ../nc/kro9gjfk71.p.nif

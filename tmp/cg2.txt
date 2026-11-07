@@ -1,0 +1,16 @@
+A read_integers 18818980
+A read_arrays 19955808
+A read_sets 22559721
+A read_tuples 19852111
+A read_tables 13762972
+A read_custom_fields 35396733
+A read_open_fields 191031768
+A read_uints 19920677
+B read_integers 40914480
+B read_arrays 35635808
+B read_sets 35866721
+B read_tuples 
+B read_tables 16331972
+B read_custom_fields 45290533
+B read_open_fields 259165568
+B read_uints 37659877

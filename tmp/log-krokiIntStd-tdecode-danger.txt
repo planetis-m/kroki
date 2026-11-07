@@ -1,0 +1,2 @@
+[Assertion Failure] JSON at byte 2: negative value for unsigned integer
+FAILURE: tmp/tc-krokiIntStd-danger/c/tde9lrcv21/tdecode

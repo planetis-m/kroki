@@ -1,0 +1,316 @@
+(.nif27)
+(.indexat 8108             )
+(stmts@,1,../../../../nimony/lib/std/commonio.nim
+ (import
+  (kv sysvq0asl "../../../../nimony/lib/std/system.nim"))
+ (type@C,8 :FileMode.0.~A x . .
+  (enum@2
+   (u 8)
+   (efld~A,1 :fmRead.0. x . FileMode.0.
+    (tup 0 "fmRead"))
+   (efld~A,4 :fmWrite.0. x . FileMode.0.
+    (tup 1 "fmWrite"))
+   (efld~A,7 :fmReadWrite.0. x . FileMode.0.
+    (tup 2 "fmReadWrite"))
+   (efld~A,A :fmReadWriteExisting.0. x . FileMode.0.
+    (tup 3 "fmReadWriteExisting"))
+   (efld~A,D :fmAppend.0. x . FileMode.0.
+    (tup 4 "fmAppend"))))
+ (func@2,8 :dollar`.FileMode.0. x . .
+  (params
+   (param :e.0 . . FileMode.0. .))string.0.sysvq0asl . .
+  (stmts
+   (result@C :result.0 . . string.0.sysvq0asl .)
+   (case@C e.0
+    (of~A,1
+     (ranges fmRead.0.)
+     (scope
+      (ret "fmRead")))
+    (of~A,4
+     (ranges fmWrite.0.)
+     (scope
+      (ret "fmWrite")))
+    (of~A,7
+     (ranges fmReadWrite.0.)
+     (scope
+      (ret "fmReadWrite")))
+    (of~A,A
+     (ranges fmReadWriteExisting.0.)
+     (scope
+      (ret "fmReadWriteExisting")))
+    (of~A,D
+     (ranges fmAppend.0.)
+     (scope
+      (ret "fmAppend"))))
+   (ret@2,D result.0)))
+ (type@F,P :FileSeekPos.0.~D x . .
+  (enum@2
+   (u 8)
+   (efld~D,3 :fspSet.0. x . FileSeekPos.0.
+    (tup 0 "fspSet"))
+   (efld~D,4 :fspCur.0. x . FileSeekPos.0.
+    (tup 1 "fspCur"))
+   (efld~D,5 :fspEnd.0. x . FileSeekPos.0.
+    (tup 2 "fspEnd"))))
+ (func@2,P :dollar`.FileSeekPos.0. x . .
+  (params
+   (param :e.1 . . FileSeekPos.0. .))string.0.sysvq0asl . .
+  (stmts
+   (result@F :result.1 . . string.0.sysvq0asl .)
+   (case@F e.1
+    (of~D,3
+     (ranges fspSet.0.)
+     (scope
+      (ret "fspSet")))
+    (of~D,4
+     (ranges fspCur.0.)
+     (scope
+      (ret "fspCur")))
+    (of~D,5
+     (ranges fspEnd.0.)
+     (scope
+      (ret "fspEnd"))))
+   (ret@2,5 result.1)))
+ (type@I,W :FilePermission.0.~G x . .
+  (enum@2
+   (u 8)
+   (efld~G,1 :fpUserExec.0. x . FilePermission.0.
+    (tup 0 "fpUserExec"))
+   (efld~G,2 :fpUserWrite.0. x . FilePermission.0.
+    (tup 1 "fpUserWrite"))
+   (efld~G,3 :fpUserRead.0. x . FilePermission.0.
+    (tup 2 "fpUserRead"))
+   (efld~G,4 :fpGroupExec.0. x . FilePermission.0.
+    (tup 3 "fpGroupExec"))
+   (efld~G,5 :fpGroupWrite.0. x . FilePermission.0.
+    (tup 4 "fpGroupWrite"))
+   (efld~G,6 :fpGroupRead.0. x . FilePermission.0.
+    (tup 5 "fpGroupRead"))
+   (efld~G,7 :fpOthersExec.0. x . FilePermission.0.
+    (tup 6 "fpOthersExec"))
+   (efld~G,8 :fpOthersWrite.0. x . FilePermission.0.
+    (tup 7 "fpOthersWrite"))
+   (efld~G,9 :fpOthersRead.0. x . FilePermission.0.
+    (tup 8 "fpOthersRead"))))
+ (func@2,W :dollar`.FilePermission.0. x . .
+  (params
+   (param :e.2 . . FilePermission.0. .))string.0.sysvq0asl . .
+  (stmts
+   (result@I :result.2 . . string.0.sysvq0asl .)
+   (case@I e.2
+    (of~G,1
+     (ranges fpUserExec.0.)
+     (scope
+      (ret "fpUserExec")))
+    (of~G,2
+     (ranges fpUserWrite.0.)
+     (scope
+      (ret "fpUserWrite")))
+    (of~G,3
+     (ranges fpUserRead.0.)
+     (scope
+      (ret "fpUserRead")))
+    (of~G,4
+     (ranges fpGroupExec.0.)
+     (scope
+      (ret "fpGroupExec")))
+    (of~G,5
+     (ranges fpGroupWrite.0.)
+     (scope
+      (ret "fpGroupWrite")))
+    (of~G,6
+     (ranges fpGroupRead.0.)
+     (scope
+      (ret "fpGroupRead")))
+    (of~G,7
+     (ranges fpOthersExec.0.)
+     (scope
+      (ret "fpOthersExec")))
+    (of~G,8
+     (ranges fpOthersWrite.0.)
+     (scope
+      (ret "fpOthersWrite")))
+    (of~G,9
+     (ranges fpOthersRead.0.)
+     (scope
+      (ret "fpOthersRead"))))
+   (ret@2,9 result.2)))
+ (const@K,i :DefaultPermissions.0.~I x .
+  (set@4 FilePermission.0.~K,~9)
+  (setconstr@4
+   (set FilePermission.0.~K,~9)fpUserRead.0.~K,~9 fpUserWrite.0.~K,~A fpGroupRead.0.~K,~6 fpGroupWrite.0.~K,~7 fpOthersRead.0.~K,~3 fpOthersWrite.0.~K,~4))
+ (const@8,p :Bits.0. . .
+  (array@B
+   (i@H 32)
+   (rangetype@1 FilePermission.0. 0 8))
+  (aconstr@b
+   (array~Q
+    (i@H 32)
+    (rangetype@1 FilePermission.0. 0 8))
+   (suf~f,1 64 "i32")
+   (suf~U,1 128 "i32")
+   (suf~N,1 256 "i32")
+   (suf~G,1 8 "i32")
+   (suf~9,1 16 "i32")
+   (suf~2,1 32 "i32")
+   (suf@5,1 1 "i32")
+   (suf@C,1 2 "i32")
+   (suf@J,1 4 "i32")))
+ (proc@,n :permissionBits.0.@5 x . .
+  (params@K
+   (param@1 :p.0 . .
+    (set@6 FilePermission.0.@1).))
+  (i@Q 32).@Q .
+  (stmts@2,1
+   (result :result.3 . .
+    (i@O,~1 32).@O,~1)
+   (asgn@7,3 result.3
+    (hconv@2
+     (i@F,~4 32)0))
+   (for@4,4
+    (call items.1.Iqagn9y1. p.0@5)
+    (unpackflat
+     (let :x.1 . . FilePermission.0.~4,~M .))
+    (scope
+     (asgn@F result.3
+      (bitor@9
+       (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)result.3~7
+       (arrat@3 Bits.0. x.1@5 8~D,~3)))
+     (continue .)))
+   (lab@4,4 :´lx.1)
+   (ret@4,4 result.3)))
+ (const@6,1Z :O_RDONLY.0. . .
+  (i@K,~m 32)
+  (suf@B 0 "i32"))
+ (const@6,1a :O_WRONLY.0. . .
+  (i@K,~n 32)
+  (suf@B 1 "i32"))
+ (const@6,1b :O_RDWR.0. . .
+  (i@K,~o 32)
+  (suf@B 2 "i32"))
+ (const@6,1c :O_CREAT.0. . .
+  (i@K,~p 32)
+  (suf@B 64 "i32"))
+ (const@6,1d :O_TRUNC.0. . .
+  (i@K,~q 32)
+  (suf@B 512 "i32"))
+ (const@6,1e :O_APPEND.0. . .
+  (i@K,~r 32)
+  (suf@B 1024 "i32"))
+ (stmts@2,1D
+  (stmts@2,K)
+  (proc@,T :posixOpenFlags.0.@5 x . .
+   (params@K
+    (param@1 :mode.0 . . FileMode.0.@6 .))
+   (i@I 32).@I .
+   (stmts@2,1
+    (result :result.4 . .
+     (i@M,~u 32).@M,~u)
+    (var@,1 :`x.0 . .
+     (i@M,~v 32).@M,~v)
+    (case@,1 mode.0@5
+     (of@,1
+      (ranges fmRead.0.@3)
+      (scope@,~1
+       (asgn@B,1 `x.0 O_RDONLY.0.)))
+     (of@,2
+      (ranges fmWrite.0.@3)
+      (scope@,~2
+       (asgn@C,2 `x.0
+        (bitor@K
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)O_WRONLY.0.~9 O_CREAT.0.@3)O_TRUNC.0.@3))))
+     (of@,3
+      (ranges fmReadWrite.0.@3)
+      (scope@,~3
+       (asgn@G,3 `x.0
+        (bitor@I
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)O_RDWR.0.~7 O_CREAT.0.@3)O_TRUNC.0.@3))))
+     (of@,4
+      (ranges fmReadWriteExisting.0.@3)
+      (scope@,~4
+       (asgn@O,4 `x.0 O_RDWR.0.)))
+     (of@,5
+      (ranges fmAppend.0.@3)
+      (scope@,~5
+       (asgn@D,5 `x.0
+        (bitor@K
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)O_WRONLY.0.~9 O_CREAT.0.@3)O_APPEND.0.@3)))))
+    (asgn@,1 result.4 `x.0)
+    (ret@,1 result.4))))
+ (comment@O,n set.0.sysvq0asl int32.0.sysvq0asl@2 int32.0.sysvq0asl~4,t array.0.sysvq0asl~A,2 int32.0.sysvq0asl@C,2)
+ (iterator@B,s :items.1.Iqagn9y1. . .@,i,../../../../nimony/lib/std/system/setops.nim
+  (at items.1.sysvq0asl FilePermission.0.@H,~5)
+  (params@W,i,../../../../nimony/lib/std/system/setops.nim
+   (param@1 :x.2 . .
+    (set@6 FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim).))FilePermission.0.@H,~5 .@H,~5 .@,i,../../../../nimony/lib/std/system/setops.nim
+  (stmts@2,j,../../../../nimony/lib/std/system/setops.nim
+   (var@4,3 :i.0 . .
+    (i 64)
+    (conv@A
+     (i 64)fpUserExec.0.~3))
+   (ite@,4
+    (le@5
+     (i@H,1C,../../../../nimony/lib/std/system/comparisons.nim 64)i.0~2
+     (conv@A
+      (i 64)fpOthersRead.0.~3))
+    (scope@2,1
+     (loop@2,1
+      (scope
+       (ite
+        (inset@D
+         (set@K,~7 FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim)x.2~A
+         (cast@1 FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim i.0@8))
+        (scope@R
+         (yld
+          (cast@6 FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim i.0@8))).@f)
+       (ite@,1
+        (le@4,1q,../../../../nimony/lib/std/system/comparisons.nim
+         (i@D,~e 64)
+         (conv@L,q,../../../../nimony/lib/std/system/setops.nim
+          (i 64)fpOthersRead.0.~3)i.0@9,q,../../../../nimony/lib/std/system/setops.nim)
+        (scope@L
+         (jmp ´lx.1)).@L)
+       (inc@3,2
+        (i@Q,4s,../../../../nimony/lib/std/system/alloc.nim 64)i.0@1)
+       (continue .)))
+     (lab@2,1 :´lx.1)).@4,2))))(.index@,1,../../../../nimony/lib/std/commonio.nim
+ (x FileMode.0. 154)
+ (x@E,8 fmRead.0. 51)
+ (x@E,8 fmWrite.0. 62)
+ (x@E,8 fmReadWrite.0. 64)
+ (x@E,8 fmReadWriteExisting.0. 72)
+ (x@E,8 fmAppend.0. 88)
+ (x dollar`.FileMode.0. 68)
+ (x FileSeekPos.0. 600)
+ (x@H,P fspSet.0. 54)
+ (x@H,P fspCur.0. 65)
+ (x@H,P fspEnd.0. 65)
+ (x dollar`.FileSeekPos.0. 67)
+ (x FilePermission.0. 422)
+ (x@K,W fpUserExec.0. 57)
+ (x@K,W fpUserWrite.0. 76)
+ (x@K,W fpUserRead.0. 78)
+ (x@K,W fpGroupExec.0. 76)
+ (x@K,W fpGroupWrite.0. 78)
+ (x@K,W fpGroupRead.0. 80)
+ (x@K,W fpOthersExec.0. 78)
+ (x@K,W fpOthersWrite.0. 80)
+ (x@K,W fpOthersRead.0. 82)
+ (x dollar`.FilePermission.0. 82)
+ (x DefaultPermissions.0. 950)
+ (h Bits.0. 245)
+ (x permissionBits.0. 365)
+ (h O_RDONLY.0. 578)
+ (h O_WRONLY.0. 63)
+ (h O_RDWR.0. 63)
+ (h O_CREAT.0. 61)
+ (h O_TRUNC.0. 63)
+ (h O_APPEND.0. 64)
+ (x@2,1D posixOpenFlags.0. 93)
+ (h items.1.Iqagn9y1. 1515))

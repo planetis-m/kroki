@@ -1,0 +1,13 @@
+(.nif27)
+(config
+ (frontend
+  (define "nimNativeAlloc")
+  (define "nimNativeIo")
+  (define "nimony")
+  (mm "atomicarc")
+  (bits 64)
+  (cpu "amd64")
+  (os "Linux")
+  (app "console")
+  (cc "")
+  (checks "br")))

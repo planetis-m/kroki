@@ -1,0 +1,548 @@
+(.nif27)
+(.indexat 14734            )
+(stmts@,1,../../../../nimony/lib/std/commonio.nim
+ (dce
+  (roots)
+  (uses Bits.0. `t.0.IAarrayAiS32ZS9.)
+  (uses `ini.0. `ini.0.sysvq0asl `iniGuard.0.)
+  (uses dollar`.FileMode.0. =wasMoved.2.sysvq0asl FileMode.0. string.0.sysvq0asl strlit.0.I5261007470271844908. strlit.0.I7889045497737072255. strlit.0.I8995326644105795546.)
+  (uses dollar`.FilePermission.0. =wasMoved.2.sysvq0asl FilePermission.0. string.0.sysvq0asl strlit.0.I11122297107004088703. strlit.0.I11705757534209318620. strlit.0.I15048028451451422797. strlit.0.I18440018597067220768. strlit.0.I2648343669373185669. strlit.0.I3021711151658691419. strlit.0.I4860191668918794826. strlit.0.I9286765521768791505. strlit.0.I9858740850817378167.)
+  (uses dollar`.FileSeekPos.0. =wasMoved.2.sysvq0asl FileSeekPos.0. string.0.sysvq0asl)
+  (uses permissionBits.0. Bits.0. FilePermission.0. nimIcheckB.0.sysvq0asl)
+  (uses posixOpenFlags.0. FileMode.0.)
+  (uses strlit.0.I11122297107004088703. LongString.0.sysvq0asl)
+  (uses strlit.0.I11705757534209318620. LongString.0.sysvq0asl)
+  (uses strlit.0.I15048028451451422797. LongString.0.sysvq0asl)
+  (uses strlit.0.I18440018597067220768. LongString.0.sysvq0asl)
+  (uses strlit.0.I2648343669373185669. LongString.0.sysvq0asl)
+  (uses strlit.0.I3021711151658691419. LongString.0.sysvq0asl)
+  (uses strlit.0.I4860191668918794826. LongString.0.sysvq0asl)
+  (uses strlit.0.I5261007470271844908. LongString.0.sysvq0asl)
+  (uses strlit.0.I7889045497737072255. LongString.0.sysvq0asl)
+  (uses strlit.0.I8995326644105795546. LongString.0.sysvq0asl)
+  (uses strlit.0.I9286765521768791505. LongString.0.sysvq0asl)
+  (uses strlit.0.I9858740850817378167. LongString.0.sysvq0asl)
+  (offers `t.0.IAarrayAiS32ZS9. strlit.0.I11122297107004088703. strlit.0.I11705757534209318620. strlit.0.I15048028451451422797. strlit.0.I18440018597067220768. strlit.0.I2648343669373185669. strlit.0.I3021711151658691419. strlit.0.I4860191668918794826. strlit.0.I5261007470271844908. strlit.0.I7889045497737072255. strlit.0.I8995326644105795546. strlit.0.I9286765521768791505. strlit.0.I9858740850817378167.))
+ (const@4,F :strlit.0.I7889045497737072255. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fmReadWrite")))
+ (const@4,I :strlit.0.I8995326644105795546. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 19)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fmReadWriteExisting")))
+ (const@4,L :strlit.0.I5261007470271844908. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 8)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fmAppend")))
+ (const@4,X :strlit.0.I9286765521768791505. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpUserExec")))
+ (const@4,Y :strlit.0.I9858740850817378167. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpUserWrite")))
+ (const@4,Z :strlit.0.I11705757534209318620. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 10)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpUserRead")))
+ (const@4,a :strlit.0.I11122297107004088703. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpGroupExec")))
+ (const@4,b :strlit.0.I15048028451451422797. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 12)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpGroupWrite")))
+ (const@4,c :strlit.0.I4860191668918794826. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 11)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpGroupRead")))
+ (const@4,d :strlit.0.I2648343669373185669. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 12)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpOthersExec")))
+ (const@4,e :strlit.0.I3021711151658691419. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 13)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpOthersWrite")))
+ (const@4,f :strlit.0.I18440018597067220768. . LongString.0.sysvq0asl
+  (oconstr LongString.0.sysvq0asl
+   (kv fullLen.0 12)
+   (kv rc.0 0)
+   (kv capImpl.0 0)
+   (kv data.0 "fpOthersRead")))
+ (type@C,8 :FileMode.0.~A .~A
+  (enum@2
+   (u 8)
+   (efld~A,1 :fmRead.0. 0)
+   (efld~A,4 :fmWrite.0. 1)
+   (efld~A,7 :fmReadWrite.0. 2)
+   (efld~A,A :fmReadWriteExisting.0. 3)
+   (efld~A,D :fmAppend.0. 4)))
+ (proc@2,8 :dollar`.FileMode.0.
+  (params
+   (param :e.0 . FileMode.0.))string.0.sysvq0asl
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts
+   (var@C :result.0 . string.0.sysvq0asl .)
+   (call@C =wasMoved.2.sysvq0asl
+    (haddr result.0))
+   (case@C e.0
+    (of~A,1
+     (ranges 0)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 28254585473558022u)
+         (kv more.0
+          (nil)))))))
+    (of~A,4
+     (ranges 1)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 7310584034943133191u)
+         (kv more.0
+          (nil)))))))
+    (of~A,7
+     (ranges 2)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 6297265266773288702u)
+         (kv more.0
+          (addr strlit.0.I7889045497737072255.)))))))
+    (of~A,A
+     (ranges 3)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 6297265266773288702u)
+         (kv more.0
+          (addr strlit.0.I8995326644105795546.)))))))
+    (of~A,D
+     (ranges 4)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 7954887944256186110u)
+         (kv more.0
+          (addr strlit.0.I5261007470271844908.))))))))
+   (ret@2,D result.0)))
+ (type@F,P :FileSeekPos.0.~D .~D
+  (enum@2
+   (u 8)
+   (efld~D,3 :fspSet.0. 0)
+   (efld~D,4 :fspCur.0. 1)
+   (efld~D,5 :fspEnd.0. 2)))
+ (proc@2,P :dollar`.FileSeekPos.0.
+  (params
+   (param :e.1 . FileSeekPos.0.))string.0.sysvq0asl
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts
+   (var@F :result.1 . string.0.sysvq0asl .)
+   (call@F =wasMoved.2.sysvq0asl
+    (haddr result.1))
+   (case@F e.1
+    (of~D,3
+     (ranges 0)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 32762506341737990u)
+         (kv more.0
+          (nil)))))))
+    (of~D,4
+     (ranges 1)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 32217079854884358u)
+         (kv more.0
+          (nil)))))))
+    (of~D,5
+     (ranges 2)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 28268742189475334u)
+         (kv more.0
+          (nil))))))))
+   (ret@2,5 result.1)))
+ (type@I,W :FilePermission.0.~G .~G
+  (enum@2
+   (u 8)
+   (efld~G,1 :fpUserExec.0. 0)
+   (efld~G,2 :fpUserWrite.0. 1)
+   (efld~G,3 :fpUserRead.0. 2)
+   (efld~G,4 :fpGroupExec.0. 3)
+   (efld~G,5 :fpGroupWrite.0. 4)
+   (efld~G,6 :fpGroupRead.0. 5)
+   (efld~G,7 :fpOthersExec.0. 6)
+   (efld~G,8 :fpOthersWrite.0. 7)
+   (efld~G,9 :fpOthersRead.0. 8)))
+ (proc@2,W :dollar`.FilePermission.0.
+  (params
+   (param :e.2 . FilePermission.0.))string.0.sysvq0asl
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts
+   (var@I :result.2 . string.0.sysvq0asl .)
+   (call@I =wasMoved.2.sysvq0asl
+    (haddr result.2))
+   (case@I e.2
+    (of~G,1
+     (ranges 0)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 5004173681991116542u)
+         (kv more.0
+          (addr strlit.0.I9286765521768791505.)))))))
+    (of~G,2
+     (ranges 1)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 6301210374673819390u)
+         (kv more.0
+          (addr strlit.0.I9858740850817378167.)))))))
+    (of~G,3
+     (ranges 2)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 5940922404484179710u)
+         (kv more.0
+          (addr strlit.0.I11705757534209318620.)))))))
+    (of~G,4
+     (ranges 3)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8103505641138579198u)
+         (kv more.0
+          (addr strlit.0.I11122297107004088703.)))))))
+    (of~G,5
+     (ranges 4)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8103505641138579198u)
+         (kv more.0
+          (addr strlit.0.I15048028451451422797.)))))))
+    (of~G,6
+     (ranges 5)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8103505641138579198u)
+         (kv more.0
+          (addr strlit.0.I4860191668918794826.)))))))
+    (of~G,7
+     (ranges 6)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8243109541729822462u)
+         (kv more.0
+          (addr strlit.0.I2648343669373185669.)))))))
+    (of~G,8
+     (ranges 7)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8243109541729822462u)
+         (kv more.0
+          (addr strlit.0.I3021711151658691419.)))))))
+    (of~G,9
+     (ranges 8)
+     (stmts
+      (scope
+       (ret
+        (oconstr string.0.sysvq0asl
+         (kv bytes.0 8243109541729822462u)
+         (kv more.0
+          (addr strlit.0.I18440018597067220768.))))))))
+   (ret@2,9 result.2)))
+ (const@K,i :DefaultPermissions.0.~I .~I
+  (u@4 16)
+  (suf@4 438u "u16"))
+ (const@8,p :Bits.0. . `t.0.IAarrayAiS32ZS9.@B
+  (aconstr@b `t.0.IAarrayAiS32ZS9.~Q
+   (suf~f,1 64 "i32")
+   (suf~U,1 128 "i32")
+   (suf~N,1 256 "i32")
+   (suf~G,1 8 "i32")
+   (suf~9,1 16 "i32")
+   (suf~2,1 32 "i32")
+   (suf@5,1 1 "i32")
+   (suf@C,1 2 "i32")
+   (suf@J,1 4 "i32")))
+ (proc@,n :permissionBits.0.@5
+  (params@K
+   (param@1 :p.0 .
+    (u@6 16)))
+  (i@Q 32)
+  (pragmas
+   (smry callsUnknown
+    (param 0 0 reads)))
+  (stmts@2,1
+   (var :result.3 .
+    (i@O,~1 32).@O,~1)
+   (asgn@7,3 result.3
+    (conv@2
+     (i@F,~4 32)0))
+   (scope@4,4
+    (var@X,i,../../../../nimony/lib/std/system/setops.nim :`lf.0 .
+     (u@6 16)p.0@B,t,../../../../nimony/lib/std/commonio.nim)
+    (stmts@2,j,../../../../nimony/lib/std/system/setops.nim
+     (var@4,3 :`ii.0 .
+      (i 64)
+      (conv@A
+       (i 64)0@4,Y,../../../../nimony/lib/std/commonio.nim))
+     (if@,4
+      (elif
+       (le@5 `ii.0~2
+        (conv@A
+         (i 64)8@4,g,../../../../nimony/lib/std/commonio.nim))
+       (stmts@2,1
+        (scope
+         (while@2,1
+          (true)
+          (scope
+           (var@3 :`desugar.0 .
+            (u@U,~7 16)`lf.0)
+           (var@E :`desugar.1 .
+            (u 64)
+            (cast
+             (u -1)
+             (cast FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim `ii.0@8)))
+           (if
+            (elif
+             (neq@D
+              (bitand
+               (u@K,~7 16)`desugar.0~A
+               (shl
+                (u@K,~7 16)
+                (cast
+                 (u@K,~7 16)1)
+                (bitand
+                 (u -1)`desugar.1@1 15u)))0u)
+             (stmts@R
+              (scope
+               (var@6,t,../../../../nimony/lib/std/commonio.nim :`ii.2 . FilePermission.0.~4,~M
+                (cast@d,p,../../../../nimony/lib/std/system/setops.nim FilePermission.0.@S,o,../../../../nimony/lib/std/commonio.nim `ii.0@8))
+               (scope@6,t,../../../../nimony/lib/std/commonio.nim
+                (var@R :`desugar.2 .
+                 (i -1)
+                 (call nimIcheckB.0.sysvq0asl `ii.2@5 8~D,~3))
+                (asgn@F result.3
+                 (bitor@9
+                  (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)result.3~7
+                  (at@3 Bits.0. `desugar.2))))))))
+           (if@,1
+            (elif
+             (le@4,1q,../../../../nimony/lib/std/system/comparisons.nim
+              (conv@L,q,../../../../nimony/lib/std/system/setops.nim
+               (i 64)8@4,g,../../../../nimony/lib/std/commonio.nim)`ii.0@9,q,../../../../nimony/lib/std/system/setops.nim)
+             (stmts@L
+              (scope
+               (jmp `ii.1)))))
+           (asgn@3,2 `ii.0@1
+            (add
+             (i@Q,4s,../../../../nimony/lib/std/system/alloc.nim 64)`ii.0@1 1))))
+         (lab@2,1 :`ii.1)))))))
+   (lab@4,4 :´lx.1)
+   (ret@4,4 result.3)))
+ (const@6,1Z :O_RDONLY.0. .
+  (i@K,~m 32)
+  (suf@B 0 "i32"))
+ (const@6,1a :O_WRONLY.0. .
+  (i@K,~n 32)
+  (suf@B 1 "i32"))
+ (const@6,1b :O_RDWR.0. .
+  (i@K,~o 32)
+  (suf@B 2 "i32"))
+ (const@6,1c :O_CREAT.0. .
+  (i@K,~p 32)
+  (suf@B 64 "i32"))
+ (const@6,1d :O_TRUNC.0. .
+  (i@K,~q 32)
+  (suf@B 512 "i32"))
+ (const@6,1e :O_APPEND.0. .
+  (i@K,~r 32)
+  (suf@B 1024 "i32"))
+ (proc@2,1g :posixOpenFlags.0.@5
+  (params@K
+   (param@1 :mode.0 . FileMode.0.@6))
+  (i@I 32)
+  (pragmas
+   (smry
+    (param 0 0 reads)))
+  (stmts@2,1
+   (var :result.4 .
+    (i@M,~u 32).@M,~u)
+   (var@,1 :`x.0 .
+    (i@M,~v 32).@M,~v)
+   (case@,1 mode.0@5
+    (of@,1
+     (ranges 0@,~1a)
+     (stmts@,~1
+      (scope
+       (asgn@B,1 `x.0
+        (suf@2,~A 0 "i32")))))
+    (of@,2
+     (ranges 1@,~1Y)
+     (stmts@,~2
+      (scope
+       (asgn@C,2 `x.0
+        (bitor@K
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+          (suf~8,~A 1 "i32")
+          (suf~8,~8 64 "i32"))
+         (suf~J,~7 512 "i32"))))))
+    (of@,3
+     (ranges 2@,~1W)
+     (stmts@,~3
+      (scope
+       (asgn@G,3 `x.0
+        (bitor@I
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+          (suf~A,~A 2 "i32")
+          (suf~A,~9 64 "i32"))
+         (suf~L,~8 512 "i32"))))))
+    (of@,4
+     (ranges 3@,~1U)
+     (stmts@,~4
+      (scope
+       (asgn@O,4 `x.0
+        (suf~B,~B 2 "i32")))))
+    (of@,5
+     (ranges 4@,~1S)
+     (stmts@,~5
+      (scope
+       (asgn@D,5 `x.0
+        (bitor@K
+         (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+         (bitor~B
+          (i@H,1k,../../../../nimony/lib/std/system/arithmetics.nim 32)
+          (suf~9,~D 1 "i32")
+          (suf~9,~B 64 "i32"))
+         (suf~K,~9 1024 "i32")))))))
+   (asgn@,1 result.4 `x.0)
+   (ret@,1 result.4)))
+ (type@J,p :`t.0.IAarrayAiS32ZS9. .
+  (array
+   (i@H 32)9@H))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl))))(.index@,1,../../../../nimony/lib/std/commonio.nim
+ (h strlit.0.I7889045497737072255. 2114)
+ (h strlit.0.I8995326644105795546. 190)
+ (h strlit.0.I5261007470271844908. 198)
+ (h strlit.0.I9286765521768791505. 186)
+ (h strlit.0.I9858740850817378167. 189)
+ (h strlit.0.I11705757534209318620. 190)
+ (h strlit.0.I11122297107004088703. 190)
+ (h strlit.0.I15048028451451422797. 191)
+ (h strlit.0.I4860191668918794826. 192)
+ (h strlit.0.I2648343669373185669. 190)
+ (h strlit.0.I3021711151658691419. 191)
+ (h strlit.0.I18440018597067220768. 192)
+ (h FileMode.0. 192)
+ (x@E,8 fmRead.0. 49)
+ (x@E,8 fmWrite.0. 27)
+ (x@E,8 fmReadWrite.0. 28)
+ (x@E,8 fmReadWriteExisting.0. 32)
+ (x@E,8 fmAppend.0. 40)
+ (x dollar`.FileMode.0. 31)
+ (h FileSeekPos.0. 1320)
+ (x@H,P fspSet.0. 52)
+ (x@H,P fspCur.0. 27)
+ (x@H,P fspEnd.0. 27)
+ (x dollar`.FileSeekPos.0. 29)
+ (h FilePermission.0. 854)
+ (x@K,W fpUserExec.0. 55)
+ (x@K,W fpUserWrite.0. 31)
+ (x@K,W fpUserRead.0. 32)
+ (x@K,W fpGroupExec.0. 31)
+ (x@K,W fpGroupWrite.0. 32)
+ (x@K,W fpGroupRead.0. 33)
+ (x@K,W fpOthersExec.0. 32)
+ (x@K,W fpOthersWrite.0. 33)
+ (x@K,W fpOthersRead.0. 34)
+ (x dollar`.FilePermission.0. 35)
+ (h DefaultPermissions.0. 2274)
+ (h Bits.0. 74)
+ (x permissionBits.0. 282)
+ (h O_RDONLY.0. 2559)
+ (h O_WRONLY.0. 61)
+ (h O_RDWR.0. 61)
+ (h O_CREAT.0. 59)
+ (h O_TRUNC.0. 61)
+ (h O_APPEND.0. 62)
+ (x posixOpenFlags.0. 64)
+ (h `t.0.IAarrayAiS32ZS9. 1605)
+ (h `iniGuard.0. 62)
+ (x `ini.0. 34))

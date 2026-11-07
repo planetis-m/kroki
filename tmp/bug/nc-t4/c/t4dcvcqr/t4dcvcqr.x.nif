@@ -1,0 +1,168 @@
+(.nif27)
+(.indexat 4327             )
+(stmts@,1,t4.nim
+ (dce
+  (roots `cmdCount.0. `cmdLine.0. `main.0. `nimEnviron.0.)
+  (uses `ini.0. `ini.0.sysvq0asl `iniGuard.0.)
+  (uses `main.0. `argc.0. `argv.0. `cchar.0. `cmdCount.0. `cmdLine.0. `envp.0. `ini.0.sysvq0asl `iniGuard.0. `nimEnviron.0. nimFlushStdStreams.0.sysvq0asl)
+  (offers))
+ (proc :f.0.@5
+  (params@6
+   (param@1 :a.0 .
+    (i@9 64))
+   (param@4 :b.0 .
+    (i@6 64))
+   (param@7 :c.0 .
+    (i@3 64)))
+  (i@I 64)
+  (pragmas
+   (smry
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts@2,1
+   (var :result.0 .
+    (i@E,~1 64).@E,~1)
+   (stmts@2,1
+    (stmts@B
+     (var :`constRefTemp.0 .
+      (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,p,../../../../nimony/lib/std/system/arithmetics.nim)
+     (keepovf
+      (add
+       (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64)a.0~2
+       (expr@4
+        (stmts
+         (var :`constRefTemp.1 .
+          (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,11,../../../../nimony/lib/std/system/arithmetics.nim)
+         (keepovf
+          (mul
+           (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)b.0~2 c.0@2)`constRefTemp.1))`constRefTemp.1))`constRefTemp.0))
+    (asgn@7 result.0 `constRefTemp.0@4))
+   (ret@J,1 result.0)))
+ (gvar :`iniGuard.0. .
+  (bool).)
+ (proc :`ini.0.
+  (params).
+  (pragmas
+   (smry writeGlobal callsUnknown))
+  (stmts
+   (if
+    (elif `iniGuard.0.
+     (stmts
+      (ret .))))
+   (asgn `iniGuard.0.
+    (true))
+   (call `ini.0.sysvq0asl)
+   (var@L,2 :`x.0 .
+    (i~3,~2 64).~3,~2)
+   (scope@L,2
+    (scope~J,~1
+     (stmts@2,1
+      (stmts@B
+       (var :`constRefTemp`h.5 .
+        (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,p,../../../../nimony/lib/std/system/arithmetics.nim)
+       (keepovf
+        (add
+         (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64)1~5,2
+         (expr@4
+          (stmts
+           (var :`constRefTemp`h.6 .
+            (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,11,../../../../nimony/lib/std/system/arithmetics.nim)
+           (keepovf
+            (mul
+             (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)2~6,2 3~3,2)`constRefTemp`h.6))`constRefTemp`h.6))`constRefTemp`h.5))
+      (asgn@7 `x.0 `constRefTemp`h.5@4))
+     (lab :returnLabel`h.7)))))
+ (type :`cchar.0.
+  (pragmas
+   (importc "char")
+   (nodecl))
+  (i 8))
+ (gvar :`cmdCount.0.
+  (pragmas
+   (exportc "cmdCount"))
+  (i 32).)
+ (gvar :`cmdLine.0.
+  (pragmas
+   (exportc "cmdLine"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (gvar :`nimEnviron.0.
+  (pragmas
+   (exportc "nimEnviron"))
+  (ptr
+   (ptr
+    (c 8))).)
+ (proc :`main.0.
+  (params
+   (param :`argc.0. .
+    (i 32))
+   (param :`argv.0. .
+    (ptr
+     (ptr `cchar.0.)))
+   (param :`envp.0. .
+    (ptr
+     (ptr `cchar.0.))))
+  (i 32)
+  (pragmas
+   (exportc "main")
+   (smry writeGlobal callsUnknown
+    (param 0 0 reads)
+    (param 1 1 reads)
+    (param 2 2 reads)))
+  (stmts
+   (asgn `cmdCount.0. `argc.0.)
+   (asgn `cmdLine.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`argv.0.))
+   (asgn `nimEnviron.0.
+    (cast
+     (ptr
+      (ptr
+       (c 8)))`envp.0.))
+   (scope
+    (scope
+     (if
+      (elif `iniGuard.0.
+       (stmts
+        (jmp returnLabel`h.9))))
+     (asgn `iniGuard.0.
+      (true))
+     (call `ini.0.sysvq0asl)
+     (var@L,2 :`x`h.8 .
+      (i~3,~2 64).~3,~2)
+     (scope@L,2
+      (scope~J,~1
+       (stmts@2,1
+        (stmts@B
+         (var :`constRefTemp`h.14 .
+          (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,p,../../../../nimony/lib/std/system/arithmetics.nim)
+         (keepovf
+          (add
+           (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64)1~5,2
+           (expr@4
+            (stmts
+             (var :`constRefTemp`h.15 .
+              (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64).@G,11,../../../../nimony/lib/std/system/arithmetics.nim)
+             (keepovf
+              (mul
+               (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)2~6,2 3~3,2)`constRefTemp`h.15))`constRefTemp`h.15))`constRefTemp`h.14))
+        (asgn@7 `x`h.8 `constRefTemp`h.14@4))
+       (lab :returnLabel`h.16)))
+     (lab :returnLabel`h.9)))
+   (call nimFlushStdStreams.0.sysvq0asl)
+   (ret 0))))(.index@,1,t4.nim
+ (x f.0. 334)
+ (h `iniGuard.0. 985)
+ (x `ini.0. 34)
+ (x `cchar.0. 1026)
+ (x `cmdCount.0. 71)
+ (x `cmdLine.0. 68)
+ (x `nimEnviron.0. 84)
+ (x `main.0. 90)
+ (h `argc.0. 27)
+ (h `argv.0. 34)
+ (h `envp.0. 54))

@@ -1,0 +1,1178 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,3,../../../../nimony/lib/std/system/seqimpl.nim
+ (pragmas
+  (kv@9 feature~7 "lenientnils"@2))
+ (type@A,3 seq~8 x
+  (typevars~4
+   (typevar@1 T . . . .)).
+  (object@2 .
+   (fld~8,1 len . . int@5 .)
+   (fld~8,2 data . .
+    (ptr@6
+     (at@I UncheckedArray~E T@1)).)))
+ (func@,7 capInBytes@5 . .
+  (typevars@F
+   (typevar@1 T . . . .))
+  (params@I
+   (param@1 s . .
+    (at@6 seq~3 T@1).))int@D
+  (pragmas@Z inline@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (if@2
+     (elif@3
+      (infix@7 !=
+       (dot~6 s~1 data@1)
+       (nil@3))
+      (stmts@F
+       (call@D allocatedSize~D
+        (dot@2 s~1 data@1))))
+     (else@e
+      (stmts@6 0))))))
+ (func@,I seqFenceEnter@5 . .
+  (typevars@I
+   (typevar@1 T . . . .))
+  (params@L)bool@4
+  (pragmas@U inline@2).
+  (stmts@2,1
+   (when
+    (elif@5
+     (call@8 declared~8 nimSeqFenceEnter@1)
+     (stmts~3,1
+      (asgn@7 result~7
+       (call@I nimCanFormCycles~G T@1))
+      (if@,1
+       (elif@3 result
+        (stmts~1,1
+         (pragmax
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (call@G nimSeqFenceEnter~G))))))))
+    (else@,5
+     (stmts@2,1
+      (asgn@7 result~7 false@2))))))
+ (func@,R seqFenceExit@5 . . .
+  (params@H
+   (param@1 fenced . . bool@8 .)).
+  (pragmas@W inline@2).
+  (stmts@2,1
+   (when
+    (elif@5
+     (call@8 declared~8 nimSeqFenceExit@1)
+     (stmts~3,1
+      (if
+       (elif@3 fenced
+        (stmts~1,1
+         (pragmax
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (call@F nimSeqFenceExit~F)))))))))))
+ (func@,X
+  (quoted@5 =@1 destroy@2) x .
+  (typevars@G
+   (typevar@1 T . . . .))
+  (params@J
+   (param@1 s . .
+    (at@6 seq~3 T@1).)). . .
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@7 !=
+      (dot~6 s~1 data@1)
+      (nil@3))
+     (stmts~1,1
+      (var@4 i . . . 0@4)
+      (while@,1
+       (infix@8 < i~2
+        (dot@3 s~1 len@1))
+       (stmts@2,1
+        (call@A
+         (quoted~A =@1 destroy@2)
+         (at@7
+          (dot~5 s~1 data@1)i@1))
+        (cmd@,1 inc i@4)))
+      (let@4,4 fenced . . .
+       (call@P
+        (at~3 seqFenceEnter~D T@1)))
+      (cmd@,5 dealloc
+       (dot@9 s~1 data@1))
+      (cmd@,6 seqFenceExit fenced@D))))))
+ (func@,h
+  (quoted@5 =@1 trace@2) x .
+  (typevars@E
+   (typevar@1 T . . . .))
+  (params@H
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G env . . pointer@5 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,4 d . . .
+    (dot@5 s~1 data@1))
+   (if@,5
+    (elif@3
+     (infix@2 != d~2
+      (nil@3))
+     (stmts~1,1
+      (let@4 L . . .
+       (dot@5 s~1 len@1))
+      (var@4,1 i . . . 0@4)
+      (while@,2
+       (infix@8 < i~2 L@2)
+       (stmts@2,1
+        (call@8
+         (quoted~8 =@1 trace@2)
+         (at@2 d~1 i@1)env@7)
+        (cmd@,1 inc i@4))))))))
+ (func@,u
+  (quoted@5 =@1 wasMoved@2) x .
+  (typevars@H
+   (typevar@1 T . . . .))
+  (params@K
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)).
+  (pragmas@a inline@2).
+  (stmts@2,1
+   (asgn@6
+    (dot~5 s~1 len@1)0@2)
+   (asgn@7,1
+    (dot~6 s~1 data@1)
+    (nil@2))))
+ (func@,y memSizeInBytes@5 . .
+  (typevars@J
+   (typevar@1 T . . . .))
+  (params@M
+   (param@1 size . . int@6 .))int@D
+  (pragmas@d inline@2).
+  (stmts@2,1
+   (pragmax
+    (pragmas keepOverflowFlag@2)
+    (stmts@2,1
+     (asgn@7 result~7
+      (infix@7 * size~5
+       (call@8 sizeof~6 T@1)))
+     (if@,1
+      (elif@3
+       (infix@F or
+        (call~3 overflowFlag~C)
+        (infix@8 > size~5 MaxContainerLen@2))
+       (stmts~1,3
+        (asgn@7 result~7
+         (call@6 high~4 int@1)))))))))
+ (func@,16 newSeq@5 x .
+  (typevars@C
+   (typevar@1 T . . . .))
+  (params@F)
+  (at@7 seq~3 T@1)
+  (pragmas@Q nodestroy@2 inline@D).
+  (stmts@2,1
+   (comment)
+   (asgn@7,2 result~7
+    (oconstr@8
+     (at~3 seq~3 T@1)
+     (kv@4 len~3 0@2)
+     (kv@D data~4
+      (nil@2))))))
+ (func@,1B newSeq@5 x .
+  (typevars@C
+   (typevar@1 T . . HasDefault@3 .))
+  (params@R
+   (param@1 size . . int@6 .))
+  (at@G seq~3 T@1)
+  (pragmas@l nodestroy@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@5 == size~5 0@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (nil@2))))))
+    (else@,2
+     (stmts@2,1
+      (let@4 memSize . . .
+       (call@R
+        (at~3 memSizeInBytes~E T@1)size@1))
+      (asgn@7,1 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (cast@2
+          (ptr@5
+           (at@I UncheckedArray~E T@1))
+          (call@X alloc~5 memSize@1)))))
+      (if@,2
+       (elif@3
+        (infix@C !=
+         (dot~6 result~6 data@1)
+         (nil@3))
+        (stmts~1,1
+         (var@4 i . . . 0@4)
+         (while@,1
+          (infix@8 < i~2 size@2)
+          (stmts@2,1
+           (pragmax
+            (pragmas
+             (cast@2 . noSideEffect@5))
+            (stmts@2,1
+             (asgn@H
+              (par~H
+               (at@C
+                (dot~5 result~6 data@1)i@1))
+              (call@9 default~7 T@1))))
+           (cmd@,2 inc i@4)))))
+       (else@,6
+        (stmts@2,1
+         (asgn@B
+          (dot~5 result~6 len@1)0@2)
+         (pragmax@,1
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (cmd oomHandler memSize@B)))))))))))
+ (func@,1T newSeqOf@5 x .
+  (typevars@E
+   (typevar@1 T . . . .))
+  (params@H
+   (param@1 size . . int@6 .)
+   (param@C initValue . . T@B .))
+  (at@U seq~3 T@1)
+  (pragmas@p nodestroy@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@5 == size~5 0@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (nil@2))))))
+    (else@,2
+     (stmts@2,1
+      (let@4 memSize . . .
+       (call@R
+        (at~3 memSizeInBytes~E T@1)size@1))
+      (asgn@7,1 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (cast@2
+          (ptr@5
+           (at@I UncheckedArray~E T@1))
+          (call@X alloc~5 memSize@1)))))
+      (if@,2
+       (elif@3
+        (infix@C !=
+         (dot~6 result~6 data@1)
+         (nil@3))
+        (stmts~1,1
+         (var@4 i . . . 0@4)
+         (while@,1
+          (infix@8 < i~2 size@2)
+          (stmts@2,1
+           (pragmax
+            (pragmas
+             (cast@2 . noSideEffect@5))
+            (stmts@2,1
+             (asgn@H
+              (par~H
+               (at@C
+                (dot~5 result~6 data@1)i@1))
+              (call@8
+               (quoted~6 =@1 dup@2)initValue@1))))
+           (cmd@,2 inc i@4)))))
+       (else@,6
+        (stmts@2,1
+         (asgn@B
+          (dot~5 result~6 len@1)0@2)
+         (pragmax@,1
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (cmd oomHandler memSize@B)))))))))))
+ (func@,1l newSeqUninit@5 x .
+  (typevars@I
+   (typevar@1 T . . . .))
+  (params@L
+   (param@1 size . . int@6 .))
+  (at@G seq~3 T@1)
+  (pragmas@f nodestroy@2 inline@D
+   (kv@U semantics~9 "newSeqUninit"@2)).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@5 == size~5 0@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (nil@2))))))
+    (else@,2
+     (stmts@2,1
+      (let@4 memSize . . .
+       (call@R
+        (at~3 memSizeInBytes~E T@1)size@1))
+      (asgn@7,1 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 size@2)
+        (kv@G data~4
+         (cast@2
+          (ptr@5
+           (at@I UncheckedArray~E T@1))
+          (call@X alloc~5 memSize@1)))))
+      (if@,2
+       (elif@3
+        (infix@C !=
+         (dot~6 result~6 data@1)
+         (nil@3))
+        (stmts~1,1
+         (discard "leave uninitialized"@8)))
+       (else@,2
+        (stmts@2,1
+         (asgn@B
+          (dot~5 result~6 len@1)0@2)
+         (pragmax@,1
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (cmd oomHandler memSize@B)))))))))))
+ (func@,1z newSeqOfCap@5 x .
+  (typevars@H
+   (typevar@1 T . . . .))
+  (params@K
+   (param@1 cap . . int@5 .))
+  (at@F seq~3 T@1)
+  (pragmas@d nodestroy@2 inline@D).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@4 <= cap~4 0@3)
+     (stmts~1,1
+      (asgn@7 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 0@2)
+        (kv@D data~4
+         (nil@2))))))
+    (else@,2
+     (stmts@2,1
+      (let@4 memSize . . .
+       (call@R
+        (at~3 memSizeInBytes~E T@1)cap@1))
+      (asgn@7,1 result~7
+       (oconstr@8
+        (at~3 seq~3 T@1)
+        (kv@4 len~3 0@2)
+        (kv@D data~4
+         (cast@2
+          (ptr@5
+           (at@I UncheckedArray~E T@1))
+          (call@X alloc~5 memSize@1)))))
+      (if@,2
+       (elif@3
+        (infix@C ==
+         (dot~6 result~6 data@1)
+         (nil@3))
+        (stmts~1,1
+         (pragmax
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (cmd oomHandler memSize@B)))))))))))
+ (template@,29 default@9 x .
+  (typevars@H
+   (typevar@1 T . . . .))
+  (params@K
+   (param@1 x . .
+    (at@B typedesc~8
+     (at@4 seq~3 T@1)).))
+  (at@Q seq~3 T@1). .
+  (stmts@q
+   (call@F
+    (at~3 newSeqUninit~C T@1)0@1)))
+ (func@,2B
+  (quoted@5 =@1 dup@2) x .
+  (typevars@C
+   (typevar@1 T . . . .))
+  (params@F
+   (param@1 a . .
+    (at@6 seq~3 T@1).))
+  (at@G seq~3 T@1)
+  (pragmas@Z nodestroy@2).
+  (stmts@2,1
+   (asgn@7 result~7
+    (call@H
+     (at~3 newSeqUninit~C T@1)
+     (dot@2 a~1 len@1)))
+   (var@4,1 i . . . 0@4)
+   (while@,2
+    (infix@8 < i~2
+     (dot@3 a~1 len@1))
+    (stmts@2,1
+     (pragmax
+      (pragmas
+       (cast@2 . noSideEffect@5))
+      (stmts@2,1
+       (asgn@H
+        (par~H
+         (at@C
+          (dot~5 result~6 data@1)i@1))
+        (call@8
+         (quoted~6 =@1 dup@2)
+         (at@7
+          (dot~5 a~1 data@1)i@1)))))
+     (cmd@,2 inc i@4)))))
+ (func@,2J recalcCap@5 . . .
+  (params@E
+   (param@1 oldCap . . int@N .)
+   (param@9 addedElements . . int@F .))int@U
+  (pragmas@m inline@2).
+  (stmts@2,1
+   (pragmax
+    (pragmas keepOverflowFlag@2)
+    (stmts@2,1
+     (let@4 requiredLen . . .
+      (infix@L \2B oldCap~7 addedElements@2))
+     (if@,1
+      (elif@3
+       (call@C overflowFlag~C)
+       (stmts~1,1
+        (asgn@7 result~7
+         (call@6 high~4 int@1))))
+      (else@,2
+       (stmts@2,1
+        (asgn@7 result~7
+         (infix@9 \2B oldCap~7
+          (par@2
+           (infix@8 shr oldCap~7 1@4))))
+        (if@,1
+         (elif@3
+          (call@C overflowFlag~C)
+          (stmts~1,1
+           (asgn@7 result~7 requiredLen@2)))
+         (else@,2
+          (stmts@2,1
+           (asgn@7 result~7
+            (call@5 max~3 result@1 requiredLen@9)))))
+        (if@,6
+         (elif@3
+          (infix@P and
+           (infix~I > result~7 MaxContainerLen@2)
+           (infix@G <= requiredLen~C MaxContainerLen@3))
+          (stmts~1,1
+           (asgn@7 result~7 MaxContainerLen@2)))))))))))
+ (func@,2Y resize@5 . .
+  (typevars@B
+   (typevar@1 T . . . .))
+  (params@E
+   (param@1 dest . .
+    (mut@6
+     (at@7 seq~3 T@1)).)
+   (param@J addedElements . . int@F .))bool@e
+  (pragmas@x nodestroy@2).
+  (stmts@2,1
+   (let@4 oldCap . . .
+    (infix@P div
+     (dot~C dest~4 capInBytes@1)
+     (call@A sizeof~6 T@1)))
+   (let@4,1 newCap . . .
+    (call@I recalcCap~9 oldCap@1 addedElements@9))
+   (let@4,2 memSize . . .
+    (call@R
+     (at~3 memSizeInBytes~E T@1)newCap@1))
+   (let@4,3 p . . .
+    (cast@4
+     (ptr@5
+      (at@I UncheckedArray~E T@1))
+     (call@Z realloc~7
+      (dot@5 dest~4 data@1)memSize@C)))
+   (if@,4
+    (elif@3
+     (infix@2 == p~2
+      (nil@3))
+     (stmts~1,7
+      (pragmax
+       (pragmas
+        (cast@2 . noSideEffect@5))
+       (stmts@2,1
+        (cmd oomHandler memSize@B)))
+      (asgn@7,2 result~7 false@2)))
+    (else@,A
+     (stmts@2,1
+      (asgn@A
+       (dot~6 dest~4 data@1)p@2)
+      (asgn@7,1 result~7 true@2))))))
+ (func@,2r copyImpl@5 . .
+  (typevars@D
+   (typevar@1 T . . . .))
+  (params@G
+   (param@1 dest . .
+    (mut@6
+     (at@7 seq~3 T@1)).)
+   (param@J src . .
+    (at@8 seq~3 T@1).)).
+  (pragmas@m nodestroy@2).
+  (stmts@2,1
+   (if
+    (elif@3
+     (infix@A ==
+      (dot~6 dest~4 data@1)
+      (dot@6 src~3 data@1))
+     (stmts@N
+      (ret .))))
+   (if@,1
+    (elif@3
+     (infix@8 <
+      (dot~5 src~3 len@1)
+      (dot@6 dest~4 len@1))
+     (stmts~1,1
+      (var@4 i . . .
+       (dot@7 src~3 len@1))
+      (while@,1
+       (infix@8 < i~2
+        (dot@6 dest~4 len@1))
+       (stmts@2,1
+        (call@A
+         (quoted~A =@1 destroy@2)
+         (at@A
+          (dot~5 dest~4 data@1)i@1))
+        (cmd@,1 inc i@4)))))
+    (elif@5,5
+     (infix@G <
+      (dot~C dest~4 capInBytes@1)
+      (infix@A *
+       (dot~5 src~3 len@1)
+       (call@8 sizeof~6 T@1)))
+     (stmts~3,1
+      (let@4 oldCap . . .
+       (infix@P div
+        (dot~C dest~4 capInBytes@1)
+        (call@A sizeof~6 T@1)))
+      (let@4,1 newCap . . .
+       (call@I recalcCap~9 oldCap@1
+        (infix@H \2D
+         (dot~5 src~3 len@1)oldCap@2)))
+      (let@4,2 memSize . . .
+       (call@R
+        (at~3 memSizeInBytes~E T@1)newCap@1))
+      (let@4,3 p . . .
+       (cast@4
+        (ptr@5
+         (at@I UncheckedArray~E T@1))
+        (call@Z realloc~7
+         (dot@5 dest~4 data@1)memSize@C)))
+      (if@,4
+       (elif@3
+        (infix@2 == p~2
+         (nil@3))
+        (stmts~1,4
+         (pragmax
+          (pragmas
+           (cast@2 . noSideEffect@5))
+          (stmts@2,1
+           (cmd oomHandler memSize@B)))
+         (ret@,2 .))))
+      (asgn@A,B
+       (dot~6 dest~4 data@1)p@2))))
+   (asgn@9,J
+    (dot~5 dest~4 len@1)
+    (dot@5 src~3 len@1))
+   (var@4,K i . . . 0@4)
+   (while@,L
+    (infix@8 < i~2
+     (dot@6 dest~4 len@1))
+    (stmts@2,1
+     (asgn@D
+      (at~4
+       (dot~5 dest~4 data@1)i@1)
+      (call@8
+       (quoted~6 =@1 dup@2)
+       (at@9
+        (dot~5 src~3 data@1)i@1)))
+     (cmd@,1 inc i@4)))))
+ (func@,3H
+  (quoted@5 =@1 copy@2) x .
+  (typevars@D
+   (typevar@1 T . . . .))
+  (params@G
+   (param@1 dest . .
+    (mut@6
+     (at@7 seq~3 T@1)).)
+   (param@J src . .
+    (at@8 seq~3 T@1).)).
+  (pragmas@m nodestroy@2).
+  (stmts@2,1
+   (let@4 fenced . . .
+    (call@P
+     (at~3 seqFenceEnter~D T@1)))
+   (call@8,1 copyImpl~8 dest@1 src@7)
+   (cmd@,2 seqFenceExit fenced@D)))
+ (func@,3M add@5 x .
+  (typevars@9
+   (typevar@1 T . . . .))
+  (params@C
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G elem . .
+    (cmd@B sink~5 T).)).
+  (pragmas@g inline@2 nodestroy@A).
+  (stmts@2,1
+   (comment)
+   (let@4,1 fenced . . .
+    (call@P
+     (at~3 seqFenceEnter~D T@1)))
+   (let@4,2 L . . .
+    (dot@5 s~1 len@1))
+   (if@,3
+    (elif@3
+     (infix@h and
+      (infix~U <
+       (dot~C s~1 capInBytes@1)
+       (infix@I \2B
+        (par~G
+         (infix@3 * L~2
+          (call@8 sizeof~6 T@1)))
+        (call@8 sizeof~6 T@1)))
+      (prefix@4 not
+       (call@A resize~6 s@1 1@4)))
+     (stmts~1,1
+      (cmd seqFenceExit fenced@D)
+      (call@A,3
+       (quoted~A =@1 destroy@2)elem@1)))
+    (else@,5
+     (stmts@2,1
+      (asgn@C
+       (par~C
+        (at@7
+         (dot~5 s~1 data@1)L@1))elem@2)
+      (cmd@,1 inc
+       (dot@5 s~1 len@1))
+      (cmd@,2 seqFenceExit fenced@D))))))
+ (func@,3a len@5 x .
+  (typevars@9
+   (typevar@1 T . . . .))
+  (params@C
+   (param@1 s . .
+    (at@6 seq~3 T@1).))int@D
+  (pragmas@T inline@2
+   (kv@H ensures~7
+    (par@2
+     (infix@D and
+      (infix~A <= 0~2 result@3)
+      (infix@B <= result~7 MaxContainerLen@3))))).
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (dot@3 s~1 len@1))
+   (pragmas@,5
+    (kv@8 assume~6
+     (infix@E and
+      (infix~A <= 0~2 result@3)
+      (infix@B <= result~7 MaxContainerLen@3))))))
+ (func@,3i rawData@5 x .
+  (typevars@D
+   (typevar@1 T . . . .))
+  (params@G
+   (param@1 s . .
+    (at@6 seq~3 T@1).))
+  (ptr@D
+   (at@I UncheckedArray~E T@1))
+  (pragmas@p inline@2).
+  (stmts@2,1
+   (comment)
+   (asgn@7,1 result~7
+    (dot@3 s~1 data@1))))
+ (func@,3m
+  (quoted@5 \5B\5D@1) x .
+  (typevars@A
+   (typevar@1 T . . . .))
+  (params@D
+   (param@1 s . .
+    (at@6 seq~3 T@1).)
+   (param@C i . . int@3 .))
+  (mut@L T@4)
+  (pragmas@e
+   (kv@A requires~8
+    (par@2
+     (infix@B and
+      (infix~8 < i~2
+       (dot@3 s~1 len@1))
+      (infix@6 >= i~2 0@3))))inline@a).
+  (stmts@1P
+   (at@6
+    (dot~5 s~1 data@1)i@1)))
+ (func@,3o
+  (quoted@5 \5B\5D=@1) x .
+  (typevars@B
+   (typevar@1 T . . . .))
+  (params@E
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G i . . int@3 .)
+   (param@O elem . .
+    (cmd@B sink~5 T).)).
+  (pragmas@q
+   (kv@A requires~8
+    (par@2
+     (infix@B and
+      (infix~8 < i~2
+       (dot@3 s~1 len@1))
+      (infix@6 >= i~2 0@3))))
+   (kv~f,1 ensures~7
+    (infix@8 ==
+     (dot~5 s~1 len@1)
+     (call@6 old~3
+      (dot@2 s~1 len@1))))inline~I,1 linear~A,1).
+  (stmts@2,2
+   (asgn@C
+    (par~C
+     (at@7
+      (dot~5 s~1 data@1)i@1))elem@2)
+   (pragmas@,3
+    (kv@8 assume~6
+     (infix@8 ==
+      (dot~5 s~1 len@1)
+      (call@6 old~3
+       (dot@2 s~1 len@1)))))))
+ (func@,3v
+  (quoted@5 \5B\5D@1) x .
+  (typevars@A
+   (typevar@1 T . . . .))
+  (params@D
+   (param@1 s . .
+    (at@6 seq~3 T@1).)
+   (param@C i . . uint@3 .))
+  (mut@M T@4)
+  (pragmas@f
+   (kv@A requires~8
+    (par@2
+     (infix@3 < i~2
+      (dot@7
+       (dot~4 s~1 len@1)uint@1))))inline@U).
+  (stmts@1K
+   (at@6
+    (dot~5 s~1 data@1)
+    (cmd@5 int~4 i))))
+ (func@,3x
+  (quoted@5 \5B\5D=@1) x .
+  (typevars@B
+   (typevar@1 T . . . .))
+  (params@E
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G i . . uint@3 .)
+   (param@P elem . .
+    (cmd@B sink~5 T).)).
+  (pragmas@r
+   (kv@A requires~8
+    (par@2
+     (infix@3 < i~2
+      (dot@7
+       (dot~4 s~1 len@1)uint@1))))
+   (kv~g,1 ensures~7
+    (infix@8 ==
+     (dot~5 s~1 len@1)
+     (call@6 old~3
+      (dot@2 s~1 len@1))))inline~J,1 linear~B,1).
+  (stmts@2,2
+   (asgn@G
+    (par~G
+     (at@7
+      (dot~5 s~1 data@1)
+      (cmd@5 int~4 i)))elem@2)
+   (pragmas@,1
+    (kv@8 assume~6
+     (infix@8 ==
+      (dot~5 s~1 len@1)
+      (call@6 old~3
+       (dot@2 s~1 len@1)))))))
+ (func@,42
+  (quoted@5 \40@1) x .
+  (typevars@9
+   (typevar@1 I . . . .)
+   (typevar@4 T . . . .))
+  (params@F
+   (param@1 a . .
+    (cmd@8 sink~5
+     (at@5 array~5 I@1 T@4)).))
+  (at@Q seq~3 T@1)
+  (pragmas@j nodestroy@2
+   (kv@M semantics~9 "arrayToSeq"@2)).
+  (stmts@2,1
+   (comment)
+   (asgn@7,2 result~7
+    (call@H
+     (at~3 newSeqUninit~C T@1)
+     (dot@2 a~1 len@1)))
+   (if@,3
+    (elif@3
+     (infix@C !=
+      (dot~6 result~6 data@1)
+      (nil@3))
+     (stmts~1,6
+      (var@4 i . . . 0@4)
+      (while@,1
+       (infix@8 < i~2
+        (dot@3 a~1 len@1))
+       (stmts@2,1
+        (pragmax
+         (pragmas
+          (cast@2 . noSideEffect@5))
+         (stmts@2,1
+          (asgn@H
+           (par~H
+            (at@C
+             (dot~5 result~6 data@1)i@1))
+           (at@3 a~1 i@1))))
+        (cmd@,2 inc i@4)))))
+    (else@,B
+     (stmts@2,2
+      (call@A
+       (quoted~A =@1 destroy@2)a@1))))))
+ (template@,4M
+  (quoted@9 \40@1) x .
+  (typevars@D
+   (typevar@1 T . . . .))
+  (params@G
+   (param@1 a . .
+    (at@8 array~5 0@1 T@4).))
+  (at@L seq~3 T@1). .
+  (stmts@2,1
+   (comment)
+   (call@F,1
+    (at~3 newSeqUninit~C T@1)0@1)))
+ (func@,4Q del@5 x .
+  (typevars@9
+   (typevar@1 T . . . .))
+  (params@C
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G idx . . int@5 .)).
+  (pragmas@c nodestroy@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 L . . .
+    (dot@5 s~1 len@1))
+   (call@A,2
+    (quoted~A =@1 destroy@2)
+    (at@7
+     (dot~5 s~1 data@1)idx@1))
+   (if@,3
+    (elif@3
+     (infix@4 != idx~4
+      (infix@4 \2D L~1 1@1))
+     (stmts~1,1
+      (asgn@E
+       (par~E
+        (at@7
+         (dot~5 s~1 data@1)idx@1))
+       (at@8
+        (dot~5 s~1 data@1)
+        (infix@2 \2D L~1 1@1))))))
+   (cmd@,5 dec
+    (dot@5 s~1 len@1))))
+ (func@,4Y addUnique@5 x .
+  (typevars@F
+   (typevar@1 T . . Equatable@3 .))
+  (params@T
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G x . .
+    (cmd@8 sink~5 T).)). . .
+  (stmts@2,1
+   (comment)
+   (for@4,1
+    (infix@7 \2E\2E< 0~2
+     (dot@5 s~1 len@1))
+    (unpackflat
+     (let i . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (infix@5 ==
+        (at~4 s~1 i@1)x@3)
+       (stmts@B
+        (ret .))))))
+   (cmd@1,3
+    (dot s~1 add@1)x@5)))
+ (func@,4e shrink@5 x .
+  (typevars@C
+   (typevar@1 T . . . .))
+  (params@F
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 fenced . . .
+    (call@P
+     (at~3 seqFenceEnter~D T@1)))
+   (var@4,2 i . . .
+    (infix@9 \2D
+     (dot~4 s~1 len@1)1@1))
+   (while@,3
+    (infix@8 >= i~2 newLen@3)
+    (stmts@2,1
+     (call@A
+      (quoted~A =@1 destroy@2)
+      (at@7
+       (dot~5 s~1 data@1)i@1))
+     (cmd@,1 dec i@4)))
+   (asgn@6,6
+    (dot~5 s~1 len@1)newLen@2)
+   (cmd@,7 seqFenceExit fenced@D)))
+ (func@,4o growUnsafeImpl@5 . .
+  (typevars@J
+   (typevar@1 T . . . .))
+  (params@M
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)). . .
+  (stmts@2,1
+   (pragmax
+    (pragmas keepOverflowFlag@2)
+    (stmts@2,1
+     (let@4 newSize . . .
+      (infix@H * newLen~7
+       (call@8 sizeof~6 T@1)))
+     (if@,1
+      (elif@3
+       (infix@F or
+        (call~3 overflowFlag~C)
+        (infix@A > newLen~7 MaxContainerLen@2))
+       (stmts~1,1
+        (pragmax
+         (pragmas
+          (cast@2 . noSideEffect@5))
+         (stmts@2,1
+          (cmd oomHandler
+           (call@F high~4 int@1))))
+        (ret@,2 .))))))
+   (if@,6
+    (elif@3
+     (infix@D <
+      (dot~C s~1 capInBytes@1)newSize@2)
+     (stmts~1,1
+      (if
+       (elif@3
+        (prefix not
+         (call@A resize~6 s@1
+          (infix@B \2D newLen~7
+           (dot@3 s~1 len@1))))
+        (stmts@V
+         (ret .)))))))
+   (asgn@6,8
+    (dot~5 s~1 len@1)newLen@2)))
+ (func@,4z growUnsafe@5 x .
+  (typevars@G
+   (typevar@1 T . . . .))
+  (params@J
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)). . .
+  (stmts@2,1
+   (comment)
+   (let@4,1 fenced . . .
+    (call@P
+     (at~3 seqFenceEnter~D T@1)))
+   (call@E,2 growUnsafeImpl~E s@1 newLen@4)
+   (cmd@,3 seqFenceExit fenced@D)))
+ (func@,55 grow@5 x .
+  (typevars@A
+   (typevar@1 T . . . .))
+  (params@D
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)
+   (param@T val . . T@5 .)).
+  (pragmas@o nodestroy@2).
+  (stmts@2,1
+   (comment)
+   (let@4,1 fenced . . .
+    (call@P
+     (at~3 seqFenceEnter~D T@1)))
+   (var@4,2 i . . .
+    (dot@5 s~1 len@1))
+   (call@E,3 growUnsafeImpl~E s@1 newLen@4)
+   (if@,8
+    (elif@3
+     (infix@6 >=
+      (dot~5 s~1 len@1)newLen@3)
+     (stmts~1,1
+      (while
+       (infix@8 < i~2 newLen@2)
+       (stmts@2,1
+        (asgn@C
+         (par~C
+          (at@7
+           (dot~5 s~1 data@1)i@1))
+         (call@8
+          (quoted~6 =@1 dup@2)val@1))
+        (cmd@,1 inc i@4))))))
+   (cmd@,C seqFenceExit fenced@D)))
+ (func@,5K setLen@5 x .
+  (typevars@C
+   (typevar@1 T . . HasDefault@3 .))
+  (params@R
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)).
+  (pragmas@u nodestroy@2).
+  (stmts@2,1
+   (comment)
+   (if@,1
+    (elif@3
+     (infix@7 < newLen~7
+      (dot@3 s~1 len@1))
+     (stmts~1,1
+      (call@6 shrink~6 s@1 newLen@4)))
+    (else@,2
+     (stmts@2,1
+      (let@4 fenced . . .
+       (call@P
+        (at~3 seqFenceEnter~D T@1)))
+      (var@4,1 i . . .
+       (dot@5 s~1 len@1))
+      (call@E,2 growUnsafeImpl~E s@1 newLen@4)
+      (if@,3
+       (elif@3
+        (infix@6 >=
+         (dot~5 s~1 len@1)newLen@3)
+        (stmts~1,1
+         (while
+          (infix@8 < i~2 newLen@2)
+          (stmts@2,1
+           (asgn@C
+            (par~C
+             (at@7
+              (dot~5 s~1 data@1)i@1))
+            (call@9 default~7 T@1))
+           (cmd@,1 inc i@4))))))
+      (cmd@,7 seqFenceExit fenced@D))))))
+ (proc@,5Y newSeq@5 x .
+  (typevars@C
+   (typevar@1 T . . HasDefault@3 .))
+  (params@R
+   (param@1 s . .
+    (out@3
+     (at@7 seq~3 T@1)).)
+   (param@G newLen . . int@8 .)).
+  (pragmas@u nodestroy@2 inline@D).
+  (stmts@2,1
+   (asgn@2 s~2
+    (call@B
+     (at~3 newSeq~6 T@1)newLen@1))))
+ (func@,5b high@5 x .
+  (typevars@A
+   (typevar@1 T . . . .))
+  (params@D
+   (param@1 s . .
+    (at@6 seq~3 T@1).))int@D
+  (pragmas@U inline@2).
+  (stmts@2,1
+   (comment)
+   (infix@7,3 \2D
+    (call~4 len~3 s@1)1@2)))
+ (func@,5g low@5 x .
+  (typevars@9
+   (typevar@1 T . . . .))
+  (params@C
+   (param@1 s . .
+    (at@6 seq~3 T@1).))int@D
+  (pragmas@T inline@2).
+  (stmts@2,1
+   (comment)0@,1))
+ (func@,5k pop@5 x .
+  (typevars@9
+   (typevar@1 T . . . .))
+  (params@C
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).))T@H
+  (pragmas@V
+   (kv@A requires~8
+    (par@2
+     (infix@7 >
+      (dot~5 s~1 len@1)0@2)))
+   (kv@W ensures~7
+    (infix@8 ==
+     (dot~5 s~1 len@1)
+     (infix@E \2D
+      (call~8 old~3
+       (dot@2 s~1 len@1))1@2)))inline~R,1 nodestroy~J,1).
+  (stmts@2,2
+   (comment)
+   (let@4,1 L . . .
+    (infix@9 \2D
+     (dot~4 s~1 len@1)1@1))
+   (asgn@7,2 result~7
+    (at@3 s~1 L@1))
+   (asgn@6,3
+    (dot~5 s~1 len@1)L@2)))
+ (func@,5r delete@5 x .
+  (typevars@C
+   (typevar@1 T . . . .))
+  (params@F
+   (param@1 s . .
+    (mut@3
+     (at@7 seq~3 T@1)).)
+   (param@G idx . . int@5 .)).
+  (pragmas@f
+   (kv@A requires~8
+    (par@2
+     (infix@A and
+      (infix~5 >= idx~4 0@3)
+      (infix@8 < idx~4
+       (dot@3 s~1 len@1)))))nodestroy@e).
+  (stmts@2,1
+   (comment)
+   (let@4,2 L . . .
+    (dot@5 s~1 len@1))
+   (call@A,3
+    (quoted~A =@1 destroy@2)
+    (at@7
+     (dot~5 s~1 data@1)idx@1))
+   (var@4,4 i . . . idx@4)
+   (while@,5
+    (infix@8 < i~2
+     (infix@3 \2D L~1 1@1))
+    (stmts@2,1
+     (asgn@C
+      (par~C
+       (at@7
+        (dot~5 s~1 data@1)i@1))
+      (at@8
+       (dot~5 s~1 data@1)
+       (infix@2 \2B i~1 1@1)))
+     (cmd@,1 inc i@4)))
+   (cmd@,8 dec
+    (dot@5 s~1 len@1)))))

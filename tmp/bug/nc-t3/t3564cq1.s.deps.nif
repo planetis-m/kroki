@@ -1,0 +1,4 @@
+(.nif27)
+(.indexat 107              )
+(stmts
+ (import "/home/ageralis/Projects/nimony/lib/std/system.nim"))(.index)

@@ -1,0 +1,5 @@
+read_integers krokiIntC2=4.286M(+9.9%,n=31) krokiIntC=4.080M(+4.6%,n=31) krokiIntStd=7.266M(+86.3%,n=31) none=3.900M(+0.0%,n=31)
+read_arrays krokiIntC2=4.531M(+0.1%,n=31) krokiIntC=4.536M(+0.2%,n=31) krokiIntStd=6.297M(+39.1%,n=31) none=4.527M(+0.0%,n=31)
+read_sets krokiIntC2=4.789M(+3.1%,n=31) krokiIntC=4.833M(+4.1%,n=31) krokiIntStd=6.493M(+39.8%,n=31) none=4.643M(+0.0%,n=31)
+read_tuples krokiIntC2=3.868M(-0.4%,n=31) krokiIntC=3.813M(-1.8%,n=31) krokiIntStd=6.331M(+63.0%,n=31) none=3.884M(+0.0%,n=31)
+read_tables krokiIntC2=4.207M(+0.7%,n=31) krokiIntC=4.058M(-2.8%,n=31) krokiIntStd=4.444M(+6.4%,n=31) none=4.176M(+0.0%,n=31)

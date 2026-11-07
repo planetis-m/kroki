@@ -1,0 +1,32 @@
+(.nif27)
+(.indexat 792              )
+(stmts@,1,t4.nim
+ (import
+  (kv sysvq0asl "../../../../nimony/lib/std/system.nim"))
+ (proc :f.0.@5 . . .
+  (params@6
+   (param@1 :a.0 . .
+    (i@9 64).)
+   (param@4 :b.0 . .
+    (i@6 64).)
+   (param@7 :c.0 . .
+    (i@3 64).))
+  (i@I 64).@I .
+  (stmts@2,1
+   (result :result.0 . .
+    (i@E,~1 64).@E,~1)
+   (pragmax
+    (pragmas
+     (keepOverflowFlag@2))
+    (stmts@2,1
+     (asgn@7 result.0
+      (add@4
+       (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64)a.0~2
+       (mul@4
+        (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)b.0~2 c.0@2)))))
+   (ret@J,1 result.0)))
+ (let@L,2 :`x.0 . .
+  (i~3,~2 64)
+  (call~D,2 f.0. 1@2 2@5 3@8))
+ (comment@G int64.0.sysvq0asl int64.0.sysvq0asl int64.0.sysvq0asl int64.0.sysvq0asl@2))(.index@,1,t4.nim
+ (h f.0. 121))

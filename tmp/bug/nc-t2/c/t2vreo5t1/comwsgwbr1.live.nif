@@ -1,0 +1,17 @@
+(stmts
+ (resolved
+  (kv "`t.0.IAarrayAiS32ZS9" `t.0.IAarrayAiS32ZS9.comwsgwbr1)
+  (kv "strlit.0.I11122297107004088703" strlit.0.I11122297107004088703.comwsgwbr1)
+  (kv "strlit.0.I11705757534209318620" strlit.0.I11705757534209318620.comwsgwbr1)
+  (kv "strlit.0.I15048028451451422797" strlit.0.I15048028451451422797.comwsgwbr1)
+  (kv "strlit.0.I18440018597067220768" strlit.0.I18440018597067220768.comwsgwbr1)
+  (kv "strlit.0.I2648343669373185669" strlit.0.I2648343669373185669.comwsgwbr1)
+  (kv "strlit.0.I3021711151658691419" strlit.0.I3021711151658691419.comwsgwbr1)
+  (kv "strlit.0.I4860191668918794826" strlit.0.I4860191668918794826.comwsgwbr1)
+  (kv "strlit.0.I5261007470271844908" strlit.0.I5261007470271844908.comwsgwbr1)
+  (kv "strlit.0.I7889045497737072255" strlit.0.I7889045497737072255.comwsgwbr1)
+  (kv "strlit.0.I8995326644105795546" strlit.0.I8995326644105795546.comwsgwbr1)
+  (kv "strlit.0.I9286765521768791505" strlit.0.I9286765521768791505.comwsgwbr1)
+  (kv "strlit.0.I9858740850817378167" strlit.0.I9858740850817378167.comwsgwbr1))
+ (live
+  (mod "comwsgwbr1" `ini.0.comwsgwbr1 `iniGuard.0.comwsgwbr1)))

@@ -1,0 +1,4 @@
+(stmts
+ (resolved)
+ (live
+  (mod "t4dcvcqr" `argc.0.t4dcvcqr `argv.0.t4dcvcqr `cchar.0.t4dcvcqr `cmdCount.0.t4dcvcqr `cmdLine.0.t4dcvcqr `envp.0.t4dcvcqr `iniGuard.0.t4dcvcqr `main.0.t4dcvcqr `nimEnviron.0.t4dcvcqr)))

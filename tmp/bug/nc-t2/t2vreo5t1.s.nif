@@ -1,0 +1,47 @@
+(.nif27)
+(.indexat 1321             )
+(stmts@,1,t2.nim
+ (import
+  (kv sysvq0asl "../../../../nimony/lib/std/system.nim")
+  (kv syn1lfpjv "../../../../nimony/lib/std/syncio.nim")
+  (kv comwsgwbr1 "../../../../nimony/lib/std/commonio.nim"))
+ (proc@,2 :f.0.@5 . . .
+  (params@6
+   (param@1 :a.0 . .
+    (i@9 64).)
+   (param@4 :b.0 . .
+    (i@6 64).)
+   (param@7 :c.0 . .
+    (i@3 64).))
+  (i@I 64).@I .
+  (stmts@2,1
+   (result@7 :result.0 . .
+    (i@7,~1 64).@7,~1)
+   (asgn@7 result.0 a.0@2)
+   (pragmax@,1
+    (pragmas
+     (keepOverflowFlag@2))
+    (stmts@2,1
+     (let@4 :t.0 . .
+      (i@8,~3 64)
+      (mul@6
+       (i@G,11,../../../../nimony/lib/std/system/arithmetics.nim 64)b.0~2 c.0@2))
+     (asgn@7,1 result.0
+      (add@9
+       (i@G,p,../../../../nimony/lib/std/system/arithmetics.nim 64)result.0~7 t.0@2))
+     (ite@,2
+      (ovf@F)
+      (scope@2,1
+       (asgn@7 result.0 0@2)).@B,1)))
+   (ret@D,5 result.0)))
+ (stmts@2,7W,../../../../nimony/lib/std/syncio.nim
+  (stmts@2,2
+   (let@5,B,t2.nim :`x.0 .
+    (pragmas
+     (inline))
+    (i@D,~8 64)
+    (call f.0. 1@2 2@5 3@8))
+   (cmd write.2.syn1lfpjv stdout.0.syn1lfpjv@6 `x.0@5,B,t2.nim))
+  (cmd@,3 write.7.syn1lfpjv stdout.0.syn1lfpjv@6 '\0A'@E))
+ (comment@G,2 int64.0.sysvq0asl int64.0.sysvq0asl int64.0.sysvq0asl int64.0.sysvq0asl@2 echo.0.syn1lfpjv~G,8))(.index@,1,t2.nim
+ (h f.0. 238))

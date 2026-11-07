@@ -1,0 +1,67 @@
+(.nif27)
+(stmts
+ (cmd :lengc "/home/ageralis/Projects/nimony/bin/lengc" "c" "--compileOnly" "--bits\3A64"(args)(input))
+ (cmd :hexer "/home/ageralis/Projects/nimony/bin/shoggoth" "c" "--bits\3A64" "--cpu\3Ale" "--os\3ALinux" "--flags\3Abr"(args)
+  (input 0))
+ (cmd :dce "/home/ageralis/Projects/nimony/bin/shoggoth" "d" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 -1))
+ (cmd :dceLive "/home/ageralis/Projects/nimony/bin/shoggoth" "dl" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 -1))
+ (cmd :dceEmit "/home/ageralis/Projects/nimony/bin/shoggoth" "de" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 1))
+ (cmd :cc "gcc" "-c" "-Wno-attributes" "-fwrapv" "-fno-math-errno" "-Wno-stringop-overflow" "-O1" "-I."(args)(input)"-o"(output))
+ (cmd :link "/home/ageralis/Projects/nimony/bin/niflink"
+  (input 0 0)(output))
+ (do dceLive
+  (args "--outdir\3Anc-t3/c/t3564cq1")
+  (input "nc-t3/c/t3564cq1/t3564cq1.x.nif")
+  (input "nc-t3/c/sysvq0asl.x.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.dce.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.live.nif")
+  (output "nc-t3/c/t3564cq1/sysvq0asl.live.nif"))
+ (do dceEmit
+  (args "--outdir\3Anc-t3/c/t3564cq1")
+  (input "nc-t3/c/t3564cq1/t3564cq1.x.nif")
+  (input "nc-t3/c/t3564cq1/t3564cq1.live.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.c.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.c.idx.nif"))
+ (do dceEmit
+  (args "--outdir\3Anc-t3/c/t3564cq1")
+  (input "nc-t3/c/sysvq0asl.x.nif")
+  (input "nc-t3/c/t3564cq1/sysvq0asl.live.nif")
+  (output "nc-t3/c/t3564cq1/sysvq0asl.c.nif")
+  (output "nc-t3/c/t3564cq1/sysvq0asl.c.idx.nif"))
+ (do link
+  (input "nc-t3/c/t3564cq1/t3564cq1.linkmanifest.nif")
+  (input "nc-t3/c/t3564cq1/t3564cq1.o")
+  (input "nc-t3/c/t3564cq1/sysvq0asl.o")
+  (output "nc-t3/c/t3564cq1/t3"))
+ (do cc
+  (input "nc-t3/c/t3564cq1/t3564cq1.c")
+  (output "nc-t3/c/t3564cq1/t3564cq1.o"))
+ (do lengc
+  (args "--nimcache\3Anc-t3/c/t3564cq1")
+  (args "--isMain")
+  (input "nc-t3/c/t3564cq1/t3564cq1.c.nif")
+  (inputsof dceEmit ".c.idx.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.c"))
+ (do hexer
+  (args "--isMain")
+  (args "--app\3Aconsole")
+  (args "--outdir\3Anc-t3/c/t3564cq1")
+  (input "nc-t3/t3564cq1.s.nif")
+  (input "nc-t3/sysvq0asl.s.idx.nif")
+  (output "nc-t3/c/t3564cq1/t3564cq1.x.nif"))
+ (do cc
+  (input "nc-t3/c/t3564cq1/sysvq0asl.c")
+  (output "nc-t3/c/t3564cq1/sysvq0asl.o"))
+ (do lengc
+  (args "--nimcache\3Anc-t3/c/t3564cq1")
+  (input "nc-t3/c/t3564cq1/sysvq0asl.c.nif")
+  (inputsof dceEmit ".c.idx.nif")
+  (output "nc-t3/c/t3564cq1/sysvq0asl.c"))
+ (do hexer
+  (args "--outdir\3Anc-t3/c")
+  (input "nc-t3/sysvq0asl.s.nif")
+  (input "nc-t3/sysvq0asl.s.idx.nif")
+  (output "nc-t3/c/sysvq0asl.x.nif")))

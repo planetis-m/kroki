@@ -1,0 +1,4 @@
+(.nif27)
+(.indexat 218              )
+(stmts
+ (import "/home/ageralis/Projects/nimony/lib/std/system.nim" "/home/ageralis/Projects/nimony/lib/std/formatfloat.nim" "/home/ageralis/Projects/nimony/lib/std/commonio.nim"))(.index)

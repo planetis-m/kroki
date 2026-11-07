@@ -1,0 +1,15 @@
+(.nif27)
+(link
+ (apptype "console")
+ (linker "gcc")
+ (output "nc-t1/c/t11jpxlo1/t1")
+ (file "nc-t1/c/t11jpxlo1/t11jpxlo1.o"
+  (kind "obj"))
+ (file "nc-t1/c/t11jpxlo1/sysvq0asl.o"
+  (kind "obj"))
+ (file "nc-t1/c/t11jpxlo1/syn1lfpjv.o"
+  (kind "obj"))
+ (file "nc-t1/c/t11jpxlo1/for2ybv4p1.o"
+  (kind "obj"))
+ (file "nc-t1/c/t11jpxlo1/comwsgwbr1.o"
+  (kind "obj")))

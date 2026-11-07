@@ -1,0 +1,67 @@
+(.nif27)
+(stmts
+ (cmd :lengc "/home/ageralis/Projects/nimony/bin/lengc" "c" "--compileOnly" "--bits\3A64"(args)(input))
+ (cmd :hexer "/home/ageralis/Projects/nimony/bin/shoggoth" "c" "--bits\3A64" "--cpu\3Ale" "--os\3ALinux" "--flags\3Abr"(args)
+  (input 0))
+ (cmd :dce "/home/ageralis/Projects/nimony/bin/shoggoth" "d" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 -1))
+ (cmd :dceLive "/home/ageralis/Projects/nimony/bin/shoggoth" "dl" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 -1))
+ (cmd :dceEmit "/home/ageralis/Projects/nimony/bin/shoggoth" "de" "--bits\3A64" "--cpu\3Ale"(args)
+  (input 0 1))
+ (cmd :cc "gcc" "-c" "-Wno-attributes" "-fwrapv" "-fno-math-errno" "-Wno-stringop-overflow" "-O1" "-I."(args)(input)"-o"(output))
+ (cmd :link "/home/ageralis/Projects/nimony/bin/niflink"
+  (input 0 0)(output))
+ (do dceLive
+  (args "--outdir\3Anc-t4/c/t4dcvcqr")
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.x.nif")
+  (input "nc-t4/c/sysvq0asl.x.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.dce.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.live.nif")
+  (output "nc-t4/c/t4dcvcqr/sysvq0asl.live.nif"))
+ (do dceEmit
+  (args "--outdir\3Anc-t4/c/t4dcvcqr")
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.x.nif")
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.live.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.c.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.c.idx.nif"))
+ (do dceEmit
+  (args "--outdir\3Anc-t4/c/t4dcvcqr")
+  (input "nc-t4/c/sysvq0asl.x.nif")
+  (input "nc-t4/c/t4dcvcqr/sysvq0asl.live.nif")
+  (output "nc-t4/c/t4dcvcqr/sysvq0asl.c.nif")
+  (output "nc-t4/c/t4dcvcqr/sysvq0asl.c.idx.nif"))
+ (do link
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.linkmanifest.nif")
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.o")
+  (input "nc-t4/c/t4dcvcqr/sysvq0asl.o")
+  (output "nc-t4/c/t4dcvcqr/t4"))
+ (do cc
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.c")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.o"))
+ (do lengc
+  (args "--nimcache\3Anc-t4/c/t4dcvcqr")
+  (args "--isMain")
+  (input "nc-t4/c/t4dcvcqr/t4dcvcqr.c.nif")
+  (inputsof dceEmit ".c.idx.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.c"))
+ (do hexer
+  (args "--isMain")
+  (args "--app\3Aconsole")
+  (args "--outdir\3Anc-t4/c/t4dcvcqr")
+  (input "nc-t4/t4dcvcqr.s.nif")
+  (input "nc-t4/sysvq0asl.s.idx.nif")
+  (output "nc-t4/c/t4dcvcqr/t4dcvcqr.x.nif"))
+ (do cc
+  (input "nc-t4/c/t4dcvcqr/sysvq0asl.c")
+  (output "nc-t4/c/t4dcvcqr/sysvq0asl.o"))
+ (do lengc
+  (args "--nimcache\3Anc-t4/c/t4dcvcqr")
+  (input "nc-t4/c/t4dcvcqr/sysvq0asl.c.nif")
+  (inputsof dceEmit ".c.idx.nif")
+  (output "nc-t4/c/t4dcvcqr/sysvq0asl.c"))
+ (do hexer
+  (args "--outdir\3Anc-t4/c")
+  (input "nc-t4/sysvq0asl.s.nif")
+  (input "nc-t4/sysvq0asl.s.idx.nif")
+  (output "nc-t4/c/sysvq0asl.x.nif")))

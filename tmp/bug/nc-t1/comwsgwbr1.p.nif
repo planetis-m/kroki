@@ -1,0 +1,179 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,../../../../nimony/lib/std/commonio.nim
+ (comment)
+ (type@C,8 FileMode~A x . .
+  (enum@2 .
+   (efld~A,1 fmRead . . . .)
+   (efld~A,4 fmWrite . . . .)
+   (efld~A,7 fmReadWrite . . . .)
+   (efld~A,A fmReadWriteExisting . . . .)
+   (efld~A,D fmAppend . . . .)))
+ (type@F,P FileSeekPos~D x . .
+  (enum@2 .
+   (efld~D,3 fspSet . . . .)
+   (efld~D,4 fspCur . . . .)
+   (efld~D,5 fspEnd . . . .)))
+ (type@I,W FilePermission~G x . .
+  (enum@2 .
+   (efld~G,1 fpUserExec . . . .)
+   (efld~G,2 fpUserWrite . . . .)
+   (efld~G,3 fpUserRead . . . .)
+   (efld~G,4 fpGroupExec . . . .)
+   (efld~G,5 fpGroupWrite . . . .)
+   (efld~G,6 fpGroupRead . . . .)
+   (efld~G,7 fpOthersExec . . . .)
+   (efld~G,8 fpOthersWrite . . . .)
+   (efld~G,9 fpOthersRead . . . .)))
+ (const@K,i DefaultPermissions~I x . .
+  (curly@4 fpUserRead@1 fpUserWrite@D fpGroupRead@1,1 fpGroupWrite@E,1 fpOthersRead@1,2 fpOthersWrite@F,2))
+ (proc@,n permissionBits@5 x . .
+  (params@K
+   (param@1 p . .
+    (at@6 set~3 FilePermission@1).))int32@Q . .
+  (stmts@2,1
+   (comment)
+   (const@6,1 Bits . .
+    (at@B array~5 FilePermission@1 int32@H)
+    (bracket@b
+     (suf~f,1 64 "i32")128~U,1 256~N,1 8~G,1 16~9,1 32~2,1 1@5,1 2@C,1 4@J,1))
+   (asgn@7,3 result~7 0@2)
+   (for@4,4 p@5
+    (unpackflat
+     (let x . . ..))
+    (stmts@8
+     (asgn@7 result~7
+      (infix@9 or result~7
+       (at@7 Bits~4 x@1)))))))
+ (when@,u
+  (elif@5
+   (call@7 defined~7 windows@1)
+   (stmts~3,1
+    (proc win32OpenArgs@5 x . .
+     (params@J
+      (param@1 mode . . FileMode@6 .))
+     (tuple@I
+      (kv@O access uint32@L)
+      (kv@W disposition uint32@D)). .
+     (stmts@2,1
+      (comment)
+      (const@2,4 GenericRead . . .
+       (suf@E 2147483648u "u32"))
+      (const@2,5 GenericWrite . . .
+       (suf@F 1073741824u "u32"))
+      (const@2,6 FileAppendData . . .
+       (suf@H 4u "u32"))
+      (const@2,7 CreateAlways . . .
+       (suf@F 2u "u32"))
+      (const@2,8 OpenExisting . . .
+       (suf@F 3u "u32"))
+      (const@2,9 OpenAlways . . .
+       (suf@D 4u "u32"))
+      (case@,A mode@5
+       (of@,1
+        (ranges fmRead@3)
+        (stmts@B
+         (tup GenericRead@1 OpenExisting@E)))
+       (of@,2
+        (ranges fmWrite@3)
+        (stmts@C
+         (tup GenericWrite@1 CreateAlways@F)))
+       (of@,3
+        (ranges fmReadWrite@3)
+        (stmts@G
+         (tup
+          (infix@D or GenericRead~C GenericWrite@3)CreateAlways@U)))
+       (of@,4
+        (ranges fmReadWriteExisting@3)
+        (stmts@O
+         (tup
+          (infix@D or GenericRead~C GenericWrite@3)OpenExisting@U)))
+       (of@,5
+        (ranges fmAppend@3)
+        (stmts@D
+         (tup FileAppendData@1 OpenAlways@H))))))))
+  (else@,I
+   (stmts@2,1
+    (when
+     (elif@5
+      (infix@a,1 or
+       (infix~J or
+        (infix@b,~1 or
+         (infix~K or
+          (infix~I or
+           (call~9 defined~7 macosx@1)
+           (call@A defined~7 macos@1))
+          (call@A defined~7 freebsd@1))
+         (call~l,1 defined~7 openbsd@1))
+        (call@A defined~7 netbsd@1))
+       (call@A defined~7 dragonfly@1))
+      (stmts~3,2
+       (const@2,2 O_RDONLY . . .
+        (suf@B 0 "i32"))
+       (const@2,3 O_WRONLY . . .
+        (suf@B 1 "i32"))
+       (const@2,4 O_RDWR . . .
+        (suf@B 2 "i32"))
+       (const@2,5 O_CREAT . . .
+        (suf@B 512 "i32"))
+       (const@2,6 O_TRUNC . . .
+        (suf@B 1024 "i32"))
+       (const@2,7 O_APPEND . . .
+        (suf@B 8 "i32"))))
+     (elif@5,A
+      (call@7 defined~7 sunos@1)
+      (stmts~3,1
+       (const@2,2 O_RDONLY . . .
+        (suf@B 0 "i32"))
+       (const@2,3 O_WRONLY . . .
+        (suf@B 1 "i32"))
+       (const@2,4 O_RDWR . . .
+        (suf@B 2 "i32"))
+       (const@2,5 O_CREAT . . .
+        (suf@B 256 "i32"))
+       (const@2,6 O_TRUNC . . .
+        (suf@B 512 "i32"))
+       (const@2,7 O_APPEND . . .
+        (suf@B 8 "i32"))))
+     (else@,J
+      (stmts@2,1
+       (const@2,2 O_RDONLY . . .
+        (suf@B 0 "i32"))
+       (const@2,3 O_WRONLY . . .
+        (suf@B 1 "i32"))
+       (const@2,4 O_RDWR . . .
+        (suf@B 2 "i32"))
+       (const@2,5 O_CREAT . . .
+        (suf@B 64 "i32"))
+       (const@2,6 O_TRUNC . . .
+        (suf@B 512 "i32"))
+       (const@2,7 O_APPEND . . .
+        (suf@B 1024 "i32")))))
+    (proc@,T posixOpenFlags@5 x . .
+     (params@K
+      (param@1 mode . . FileMode@6 .))int32@I . .
+     (stmts@2,1
+      (comment)
+      (case@,1 mode@5
+       (of@,1
+        (ranges fmRead@3)
+        (stmts@B O_RDONLY))
+       (of@,2
+        (ranges fmWrite@3)
+        (stmts@C
+         (infix@K or
+          (infix~B or O_WRONLY~9 O_CREAT@3)O_TRUNC@3)))
+       (of@,3
+        (ranges fmReadWrite@3)
+        (stmts@G
+         (infix@I or
+          (infix~B or O_RDWR~7 O_CREAT@3)O_TRUNC@3)))
+       (of@,4
+        (ranges fmReadWriteExisting@3)
+        (stmts@O O_RDWR))
+       (of@,5
+        (ranges fmAppend@3)
+        (stmts@D
+         (infix@K or
+          (infix~B or O_WRONLY~9 O_CREAT@3)O_APPEND@3))))))))))

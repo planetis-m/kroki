@@ -1,0 +1,166 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,3,../../../../nimony/lib/std/system/dollars.nim
+ (func collectionToString@5 . .
+  (typevars@N
+   (typevar@1 T . . Stringable@3 .))
+  (params@c
+   (param@1 x . .
+    (at@C openArray~9 T@1).)
+   (param@I prefix . . string@G .)
+   (param@Q suffix . . string@8 .))string@h . .
+  (stmts@2,1
+   (comment)
+   (asgn@7,2 result~7 prefix@2)
+   (var@4,3 first . . . true@8)
+   (for@4,4 x@9
+    (unpackflat
+     (let value . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not first@4)
+       (stmts~1,1
+        (cmd@6
+         (dot result~6 add@1)", "@5)))
+      (else@,2
+       (stmts@2,1
+        (asgn@6 first~6 false@2))))
+     (cmd@6,4
+      (dot result~6 addQuoted@1)value@B)))
+   (cmd@6,A
+    (dot result~6 add@1)suffix@5)))
+ (func@,D
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 T . . Stringable@3 .))
+  (params@O
+   (param@1 x . .
+    (at@6 seq~3 T@1).))string@D . .
+  (stmts@2,1
+   (call@I collectionToString~I x@1 "\40\5B"@4 "\5D"@A)))
+ (func@,G
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 I . . Stringable@6 .)
+   (typevar@4 T . . Stringable@3 .))
+  (params@R
+   (param@1 x . .
+    (at@8 array~5 I@1 T@4).))string@I . .
+  (stmts@2,1
+   (call@I collectionToString~I x@1 "\5B"@4 "\5D"@9)))
+ (func@,J
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 T . . Stringable@3 .))
+  (params@O
+   (param@1 x . .
+    (at@C openArray~9 T@1).))string@J . .
+  (stmts@2,1
+   (call@I collectionToString~I x@1 "\5B"@4 "\5D"@9)))
+ (func@,M
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 T . .
+    (infix@B and Ordinal~8 Stringable@4).))
+  (params@a
+   (param@1 x . .
+    (at@6 set~3 T@1).))string@D . .
+  (stmts@2,1
+   (asgn@7 result~7 "\7B"@2)
+   (var@4,1 first . . . true@8)
+   (for@4,2 x@9
+    (unpackflat
+     (let value . . ..))
+    (stmts~2,1
+     (if
+      (elif@3
+       (prefix not first@4)
+       (stmts~1,1
+        (cmd@6
+         (dot result~6 add@1)", "@5)))
+      (else@,2
+       (stmts@2,1
+        (asgn@6 first~6 false@2))))
+     (cmd@6,4
+      (dot result~6 addQuoted@1)value@B)))
+   (cmd@6,8
+    (dot result~6 add@1)"\7D"@5)))
+ (func@,X
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 T . . Stringable@3 .)
+   (typevar@G U . . Stringable@3 .))
+  (params@d
+   (param@1 x . .
+    (at@9 HSlice~6 T@1 U@4).))string@J . .
+  (stmts@2,1
+   (asgn@7 result~7
+    (prefix@2 $
+     (dot@2 x~1 a@1)))
+   (cmd@6,1
+    (dot result~6 add@1)" .. "@5)
+   (cmd@6,2
+    (dot result~6 add@1)
+    (prefix@5 $
+     (dot@2 x~1 b@1)))))
+ (func@,c
+  (quoted@5 $@1) x .
+  (typevars@9
+   (typevar@1 T . .
+    (tuple@8).))
+  (params@J
+   (param@1 x . . T@3 .))string@8 . .
+  (stmts@2,1
+   (asgn@7 result~7 "\28"@2)
+   (var@4,1 first . . . true@8)
+   (var@4,2 count . . . 0@8)
+   (var@4,3 named . . . false@8)
+   (for@4,4
+    (call@P fieldPairs~A x@1)
+    (unpackflat
+     (let name . . ..)
+     (let value@6 . . ..))
+    (stmts~2,3
+     (let@4 synthetic . . .
+      (infix@H == name~5
+       (infix@B & "Field"~8
+        (prefix@2 $
+         (par@1
+          (infix@7 \2B count~6 1@2))))))
+     (cmd@,1 inc count@4)
+     (if@,2
+      (elif@3
+       (prefix not synthetic@4)
+       (stmts~1,1
+        (asgn@6 named~6 true@2))))
+     (if@,4
+      (elif@3
+       (prefix not first@4)
+       (stmts~1,1
+        (cmd@6
+         (dot result~6 add@1)", "@5)))
+      (else@,2
+       (stmts@2,1
+        (asgn@6 first~6 false@2))))
+     (if@,8
+      (elif@3
+       (prefix not synthetic@4)
+       (stmts~1,1
+        (cmd@6
+         (dot result~6 add@1)name@5)
+        (cmd@6,1
+         (dot result~6 add@1)"\3A "@5))))
+     (cmd@6,B
+      (dot result~6 addQuoted@1)value@B)))
+   (if@,J
+    (elif@3
+     (infix@B and
+      (infix~5 == count~6 1@3)
+      (prefix@4 not named@4))
+     (stmts~1,1
+      (cmd@6
+       (dot result~6 add@1)","@5))))
+   (cmd@6,L
+    (dot result~6 add@1)"\29"@5))))

@@ -1,0 +1,26 @@
+(.nif27)
+(.vendor "Nifler")
+(.dialect "nim-parsed")
+(stmts@,1,t1.nim
+ (import
+  (infix@A / std~3 syncio@1))
+ (proc@,2 f@5 . . .
+  (params@6
+   (param@1 a . . int64@9 .)
+   (param@4 b . . int64@6 .)
+   (param@7 c . . int64@3 .))int64@I . .
+  (stmts@2,1
+   (asgn@7 result~7 a@2)
+   (pragmax@,1
+    (pragmas keepOverflowFlag@2)
+    (stmts@2,1
+     (asgn@7 result~7
+      (infix@9 \2B result~7
+       (infix@4 * b~2 c@2)))
+     (if@,1
+      (elif@3
+       (call@C overflowFlag~C)
+       (stmts~1,1
+        (asgn@7 result~7 0@2))))))))
+ (cmd@,9 echo
+  (call@6 f~1 1@1 2@4 3@7)))
