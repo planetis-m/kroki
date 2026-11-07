@@ -914,7 +914,8 @@ proc writeJson*[T: JsonWritable](w: var JsonWriter; value: seq[T]) =
 proc writeJson*[I; T: JsonWritable](w: var JsonWriter; value: array[I, T]) =
   writeArray(w, value)
 
-proc writeJson*[T: Ordinal and JsonWritable](w: var JsonWriter; value: set[T]) =
+proc writeJson*[T: Ordinal and Comparable and Orderable and JsonWritable](w: var JsonWriter;
+                  value: set[T]) =
   w.put '['
   var comma = false
   for item in low(T)..high(T):
