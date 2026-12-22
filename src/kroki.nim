@@ -12,7 +12,7 @@
 {.feature: "staticContracts".}
 
 import std/[opt, result, sets, tables]
-import kroki/[dec2flt, formatfloat, formatint, intparse]
+import kroki/[dec2flt, formatfloat, formatint]
 
 type
   JsonKind* = enum
@@ -389,7 +389,7 @@ proc readBool(p: var JsonParser; dst: var bool) =
     p.parseError(jeBoolExpected)
 
 proc scanNumber(p: var JsonParser): int =
-  # A JSON number, the grammar `parseDecimal` and `dec2flt` read, checked
+  # A JSON number, the grammar `readInt` and `dec2flt` read, checked
   # but not converted. A `.` or an `e` without digits is not part of it.
   p.skip()
   result = p.pos
@@ -415,20 +415,44 @@ proc scanNumber(p: var JsonParser): int =
   p.pos = pos
 
 proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
-  # The number is whatever `parseDecimal` reads; it leaves `dst` alone if
-  # there is none or it does not fit.
+  # As in JSON, a leading `0` is the whole integer part. Errors in the number
+  # itself are reported at its start.
   p.skip()
-  let start = p.pos
-  let n = parseDecimal(p.data.toOpenArray(start, p.data.len - 1), dst)
-  if n > 0 and start <= p.data.len and n <= p.data.len:
-    p.pos = start + n
-    if p.pos < p.data.len and (p.data[p.pos] == '.' or p.data[p.pos] == 'e' or
-        p.data[p.pos] == 'E'):
-      p.parseError(jeIntExpected)
-  elif n < 0:
+  var pos = p.pos
+  var negative = false
+  if pos < p.data.len and p.data[pos] == '-':
+    negative = true
+    inc pos
+  if pos >= p.data.len or not isDigit(p.data[pos]):
+    p.parseError(jeDigitExpected)
+    return
+  let first = pos
+  # Every type is summed as a `uint64` magnitude and checked once at the end.
+  var magnitude = 0'u64
+  if p.data[pos] == '0':
+    inc pos
+  else:
+    while pos < p.data.len and isDigit(p.data[pos]):
+      magnitude = magnitude * 10'u64 + uint64(ord(p.data[pos]) - ord('0'))
+      inc pos
+  # A negative number may be one larger, or for an unsigned type only 0.
+  var limit = uint64(high(T))
+  if negative:
+    limit = if T is SomeSignedInt: limit + 1'u64 else: 0'u64
+  # 19 digits always fit a `uint64`. 20 fit from 10^19 to 2^64 - 1: those start
+  # with a `1`, and a larger number that does wraps to less than 10^19.
+  let digits = pos - first
+  let overflow = magnitude > limit or (digits > 19 and (digits > 20 or
+    p.data[first] != '1' or magnitude < 10_000_000_000_000_000_000'u64))
+  if overflow:
     p.parseError(jeIntOverflow)
   else:
-    p.parseError(jeDigitExpected)
+    p.pos = pos
+    if negative: magnitude = 0'u64 - magnitude
+    dst = cast[T](magnitude)
+    if pos < p.data.len and (p.data[pos] == '.' or p.data[pos] == 'e' or
+        p.data[pos] == 'E'):
+      p.parseError(jeIntExpected)
 
 template readFloat(p: var JsonParser; dst, parse: untyped) =
   # The number is whatever `parse` (`parseFloat64` or `parseFloat32`) reads.

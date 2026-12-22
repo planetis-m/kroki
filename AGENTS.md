@@ -5,9 +5,9 @@ no dependencies beyond the Nimony stdlib. Decodes straight into Nim types and
 encodes straight into a string: no DOM, no token objects.
 
 `src/kroki/` holds number conversion copied from the Nimony stdlib and kept
-here: `intparse` (integers, read by `readInt`), `dec2flt` (floats, read by
-`readFloat`), `formatint` and `formatfloat` (the writer). `parseDecimal` and
-`dec2flt` read exactly JSON's number grammar. `addInt` and `addFloat`
+here: `dec2flt` (floats, read by `readFloat`), `formatint` and `formatfloat`
+(the writer). `readInt` reads integers itself. Both readers accept exactly
+JSON's number grammar. `addInt` and `addFloat`
 clash with `system`'s, so `kroki.nim` calls them qualified, from a proc: in a
 template with an untyped parameter Nimony drops the qualifier of an
 overloaded call (a Nimony bug).
