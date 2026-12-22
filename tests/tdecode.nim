@@ -90,6 +90,8 @@ proc integerLimits() =
   check rejects("007", int8)
   check rejects("-00", int64)
   check decoded("[0,-0]", seq[int8]) == @[0'i8, 0'i8]
+  check decoded("[0,-0]", seq[uint8]) == @[0'u8, 0'u8]
+  check decoded("-0", uint64) == 0'u64
   check decoded("1000000000000000000", int64) == 1_000_000_000_000_000_000'i64
   check decoded("9999999999999999999", uint64) == 9_999_999_999_999_999_999'u64
   check decoded("10000000000000000000", uint64) == 10_000_000_000_000_000_000'u64

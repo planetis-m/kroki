@@ -60,15 +60,16 @@ proc everyErrorKind() =
 
 proc integerErrorPositions() =
   # Overflow is reported at the start of the number. For an unsigned type
-  # every number with a `-`, `-0` included, is out of range.
+  # every number with a `-` except `-0` is out of range.
   expectError("128", int8, jeIntOverflow, 0)
   expectError("-129", int8, jeIntOverflow, 0)
   expectError("[1000]", seq[int8], jeIntOverflow, 1)
   expectError("256", uint8, jeIntOverflow, 0)
   expectError("-256", uint8, jeIntOverflow, 0)
   expectError("-1", uint8, jeIntOverflow, 0)
-  expectError(" -0", uint8, jeIntOverflow, 1)
-  expectError("-00", uint64, jeIntOverflow, 0)
+  expectError(" -10", uint8, jeIntOverflow, 1)
+  expectError("-00", uint64, jeTrailingData, 2)
+  expectError("-0.5", uint8, jeIntExpected, 2)
   expectError("9223372036854775808", int64, jeIntOverflow, 0)
   expectError("-9223372036854775809", int64, jeIntOverflow, 0)
   expectError("18446744073709551616", uint64, jeIntOverflow, 0)

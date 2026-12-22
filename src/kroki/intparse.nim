@@ -132,8 +132,8 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
   ## more digits; as in JSON, a leading `0` is the whole number. Returns the
   ## number of characters read and stores the number in `value`; returns 0 if `s` does not start with an integer. If
   ## the number does not fit in `T` it returns `-n`, `n` being the length of
-  ## the whole number, and leaves `value` unchanged. For an unsigned `T` a `-`
-  ## followed by a digit starts a number that is always out of range.
+  ## the whole number, and leaves `value` unchanged. For an unsigned `T`
+  ## `-0` is 0 and any other number with a `-` is out of range.
   ##
   ## `fromStrRadix` adapted to a prefix reader: it reads a prefix,
   ## so the length of the digit run is not known in advance. Instead of
@@ -160,15 +160,14 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
         isPositive = false
         inc i
       elif i < s.len - 1 and s[i + 1] >= '0' and s[i + 1] <= '9':
-        # a negative number is out of range for an unsigned type
+        # out of range for an unsigned type, unless it is `-0` (below)
         outOfRange = true
         inc i
   if i >= s.len or s[i] < '0' or s[i] > '9':
     return 0
   if s[i] == '0':
     inc i
-    if outOfRange: return -i
-    value = T(0)
+    value = T(0)  # `-0` too: zero fits an unsigned type
     return i
   var res = T(0)
   # The wrapping loop: at most `safeDigits` digits.
@@ -217,8 +216,8 @@ func parseBiggestInt*(s: openArray[char], number: var BiggestInt): int {.
 
 func parseBiggestUInt*(s: openArray[char], number: var BiggestUInt): int {.
   noSideEffect.} =
-  ## Like `parseBiggestInt`, for `BiggestUInt`. A `-` before a digit is out
-  ## of range.
+  ## Like `parseBiggestInt`, for `BiggestUInt`. `-0` is 0; any other
+  ## number with a `-` is out of range.
   result = parseDecimal(s, number)
 
 func parseInt*(s: openArray[char], number: var int): int {.noSideEffect.} =

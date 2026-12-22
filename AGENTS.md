@@ -40,7 +40,7 @@ public needs a reason that a custom reader or writer can't work around.
   Numbers follow RFC 8259 in the parsers themselves: `-` only, a leading `0`
   is the whole integer part, a `.` needs digits on both sides, no `_`, `nan`
   or `inf`. Integer overflow is reported at the start of the number, and any
-  `-` number, `-0` included, overflows an unsigned type. Unpaired surrogate
+  `-` number except `-0` overflows an unsigned type. Unpaired surrogate
   escapes are kept as-is. `RawJson` keeps the original bytes.
 
 ## Code
