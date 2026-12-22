@@ -791,6 +791,8 @@ proc readJson*[T: JsonReadable](dst: var (nil ref T); p: var JsonParser;
       new dst
     if dst != nil:
       readJson(dst[], p, unknownFields)
+    else: # the allocator refused
+      p.parseError(jeOutOfMemory)
 
 # ── writer ────────────────────────────────────────────────────────────────
 

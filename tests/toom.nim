@@ -12,6 +12,9 @@ proc refused[T](input: string; typ: typedesc[T]) {.untyped.} =
   if r.isErr:
     check r.error(JsonError()).kind == jeOutOfMemory
 
+type Big = object
+  pad: array[4096, int64]
+
 proc manyStrings(count, length: int; escaped: bool): string =
   # `count` strings of `length` bytes, built at their exact size so the input
   # leaves the heap to the decoder.
@@ -60,7 +63,17 @@ proc refusedSetInserts() =
   input.add ']'
   refused(input, HashSet[int])
 
+proc refusedRefs() =
+  # 200 objects of 32 kB each.
+  var input = "["
+  for i in 0..<200:
+    if i > 0: input.add ','
+    input.add "{}"
+  input.add ']'
+  refused(input, seq[nil ref Big])
+
 refusedSeqGrowth()
 refusedStrings()
 refusedTableInserts()
 refusedSetInserts()
+refusedRefs()
