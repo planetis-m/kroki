@@ -72,8 +72,36 @@ proc refusedRefs() =
   input.add ']'
   refused(input, seq[nil ref Big])
 
+proc refusedWrite[T](value: T) {.untyped.} =
+  let r = toJson(value)
+  check r.isErr
+  if r.isErr:
+    check r.error(JsonError()).kind == jeOutOfMemory
+
+proc refusedWrites() =
+  # Each value fits the heap, its text does not: a control character takes six
+  # bytes, and the numbers are written out in full.
+  var part = newStringOfCap(100_000)
+  for i in 0..<100_000: part.add '\1'
+  var parts: seq[string] = @[]
+  for i in 0..<10: parts.add part
+  refusedWrite(parts)
+  var ints: seq[int64] = @[]
+  var floats: seq[float64] = @[]
+  for i in 0..<100_000:
+    ints.add low(int64)
+    floats.add -1.2345678901234567e-300
+  refusedWrite([ints, ints, ints])
+  refusedWrite([floats, floats, floats])
+
+proc refusedCanonical() =
+  # The same string many times over: each copy decodes, the output is refused.
+  refused(manyStrings(10, 200_000, true), CanonRawJson)
+
 refusedSeqGrowth()
 refusedStrings()
 refusedTableInserts()
 refusedSetInserts()
 refusedRefs()
+refusedWrites()
+refusedCanonical()

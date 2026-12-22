@@ -820,14 +820,29 @@ proc readJson*[T: JsonReadable](dst: var (nil ref T); p: var JsonParser;
 
 # ── writer ────────────────────────────────────────────────────────────────
 
+proc outOfMemory(w: var JsonWriter) {.noinline.} =
+  # The output is lost, so there is no position to report.
+  if w.error.kind == jeNone:
+    w.error = JsonError(kind: jeOutOfMemory, pos: 0)
+
+proc checkMemory(w: var JsonWriter) {.inline.} =
+  # Follows every append: a refused one leaves the marker, which the next would
+  # turn back into an ordinary string.
+  if isOom(w.data): w.outOfMemory()
+
 proc write*(w: var JsonWriter; value: string) {.inline.} =
   ## Appends raw JSON syntax without validation or escaping.
   ##
   ## `value` must contain valid JSON syntax in the current output context.
   w.data.add value
+  w.checkMemory()
 
 proc put(w: var JsonWriter; c: char) {.inline.} =
   w.data.add c
+  w.checkMemory()
+
+proc putSpan(w: var JsonWriter; src: openArray[char]; start, stop: int) {.inline.} =
+  if not w.data.addSpan(src, start, stop): w.outOfMemory()
 
 proc putComma(w: var JsonWriter; comma: var bool) {.inline.} =
   ## Separates every item from the previous one.
@@ -843,7 +858,7 @@ proc escapeJson*(w: var JsonWriter; data: openArray[char]) =
   for i in 0 ..< data.len:
     let c = data[i]
     if c == '"' or c == '\\' or c < ' ':
-      discard w.data.addSpan(data, runStart, i)
+      w.putSpan(data, runStart, i)
       case c
       of '"': w.write "\\\""
       of '\\': w.write "\\\\"
@@ -858,7 +873,7 @@ proc escapeJson*(w: var JsonWriter; data: openArray[char]) =
         w.put HexChars[(ord(c) shr 4) and 0xf]
         w.put HexChars[ord(c) and 0xf]
       runStart = i + 1
-  discard w.data.addSpan(data, runStart, data.len)
+  w.putSpan(data, runStart, data.len)
   w.put '"'
 
 proc writeJson*(w: var JsonWriter; value: string) =
@@ -872,17 +887,24 @@ proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
     formatint.addInt(w.data, uint64(value))
   else:
     formatint.addInt(w.data, int64(value))
+  w.checkMemory()
 
 # NaN and infinity have no JSON spelling: they fail the writer.
 template isFinite(x: untyped): bool = x == x and x - x == x - x
 
 proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
-  if isFinite(value): formatfloat.addFloat(w.data, value)
-  else: w.writeError(jeNonFinite)
+  if isFinite(value):
+    formatfloat.addFloat(w.data, value)
+    w.checkMemory()
+  else:
+    w.writeError(jeNonFinite)
 
 proc writeJson*(w: var JsonWriter; value: float32) {.inline.} =
-  if isFinite(value): formatfloat.addFloat(w.data, value)
-  else: w.writeError(jeNonFinite)
+  if isFinite(value):
+    formatfloat.addFloat(w.data, value)
+    w.checkMemory()
+  else:
+    w.writeError(jeNonFinite)
 
 proc writeJson*[T: enum](w: var JsonWriter; value: T) =
   w.escapeJson($value)
@@ -990,7 +1012,7 @@ proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) =
     w.writeJson(value)
   of jkNumber:
     let start = p.scanNumber()
-    discard w.data.addSpan(p.data, start, p.pos)
+    w.putSpan(p.data, start, p.pos)
   of jkArray:
     p.beginContainer('[')
     w.put '['
@@ -1014,6 +1036,8 @@ proc readJson*(dst: var CanonRawJson; p: var JsonParser;
                unknownFields: UnknownFieldPolicy) =
   var writer = JsonWriter(data: "")
   p.canonicalizeValue(writer)
+  if writer.error.kind != jeNone:
+    p.parseError(writer.error.kind)
   if not p.hasError:
     dst = CanonRawJson(writer.data)
 
@@ -1055,8 +1079,8 @@ iterator jsonLines*[T: JsonReadable](input: string;
     start = stop + 1
 
 proc toJson*[T: JsonWritable](value: T): Result[string, JsonError] =
-  ## Serializes `value` as JSON, or reports why it has no JSON form: NaN,
-  ## infinity, or a custom writer's `writeError`.
+  ## Serializes `value` as JSON, or reports why it could not: NaN or
+  ## infinity, a custom writer's `writeError`, or a refused allocation.
   var writer = JsonWriter(data: "")
   writeJson(writer, value)
   if writer.error.kind != jeNone:
