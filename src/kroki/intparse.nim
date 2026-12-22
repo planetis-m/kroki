@@ -80,6 +80,7 @@ func fromStrRadix*[T: SomeInteger and IntegerArithmetic](src: openArray[char]; r
     i = 1
   var res = T(0)
   let r = T(radix)
+  if r == T(0): return ikInvalidDigit  # never: for the prover, `r` divides below
   if canNotOverflow(radix, isSignedTy, sizeof(T), src.len - i):
     # No value of this length overflows `T`: wrapping arithmetic is exact.
     while i < src.len:
@@ -101,6 +102,7 @@ func fromStrRadix*[T: SomeInteger and IntegerArithmetic](src: openArray[char]; r
     while i < src.len:
       var mulOverflow = false
       var addOverflow = false
+      let prev = res
       {.keepOverflowFlag.}:
         res = res * r
         mulOverflow = overflowFlag()
@@ -112,6 +114,10 @@ func fromStrRadix*[T: SomeInteger and IntegerArithmetic](src: openArray[char]; r
         else:
           res = res - T(x)
         addOverflow = overflowFlag()
+      if not isSignedTy:
+        # `overflowFlag` reports on signed arithmetic only; unsigned wraps.
+        mulOverflow = prev > high(T) div r
+        addOverflow = res < T(toDigit(src[i], radix))
       if mulOverflow or addOverflow:
         return overflowKind
       inc i
@@ -180,6 +186,7 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
       let x = T(ord(s[i]) - ord('0'))
       var mulOverflow = false
       var addOverflow = false
+      let prev = res
       {.keepOverflowFlag.}:
         res = res * T(10)
         mulOverflow = overflowFlag()
@@ -188,6 +195,10 @@ func parseDecimal*[T: SomeInteger and IntegerArithmetic](s: openArray[char];
         else:
           res = res - x
         addOverflow = overflowFlag()
+      if not isSignedTy:
+        # `overflowFlag` reports on signed arithmetic only; unsigned wraps.
+        mulOverflow = prev > high(T) div T(10)
+        addOverflow = res < x
       outOfRange = mulOverflow or addOverflow
     inc i
   if outOfRange:

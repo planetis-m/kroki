@@ -298,11 +298,12 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
         if result and not dst.addSpan(p.data, runStart, stop):
           p.parseError(jeOutOfMemory)
       else: # a backslash
+        let at = p.pos
+        inc p.pos  # first: `setLen` and `addSpan` are barriers for `p`
         if not result:
           result = true
           dst.setLen(0)
-        let stored = dst.addSpan(p.data, runStart, p.pos)
-        inc p.pos
+        let stored = dst.addSpan(p.data, runStart, at)
         if p.pos >= p.data.len:
           p.parseError(jeEscape)
         elif not stored:
@@ -465,12 +466,12 @@ proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.inline.} 
   if p.pos >= p.data.len:
     p.containerError(jeObjectUnterminated, close)
   elif first:
-    first = false
     if p.data[p.pos] == close:
       inc p.pos
       dec p.depth
     else:
       result = true
+    first = false  # after: a store to a `var` parameter is a barrier for `p`
   elif p.data[p.pos] == close:
     inc p.pos
     dec p.depth
@@ -499,10 +500,11 @@ proc nextField(p: var JsonParser; first: var bool; nameStart, nameStop: var int;
       let start = p.pos
       scanStringRun(p, false)
       if p.pos < p.data.len and p.data[p.pos] == '"':
+        let stop = p.pos
+        inc p.pos  # before the stores: each is a barrier for `p`
         escaped = false
         nameStart = start
-        nameStop = p.pos
-        inc p.pos
+        nameStop = stop
       else:
         p.pos = start
         escaped = p.parseStringBody(name)
