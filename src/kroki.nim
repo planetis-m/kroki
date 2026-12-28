@@ -840,7 +840,7 @@ proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
   w.checkMemory()
 
 # NaN and infinity have no JSON spelling: they fail the writer.
-template isFinite(x: untyped): bool = x == x and x - x == x - x
+template isFinite(x: untyped): bool = x - x == 0.0
 
 proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
   if isFinite(value):
