@@ -24,6 +24,13 @@ proc jsonLinesEmptyAndCrlf() =
     of Err(_): inc errors
   check values == @[1, 2] and errors == 0
 
+  var blank: seq[int] = @[]
+  for line in jsonLines[int]("\r\n1\r\n\r\n\n2\r\n\r"):
+    case line
+    of Ok(value): blank.add value
+    of Err(_): check false
+  check blank == @[1, 2]
+
   var empty = 0
   for _ in jsonLines[int](""):
     inc empty

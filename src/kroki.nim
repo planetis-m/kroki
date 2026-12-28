@@ -245,6 +245,8 @@ proc readHex(p: var JsonParser): int =
       result = (a shl 12) or (b shl 8) or (c shl 4) or d
       p.pos = i + 4
 
+func ctz64(x: uint64): int32 {.intrinsic: "Ctz".}  # undefined for 0
+
 template byteMatches(word, pattern: uint64): uint64 =
   # The high bit of every byte of `word` that equals the byte repeated in
   # `pattern`. Bits above the lowest one can be false positives.
@@ -267,11 +269,7 @@ template scanStringRun(p: JsonParser; byWords: bool) =
       if stops == 0'u64:
         inc pos, 8
       else:
-        # The bits below the first stop bit fill the bytes before it; count
-        # those bytes by summing one bit of each into the top byte.
-        let below = ((stops - 1'u64) and not stops) shr 8
-        let sums = (below and 0x0101010101010101'u64) * 0x0101010101010101'u64
-        inc pos, int(sums shr 56)
+        inc pos, int(uint32(ctz64(stops)) shr 3)  # whole bytes before the stop
         scanning = false
   if scanning:
     while pos < p.data.len and p.data[pos] != '"' and p.data[pos] != '\\':
@@ -1066,14 +1064,15 @@ proc fromJson*[T: JsonReadable](input: string; typ: typedesc[T];
 iterator jsonLines*[T: JsonReadable](input: string;
                                      unknownFields = ufSkip): Result[T, JsonError] {.sideEffect.} =
   ## Decodes JSON Lines: one value per line, each with its own result, so a
-  ## malformed line does not stop the rest. Empty lines are skipped; error
-  ## positions are byte offsets into `input`.
+  ## malformed line does not stop the rest. Lines end in `\n` or `\r\n`, and
+  ## empty ones are skipped; error positions are byte offsets into `input`.
   var start = 0
   while start < input.len:
     var stop = start
     while stop < input.len and input[stop] != '\n':
       inc stop
-    if stop > start:
+    let blank = stop == start or (stop == start + 1 and input[start] == '\r')
+    if not blank:
       yield decode[T](input.toOpenArray(start, stop - 1), start, unknownFields)
     start = stop + 1
 

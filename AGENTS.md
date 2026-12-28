@@ -32,7 +32,9 @@ public needs a reason that a custom reader or writer can't work around.
 - Errors carry no text. A new failure gets a `JsonErrorKind` and an entry in
   `ErrorMessages`. Object/array kinds stay adjacent pairs, because
   `containerError` uses `succ`.
-- Reject malformed structure, bad escapes, integer overflow and trailing data.
+- Reject malformed structure, broken Unicode escapes, integer overflow and
+  trailing data. `\'` and `\v` are read too, and any other unknown escape is
+  kept as-is, backslash included.
   Integers, and numbers that are skipped or kept raw, follow RFC 8259: `-`
   only, a leading `0` is the whole integer part, a `.` needs digits on both
   sides, no `_`. Floats also take what `parseFloat` does: `+1`, `01`, `.5`,
@@ -47,8 +49,7 @@ public needs a reason that a custom reader or writer can't work around.
 - Inside the parser, positions are `int` half-open `[start, stop)` ranges.
   Make an `openArray` view only where bytes leave the parser.
 - Optional values are `std/opt` `Opt[T]` (null or absent reads as none, none
-  writes null). A module that decodes a type with an `Opt` field must import
-  `std/opt` itself, or `default(T)` is ambiguous (a Nimony bug).
+  writes null).
 - Don't write `move` on a last use, because Nimony already moves it.
 - Use `{.assume.}` only for a fact the code already guarantees and the prover
   can't see, never for anything that depends on input.
