@@ -38,14 +38,14 @@ type
   ResponseStatus = enum
     completed, inProgress = "in_progress", unknown
 
-proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Content; p: var JsonParser) =
   case p.kind
   of jkString:
     dst = Content(kind: text)
-    readJson(dst.body, p, unknownFields)
+    readJson(dst.body, p)
   of jkArray:
     dst = Content(kind: parts)
-    readJson(dst.items, p, unknownFields)
+    readJson(dst.items, p)
   else:
     p.parseError()
 
@@ -56,20 +56,17 @@ proc writeJson(w: var JsonWriter; value: Content) =
   of parts:
     writeJson(w, value.items)
 
-proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Page; p: var JsonParser) =
   for field in p.jsonFields:
     if field == "number":
-      readJson(dst.number, p, unknownFields)
+      readJson(dst.number, p)
     elif field == "status":
-      readJson(dst.status, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
+      readJson(dst.status, p)
     else:
-      p.skipJson()
+      p.skipUnknown()
 
-proc readJson(dst: var ResponseStatus; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
+proc readJson(dst: var ResponseStatus; p: var JsonParser) =
+  readJson(dst, p, unknown)
 
 proc quickStart() =
   case fromJson("""{"name":"Ada","age":37,"active":true}""", Person)

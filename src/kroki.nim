@@ -11,7 +11,8 @@
 
 {.feature: "staticContracts".}
 
-import std/[opt, parseutils, result, sets, tables]
+import std/[opt, result, sets, tables]
+from std/parseutils import parseFloat
 
 type
   JsonKind* = enum
@@ -58,6 +59,7 @@ type
     data: openArray[char]
     pos: Natural
     depth: int
+    unknownFields: UnknownFieldPolicy
     error: JsonError  ## the first error; later ones are ignored
 
   JsonWriter* = object
@@ -77,7 +79,7 @@ type
     ## Object field order and number spellings are preserved.
 
   JsonReadable = concept of HasDefault
-    proc readJson(dst: var Self; p: var JsonParser; unknownFields: UnknownFieldPolicy)
+    proc readJson(dst: var Self; p: var JsonParser)
 
   JsonWritable = concept
     proc writeJson(w: var JsonWriter; value: Self)
@@ -584,6 +586,14 @@ proc skipJson*(p: var JsonParser) =
     else:
       p.parseError(jeValueExpected)
 
+proc skipUnknown*(p: var JsonParser) =
+  ## Handles the value of a field the reader does not know: consumes it, or
+  ## records `jeUnknownField` if the caller asked for `ufReject`.
+  if p.unknownFields == ufReject:
+    p.parseError(jeUnknownField)
+  else:
+    p.skipJson()
+
 proc kind*(p: var JsonParser): JsonKind =
   ## Returns the kind of the next JSON value without consuming it. After an
   ## error it reports `jkNull`.
@@ -610,20 +620,19 @@ proc finish(p: var JsonParser) =
 
 # ── readers ───────────────────────────────────────────────────────────────
 
-proc readJson*(dst: var string; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var string; p: var JsonParser) =
   p.readString(dst)
 
-proc readJson*(dst: var bool; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var bool; p: var JsonParser) =
   p.readBool(dst)
 
-proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser) =
   p.readInt(dst)
 
-proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
+proc readJson*(dst: var float64; p: var JsonParser) {.inline.} =
   p.readFloat(dst)
 
-proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
+proc readJson*(dst: var float32; p: var JsonParser) {.inline.} =
   p.readFloat(dst)
 
 proc readEnum[T: enum](p: var JsonParser; dst: var T): bool =
@@ -638,102 +647,90 @@ proc readEnum[T: enum](p: var JsonParser; dst: var T): bool =
           dst = e
           result = true
 
-proc readJson*[T: enum](dst: var T; p: var JsonParser;
-                        unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: enum](dst: var T; p: var JsonParser) =
   p.skip()
   let start = p.pos
   if not p.readEnum(dst) and not p.hasError:
     p.pos = start
     p.parseError(jeEnumExpected)
 
-proc readJson*[T: enum](dst: var T; p: var JsonParser;
-                        unknownFields: UnknownFieldPolicy; fallback: T) =
+proc readJson*[T: enum](dst: var T; p: var JsonParser; fallback: T) =
   ## Reads an enum using its exact JSON spelling, or stores `fallback` when the
   ## input string is unknown.
   if not p.readEnum(dst) and not p.hasError:
     dst = fallback
 
-proc readJson*[T: JsonReadable](dst: var Opt[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: JsonReadable](dst: var Opt[T]; p: var JsonParser) =
   if p.consumeNull():
     dst = none[T]()
   else:
     var value = default(T)
-    readJson(value, p, unknownFields)
+    readJson(value, p)
     dst = some(value)
 
-proc readJson*[T: JsonReadable](dst: var seq[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: JsonReadable](dst: var seq[T]; p: var JsonParser) =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
     let last = dst.len
     dst.add default(T)
     if last < dst.len:
-      readJson(dst[last], p, unknownFields)
+      readJson(dst[last], p)
     else: # the allocator refused to grow `dst`
       p.parseError(jeOutOfMemory)
 
-proc readJson*[T: Ordinal and JsonReadable](dst: var set[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: Ordinal and JsonReadable](dst: var set[T]; p: var JsonParser) =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
     var item = default(T)
-    readJson(item, p, unknownFields)
+    readJson(item, p)
     dst.incl item
 
-proc readJson*[T: Keyable and JsonReadable](dst: var HashSet[T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: Keyable and JsonReadable](dst: var HashSet[T]; p: var JsonParser) =
   p.beginContainer('[')
   var first = true
   while p.nextItem(first, ']'):
     var item = default(T)
-    readJson(item, p, unknownFields)
+    readJson(item, p)
     dst.incl item
     # `len` counts the whole set, so test the flag the default out-of-memory
     # handler sets, and only then the set itself.
     if threadOutOfMem() and item notin dst:
       p.parseError(jeOutOfMemory)
 
-proc readJson*[T: JsonReadable](dst: var Table[string, T]; p: var JsonParser;
-                  unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: JsonReadable](dst: var Table[string, T]; p: var JsonParser) =
   for name in p.jsonFields:
     var key = ""
     if not key.addSpan(name, 0, name.len):
       p.parseError(jeOutOfMemory)
     var value = default(T)
-    readJson(value, p, unknownFields)
+    readJson(value, p)
     let count = dst.len
     dst[key] = value
     if dst.len == count and not dst.hasKey($name): # refused, not a repeated key
       p.parseError(jeOutOfMemory)
 
-proc readJson*[I; T: JsonReadable](dst: var array[I, T]; p: var JsonParser;
-                     unknownFields: UnknownFieldPolicy) =
+proc readJson*[I; T: JsonReadable](dst: var array[I, T]; p: var JsonParser) =
   p.beginContainer('[')
   var first = true
   for item in mitems(dst):
     if p.nextItem(first, ']'):
-      readJson(item, p, unknownFields)
+      readJson(item, p)
     elif not p.hasError:
       p.parseError(jeLengthMismatch)
   if p.nextItem(first, ']'):
     p.parseError(jeLengthMismatch)
 
-proc readObjectFields[T: object|tuple](dst: var T; p: var JsonParser;
-                         unknownFields: UnknownFieldPolicy) {.inline.} =
+proc readObjectFields[T: object|tuple](dst: var T; p: var JsonParser) {.inline.} =
   for name in p.jsonFields:
     var known = false
     for fieldName, field in fieldPairs(dst):
       if not known and name == fieldName:
-        readJson(field, p, unknownFields)
+        readJson(field, p)
         known = true
     if not known:
-      if unknownFields == ufReject:
-        p.parseError(jeUnknownField)
-      else:
-        p.skipJson()
+      p.skipUnknown()
 
 proc isNamedTuple[T: tuple](value: T): bool {.inline.} =
   # Nimony names the fields of an anonymous tuple `Field1`, `Field2`, ...
@@ -742,35 +739,32 @@ proc isNamedTuple[T: tuple](value: T): bool {.inline.} =
     when fieldName == "Field1":
       result = false
 
-proc readJson*[T: tuple](dst: var T; p: var JsonParser;
-                         unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: tuple](dst: var T; p: var JsonParser) =
   ## A named tuple reads as an object, an anonymous one as an array.
   if isNamedTuple(dst):
-    readObjectFields(dst, p, unknownFields)
+    readObjectFields(dst, p)
   else:
     p.beginContainer('[')
     var first = true
     for field in fields(dst):
       if p.nextItem(first, ']'):
-        readJson(field, p, unknownFields)
+        readJson(field, p)
       elif not p.hasError:
         p.parseError(jeLengthMismatch)
     if p.nextItem(first, ']'):
       p.parseError(jeLengthMismatch)
 
-proc readJson*[T: object](dst: var T; p: var JsonParser;
-                          unknownFields: UnknownFieldPolicy) =
-  readObjectFields(dst, p, unknownFields)
+proc readJson*[T: object](dst: var T; p: var JsonParser) =
+  readObjectFields(dst, p)
 
-proc readJson*[T: JsonReadable](dst: var (nil ref T); p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: JsonReadable](dst: var (nil ref T); p: var JsonParser) =
   if p.consumeNull():
     dst = nil
   else:
     if dst == nil:
       new dst
     if dst != nil:
-      readJson(dst[], p, unknownFields)
+      readJson(dst[], p)
     else: # the allocator refused
       p.parseError(jeOutOfMemory)
 
@@ -940,7 +934,7 @@ proc writeJson*[T: JsonWritable](w: var JsonWriter; value: (nil ref T)) =
 
 # ── raw values ────────────────────────────────────────────────────────────
 
-proc readJson*(dst: var RawJson; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var RawJson; p: var JsonParser) =
   p.skip()
   let start = p.pos
   p.skipJson()
@@ -988,8 +982,7 @@ proc canonicalizeValue(p: var JsonParser; w: var JsonWriter) =
       p.canonicalizeValue(w)
     w.put '}'
 
-proc readJson*(dst: var CanonRawJson; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var CanonRawJson; p: var JsonParser) =
   var writer = JsonWriter(data: "")
   p.canonicalizeValue(writer)
   if writer.error.kind != jeNone:
@@ -1006,8 +999,8 @@ proc decode[T: JsonReadable](data: openArray[char]; offset: int;
                              unknownFields: UnknownFieldPolicy): Result[T, JsonError] =
   # One complete value. `offset` places error positions within a larger input.
   var value = default(T)
-  var p = JsonParser(data: data)
-  readJson(value, p, unknownFields)
+  var p = JsonParser(data: data, unknownFields: unknownFields)
+  readJson(value, p)
   p.finish()
   if p.hasError:
     p.error.pos += offset

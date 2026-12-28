@@ -8,12 +8,11 @@ type
   UnclosedObject = object
     value: int
 
-proc readJson(dst: var UnclosedObject; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var UnclosedObject; p: var JsonParser) =
   # Abandons the object after its first field, leaving the container open so
   # `fromJson`'s final depth check reports `jeUnterminated`.
   for _ in p.jsonFields:
-    readJson(dst.value, p, unknownFields)
+    readJson(dst.value, p)
     return
 
 proc expectError[T](input: string; typ: typedesc[T]; kind: JsonErrorKind; pos: int;

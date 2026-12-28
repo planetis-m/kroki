@@ -12,11 +12,10 @@ type
   OpenFields = object
     entries: seq[Entry]
 
-proc readJson(dst: var OpenFields; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var OpenFields; p: var JsonParser) =
   for field in p.jsonFields:
     var value = 0
-    readJson(value, p, unknownFields)
+    readJson(value, p)
     dst.entries.add Entry(field: $field, value: value)
 
 const Count = 20_000

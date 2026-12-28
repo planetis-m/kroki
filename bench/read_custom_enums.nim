@@ -9,9 +9,8 @@ template check(cond: bool) =
 type ResponseStatus = enum
   completed, inProgress = "in_progress", failed, cancelled, queued, incomplete, unknown
 
-proc readJson*(dst: var ResponseStatus; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
+proc readJson*(dst: var ResponseStatus; p: var JsonParser) =
+  readJson(dst, p, unknown)
 
 const Count = 20_000
 proc main() =

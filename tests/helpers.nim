@@ -77,38 +77,32 @@ type
     head*: nil Node
     colours*: set[Colour]
 
-proc readJson*(dst: var Page; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var Page; p: var JsonParser) =
   for field in p.jsonFields:
     if field == "number":
-      readJson(dst.number, p, unknownFields)
+      readJson(dst.number, p)
     elif "status" == field:
-      readJson(dst.status, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
+      readJson(dst.status, p)
     else:
-      p.skipJson()
+      p.skipUnknown()
 
-proc readJson*(dst: var OpenObject; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var OpenObject; p: var JsonParser) =
   for field in p.jsonFields:
     var value = 0
-    readJson(value, p, unknownFields)
+    readJson(value, p)
     dst.fields.add ($field, value)
 
-proc readJson*(dst: var ResponseStatus; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
+proc readJson*(dst: var ResponseStatus; p: var JsonParser) =
+  readJson(dst, p, unknown)
 
-proc readJson*(dst: var Content; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var Content; p: var JsonParser) =
   case p.kind
   of jkString:
     dst = Content(kind: text, body: "")
-    readJson(dst.body, p, unknownFields)
+    readJson(dst.body, p)
   of jkArray:
     dst = Content(kind: parts, items: @[])
-    readJson(dst.items, p, unknownFields)
+    readJson(dst.items, p)
   else:
     p.parseError()
 

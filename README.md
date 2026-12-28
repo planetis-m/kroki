@@ -136,14 +136,14 @@ type
     of parts:
       items: seq[string]
 
-proc readJson(dst: var Content; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Content; p: var JsonParser) =
   case p.kind
   of jkString:
     dst = Content(kind: text)
-    readJson(dst.body, p, unknownFields)
+    readJson(dst.body, p)
   of jkArray:
     dst = Content(kind: parts)
-    readJson(dst.items, p, unknownFields)
+    readJson(dst.items, p)
   else:
     p.parseError()
 
@@ -159,10 +159,10 @@ echo toJson(content).get("") # ["first","second"]
 ```
 
 Custom object readers use one iterator over borrowed `openArray[char]` keys.
-Compare keys directly without allocating, and handle unknown values according
-to the supplied policy. `parseError` records a failure, by default
-`jeInvalid`; the parser keeps the first one and turns every later read into a
-no-op, so readers need no early returns:
+Compare keys directly without allocating, and pass every other field to
+`skipUnknown`, which skips or rejects it as the caller asked. `parseError`
+records a failure, by default `jeInvalid`; the parser keeps the first one and
+turns every later read into a no-op, so readers need no early returns:
 
 ```nim
 type
@@ -170,16 +170,14 @@ type
     number: int
     status: string
 
-proc readJson(dst: var Page; p: var JsonParser; unknownFields: UnknownFieldPolicy) =
+proc readJson(dst: var Page; p: var JsonParser) =
   for field in p.jsonFields:
     if field == "number":
-      readJson(dst.number, p, unknownFields)
+      readJson(dst.number, p)
     elif field == "status":
-      readJson(dst.status, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
+      readJson(dst.status, p)
     else:
-      p.skipJson()
+      p.skipUnknown()
 ```
 
 A key is a non-owning view. Compare it during the current iteration, or use
@@ -194,9 +192,8 @@ the enum mapping:
 type ResponseStatus = enum
   completed, inProgress = "in_progress", unknown
 
-proc readJson(dst: var ResponseStatus; p: var JsonParser;
-              unknownFields: UnknownFieldPolicy) =
-  readJson(dst, p, unknownFields, unknown)
+proc readJson(dst: var ResponseStatus; p: var JsonParser) =
+  readJson(dst, p, unknown)
 ```
 
 Custom writers can append JSON syntax with `w.write`, escape keys or strings
@@ -228,9 +225,10 @@ be measured one dimension at a time with Cachegrind instruction counts.
 - `jsonLines[T](input)` yields one `Result[T, JsonError]` per JSON Lines line.
 - `JsonError` holds the error `kind` and byte `pos`; `$` formats it.
 - `toJson(value)` returns a `Result[string, JsonError]`.
-- `readJson(dst, parser, policy)` customizes decoding.
-- `readJson(dst, parser, policy, fallback)` reads an enum with an unknown-value fallback.
+- `readJson(dst, parser)` customizes decoding.
+- `readJson(dst, parser, fallback)` reads an enum with an unknown-value fallback.
 - `parser.jsonFields` iterates borrowed `openArray[char]` object keys.
+- `parser.skipUnknown()` skips an unknown field's value, or rejects it under `ufReject`.
 - `parser.parseError(kind)` records a decoding failure (default `jeInvalid`).
 - `writer.writeError(kind)` records an encoding failure (default `jeInvalid`).
 - `writeJson(writer, value)` customizes encoding.

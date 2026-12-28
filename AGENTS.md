@@ -15,8 +15,8 @@ Keep the public surface this small:
 - `fromJson(input, T)`, `toJson(value)` and `jsonLines[T](input)` return
   `Result[_, JsonError]`.
 - Customization is ordinary `readJson`/`writeJson` overloads, with
-  `JsonParser` (`kind`, `jsonFields`, `skipJson`, `hasError`, `parseError`)
-  and `JsonWriter` (`write`, `escapeJson` on a string or borrowed
+  `JsonParser` (`kind`, `jsonFields`, `skipJson`, `skipUnknown`, `hasError`,
+  `parseError`) and `JsonWriter` (`write`, `escapeJson` on a string or borrowed
   `openArray[char]`, `writeError`).
 - Also public: `RawJson`, `CanonRawJson`, `JsonError`, `JsonErrorKind`,
   `JsonKind`, `UnknownFieldPolicy`, and `==`/`$` on borrowed

@@ -10,19 +10,16 @@ type Response = object
   active: bool
   retry: int
 
-proc readJson*(dst: var Response; p: var JsonParser;
-               unknownFields: UnknownFieldPolicy) =
+proc readJson*(dst: var Response; p: var JsonParser) =
   for field in p.jsonFields:
     if field == "id":
-      readJson(dst.id, p, unknownFields)
+      readJson(dst.id, p)
     elif field == "active":
-      readJson(dst.active, p, unknownFields)
+      readJson(dst.active, p)
     elif field == "retry":
-      readJson(dst.retry, p, unknownFields)
-    elif unknownFields == ufReject:
-      p.parseError(jeUnknownField)
+      readJson(dst.retry, p)
     else:
-      p.skipJson()
+      p.skipUnknown()
 
 proc makePayload(): string =
   result = "["
