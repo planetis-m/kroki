@@ -12,7 +12,6 @@
 {.feature: "staticContracts".}
 
 import std/[opt, parseutils, result, sets, tables]
-import kroki/formatint
 
 type
   JsonKind* = enum
@@ -884,9 +883,9 @@ proc writeJson*(w: var JsonWriter; value: bool) =
 
 proc writeJson*[T: SomeInteger](w: var JsonWriter; value: T) =
   when T is SomeUnsignedInt:
-    formatint.addInt(w.data, uint64(value))
+    w.data.addInt(uint64(value))
   else:
-    formatint.addInt(w.data, int64(value))
+    w.data.addInt(int64(value))
   w.checkMemory()
 
 # NaN and infinity have no JSON spelling: they fail the writer.

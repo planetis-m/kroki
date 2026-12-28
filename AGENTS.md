@@ -1,18 +1,12 @@
 # kroki
 
-Typed JSON for Nimony. `src/kroki.nim` plus its integer writer in `src/kroki/`,
-no dependencies beyond the Nimony stdlib. Decodes straight into Nim types and
-encodes straight into a string: no DOM, no token objects.
+Typed JSON for Nimony. All of it is `src/kroki.nim`, with no dependencies beyond
+the Nimony stdlib. Decodes straight into Nim types and encodes straight into a
+string: no DOM, no token objects.
 
-Floats use the stdlib: `system.addFloat` writes them, and
-`std/parseutils.parseFloat` reads them, with every spelling it accepts.
+Numbers use the stdlib: `system.addInt` and `system.addFloat` write them, and
+`std/parseutils.parseFloat` reads floats, with every spelling it accepts.
 `readInt` reads integers itself and accepts exactly JSON's integers.
-
-`src/kroki/formatint.nim` writes integers. It is a copy from the stdlib, kept
-because gcc inlines it into its append, but not `system.addInt`. The names
-clash, so `kroki.nim` calls it qualified, from a proc: in a template with an
-untyped parameter Nimony drops the qualifier of an overloaded call (a Nimony
-bug).
 
 ## API
 
