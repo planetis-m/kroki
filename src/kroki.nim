@@ -626,20 +626,9 @@ proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldP
 proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
   p.readFloat(dst)
 
-# Ordinal and holey enums need separate overloads: a checked generic over
-# `enum` cannot dispatch to either, and only ordinal enums iterate with `..`.
-
-proc readEnum[T: OrdinalEnum](p: var JsonParser; dst: var T): bool =
-  ## Matches the next string against each value's exact spelling.
-  result = false
-  for name in p.jsonStrings:
-    for e in low(T)..high(T):
-      if not result and name == $e:
-        dst = e
-        result = true
-
-proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool =
-  ## Walks the ordinal range; holes spell as "", so an empty name never matches.
+proc readEnum[T: enum](p: var JsonParser; dst: var T): bool =
+  ## Matches the next string against each value's exact spelling. Holes in the
+  ## ordinal range spell as "", so an empty name never matches.
   result = false
   for name in p.jsonStrings:
     if name.len > 0:
@@ -649,31 +638,18 @@ proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool =
           dst = e
           result = true
 
-proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy) =
+proc readJson*[T: enum](dst: var T; p: var JsonParser;
+                        unknownFields: UnknownFieldPolicy) =
   p.skip()
   let start = p.pos
   if not p.readEnum(dst) and not p.hasError:
     p.pos = start
     p.parseError(jeEnumExpected)
 
-proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy) =
-  p.skip()
-  let start = p.pos
-  if not p.readEnum(dst) and not p.hasError:
-    p.pos = start
-    p.parseError(jeEnumExpected)
-
-proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
-                               unknownFields: UnknownFieldPolicy; fallback: T) =
+proc readJson*[T: enum](dst: var T; p: var JsonParser;
+                        unknownFields: UnknownFieldPolicy; fallback: T) =
   ## Reads an enum using its exact JSON spelling, or stores `fallback` when the
   ## input string is unknown.
-  if not p.readEnum(dst) and not p.hasError:
-    dst = fallback
-
-proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
-                             unknownFields: UnknownFieldPolicy; fallback: T) =
   if not p.readEnum(dst) and not p.hasError:
     dst = fallback
 
