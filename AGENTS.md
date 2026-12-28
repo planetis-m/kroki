@@ -30,17 +30,18 @@ public needs a reason that a custom reader or writer can't work around.
 - Nothing raises. Parser and writer keep the first error (`kind`, `pos`), and
   later work becomes a no-op. Entry points wrap that error in a `Result` once.
 - Errors carry no text. A new failure gets a `JsonErrorKind` and an entry in
-  `ErrorMessages`. Object/array kinds stay adjacent pairs, because
-  `containerError` uses `succ`.
+  `ErrorMessages`. Add one only if a caller would handle it differently: the
+  position already says where. An integer that overflows and an unknown enum
+  name are reported at the start of the value.
 - Reject malformed structure, broken Unicode escapes, integer overflow and
   trailing data. `\'` and `\v` are read too, and any other unknown escape is
-  kept as-is, backslash included.
-  Integers, and numbers that are skipped or kept raw, follow RFC 8259: `-`
+  kept as-is, backslash included. Unpaired surrogate escapes are kept as-is.
+  `RawJson` keeps the original bytes.
+- Integers, and numbers that are skipped or kept raw, follow RFC 8259: `-`
   only, a leading `0` is the whole integer part, a `.` needs digits on both
-  sides, no `_`. Floats also take what `parseFloat` does: `+1`, `01`, `.5`,
-  `1.`, `1_0`, `nan` and `inf`. Integer overflow is reported at the start of the number, and any
-  `-` number except `-0` overflows an unsigned type. Unpaired surrogate
-  escapes are kept as-is. `RawJson` keeps the original bytes.
+  sides, no `_`. Any `-` number except `-0` overflows an unsigned type. Floats
+  also take what `parseFloat` does: `+1`, `01`, `.5`, `1.`, `1_0`, `nan` and
+  `inf`.
 
 ## Code
 

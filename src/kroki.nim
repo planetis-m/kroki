@@ -25,28 +25,21 @@ type
     jeNone
     jeInvalid  ## a custom reader or writer rejected the value
     jeEscape
-    jeUnicodeIncomplete
-    jeUnicodeInvalid
     jeStringUnterminated
     jeStringExpected
     jeNullExpected
     jeBoolExpected
-    jeDigitExpected
     jeIntOverflow
     jeIntExpected
     jeNumberExpected
     jeObjectExpected
     jeArrayExpected
     jeDepthExceeded
-    jeObjectUnterminated
-    jeArrayUnterminated
-    jeObjectCommaExpected
-    jeArrayCommaExpected
-    jeObjectTrailingComma
-    jeArrayTrailingComma
+    jeUnterminated
+    jeCommaExpected
+    jeTrailingComma
     jeColonExpected
     jeValueExpected
-    jeContainerUnterminated
     jeTrailingData
     jeEnumExpected
     jeNonFinite
@@ -97,29 +90,22 @@ const
   ErrorMessages: array[JsonErrorKind, string] = [
     jeNone: "no error",
     jeInvalid: "invalid value",
-    jeEscape: "incomplete escape",
-    jeUnicodeIncomplete: "incomplete Unicode escape",
-    jeUnicodeInvalid: "invalid Unicode escape",
+    jeEscape: "invalid escape",
     jeStringUnterminated: "unterminated string",
     jeStringExpected: "expected string",
     jeNullExpected: "expected null",
     jeBoolExpected: "expected boolean",
-    jeDigitExpected: "expected digit",
     jeIntOverflow: "integer overflow",
     jeIntExpected: "expected integer",
     jeNumberExpected: "expected number",
     jeObjectExpected: "expected object",
     jeArrayExpected: "expected array",
     jeDepthExceeded: "maximum nesting depth exceeded",
-    jeObjectUnterminated: "unterminated object",
-    jeArrayUnterminated: "unterminated array",
-    jeObjectCommaExpected: "expected comma or end of object",
-    jeArrayCommaExpected: "expected comma or end of array",
-    jeObjectTrailingComma: "trailing comma in object",
-    jeArrayTrailingComma: "trailing comma in array",
+    jeUnterminated: "unterminated object or array",
+    jeCommaExpected: "expected comma or closing bracket",
+    jeTrailingComma: "trailing comma",
     jeColonExpected: "expected colon",
     jeValueExpected: "expected value",
-    jeContainerUnterminated: "unterminated container",
     jeTrailingData: "trailing data",
     jeEnumExpected: "expected a known enum value",
     jeNonFinite: "NaN or infinity has no JSON form",
@@ -231,7 +217,7 @@ proc readHex(p: var JsonParser): int =
   ## Four hex digits; the cursor must stand on the first.
   let i = p.pos
   if i >= p.data.len - 3:
-    p.parseError(jeUnicodeIncomplete)
+    p.parseError(jeEscape)
     result = 0
   else:
     let a = hexValue(p.data[i])
@@ -239,7 +225,7 @@ proc readHex(p: var JsonParser): int =
     let c = hexValue(p.data[i + 2])
     let d = hexValue(p.data[i + 3])
     if (a or b or c or d) < 0:
-      p.parseError(jeUnicodeInvalid)
+      p.parseError(jeEscape)
       result = 0
     else:
       result = (a shl 12) or (b shl 8) or (c shl 4) or d
@@ -301,11 +287,9 @@ proc parseStringBody(p: var JsonParser; dst: var string): bool =
           result = true
           dst.setLen(0)
         let stored = dst.addSpan(p.data, runStart, at)
-        if p.pos >= p.data.len:
-          p.parseError(jeEscape)
-        elif not stored:
+        if not stored:
           p.parseError(jeOutOfMemory)
-        else:
+        elif p.pos < p.data.len:
           let escaped = p.data[p.pos]
           inc p.pos
           case escaped
@@ -398,7 +382,7 @@ proc scanNumber(p: var JsonParser): int =
     while pos < p.data.len and isDigit(p.data[pos]): inc pos
   else:
     p.pos = pos
-    p.parseError(jeDigitExpected)
+    p.parseError(jeNumberExpected)
     return result
   if pos < p.data.len - 1 and p.data[pos] == '.' and isDigit(p.data[pos + 1]):
     inc pos, 2
@@ -421,7 +405,7 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
     negative = true
     inc pos
   if pos >= p.data.len or not isDigit(p.data[pos]):
-    p.parseError(jeDigitExpected)
+    p.parseError(jeIntExpected)
     return
   let first = pos
   # Every type is summed as a `uint64` magnitude and checked once at the end.
@@ -463,16 +447,11 @@ template readFloat(p: var JsonParser; dst: untyped) =
 
 # ── containers ────────────────────────────────────────────────────────────
 
-proc containerError(p: var JsonParser; objectErr: JsonErrorKind; bracket: char) {.noinline.} =
-  # Kept out of line so `nextItem` stays small enough to inline. Every object
-  # error is followed by its array twin in `JsonErrorKind`.
-  p.parseError(if bracket == '{' or bracket == '}': objectErr else: succ(objectErr))
-
 proc beginContainer(p: var JsonParser; open: char) {.inline.} =
   ## Consumes `open`, which is `{` or `[`.
   p.skip()
   if p.pos >= p.data.len or p.data[p.pos] != open:
-    p.containerError(jeObjectExpected, open)
+    p.parseError(if open == '{': jeObjectExpected else: jeArrayExpected)
   elif p.depth > DepthLimit:
     p.parseError(jeDepthExceeded)
   else:
@@ -485,7 +464,7 @@ proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.inline.} 
   p.skip()
   result = false
   if p.pos >= p.data.len:
-    p.containerError(jeObjectUnterminated, close)
+    p.parseError(jeUnterminated)
   elif first:
     if p.data[p.pos] == close:
       inc p.pos
@@ -497,12 +476,12 @@ proc nextItem(p: var JsonParser; first: var bool; close: char): bool {.inline.} 
     inc p.pos
     dec p.depth
   elif p.data[p.pos] != ',':
-    p.containerError(jeObjectCommaExpected, close)
+    p.parseError(jeCommaExpected)
   else:
     inc p.pos
     p.skip()
     if p.pos < p.data.len and p.data[p.pos] == close:
-      p.containerError(jeObjectTrailingComma, close)
+      p.parseError(jeTrailingComma)
     else:
       result = true
 
@@ -575,9 +554,7 @@ proc skipString(p: var JsonParser) =
           closed = true
         else: # a backslash
           inc p.pos
-          if p.pos >= p.data.len:
-            p.parseError(jeEscape)
-          else:
+          if p.pos < p.data.len:
             let escaped = p.data[p.pos]
             inc p.pos
             if escaped == 'u': discard p.readHex()
@@ -626,7 +603,7 @@ proc kind*(p: var JsonParser): JsonKind =
 
 proc finish(p: var JsonParser) =
   if p.depth != 0:
-    p.parseError(jeContainerUnterminated)
+    p.parseError(jeUnterminated)
   p.skip()
   if p.pos != p.data.len:
     p.parseError(jeTrailingData)
@@ -674,12 +651,18 @@ proc readEnum[T: HoleyEnum](p: var JsonParser; dst: var T): bool =
 
 proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
                                unknownFields: UnknownFieldPolicy) =
+  p.skip()
+  let start = p.pos
   if not p.readEnum(dst) and not p.hasError:
+    p.pos = start
     p.parseError(jeEnumExpected)
 
 proc readJson*[T: HoleyEnum](dst: var T; p: var JsonParser;
                              unknownFields: UnknownFieldPolicy) =
+  p.skip()
+  let start = p.pos
   if not p.readEnum(dst) and not p.hasError:
+    p.pos = start
     p.parseError(jeEnumExpected)
 
 proc readJson*[T: OrdinalEnum](dst: var T; p: var JsonParser;
