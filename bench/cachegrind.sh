@@ -36,18 +36,23 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 results="$tmp/results"
 
-for name in $benches; do
-  nimony c -d:release --outdir:"$tmp" --nimcache:"$tmp" "$name.nim" >/dev/null \
+# Instruction counts do not depend on the machine load, so the benches run side
+# by side, each with its own cache. A build uses several cores by itself.
+jobs=$(( ($(nproc 2>/dev/null || echo 2) + 1) / 2 ))
+printf '%s\n' $benches | xargs -P "$jobs" -I {} sh -c '
+  name=$1; dir=$2/$1; mkdir "$dir"
+  nimony c -d:release --outdir:"$dir" --nimcache:"$dir" "$name.nim" >/dev/null \
     || { echo "build failed: $name" >&2; exit 1; }
-  now=$(valgrind --tool=cachegrind --cache-sim=no \
-      --cachegrind-out-file="$tmp/cachegrind.out" "$tmp/$name" 2>&1 |
-    sed -n 's/.*I refs:[[:space:]]*\([0-9,][0-9,]*\).*/\1/p' | tr -d ',')
+  valgrind --tool=cachegrind --cache-sim=no --cachegrind-out-file=/dev/null \
+      "$dir/$name" >"$dir/log" 2>&1 \
+    || { echo "bench failed: $name" >&2; exit 1; }
+  now=$(sed -n "s/.*I refs:[[:space:]]*\([0-9,][0-9,]*\).*/\1/p" "$dir/log" | tr -d ,)
   if [ -z "$now" ]; then
     echo "no instruction count for $name" >&2
     exit 1
   fi
-  echo "$name $now" >> "$results"
-done
+  echo "$name $now" >> "$2/results"
+' sh {} "$tmp" || exit 1
 
 if [ "$update" -eq 1 ]; then
   if [ -f baseline.txt ]; then

@@ -21,13 +21,23 @@ const
   ]
 
 proc main() =
+  if execShellCmd("mkdir -p tests/nimcache") != 0:
+    quit "FAILURE: could not create tests/nimcache"
   for (test, testFlags) in Tests:
+    echo "Testing ", test
+    # The configurations have separate caches, so they run side by side. Each
+    # prints its log only when it fails.
+    var script = ""
+    var waits = "status=0"
     for (name, flags) in Configs:
-      echo "Testing ", test, " with ", name
+      let cache = "tests/nimcache/" & name
       let command = "ASAN_OPTIONS=detect_leaks=0 nimony c -r " & flags & " " & testFlags &
-        " --nimcache:tests/nimcache/" & name & " tests/" & test & ".nim"
-      if execShellCmd(command) != 0:
-        quit "FAILURE " & command
+        " --outdir:" & cache & " --nimcache:" & cache & " tests/" & test & ".nim"
+      script.add "{ " & command & " > " & cache & ".log 2>&1 || { cat " & cache &
+        ".log; echo 'FAILURE " & command & "'; false; }; } & " & name & "=$!\n"
+      waits.add "; wait $" & name & " || status=1"
+    if execShellCmd(script & waits & "; exit $status") != 0:
+      quit "FAILURE " & test
   if execShellCmd("rm -rf tests/nimcache") != 0:
     quit "FAILURE: could not remove tests/nimcache"
   echo "All test configurations completed."
