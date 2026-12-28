@@ -207,7 +207,8 @@ with `w.writeError()`.
 
 - JSON strings map to `string` and enums.
 - JSON numbers map to integer and floating-point types with checked integer
-  conversion.
+  conversion. Floating-point types also read what `std/parseutils.parseFloat`
+  accepts beyond JSON, such as `+1`, `.5` and `nan`.
 - JSON arrays map to `seq`, `array`, unnamed tuples, `set`, and `HashSet`.
 - JSON objects map to objects, named tuples, and `Table[string, T]`.
 - JSON `null` maps to `none[T]()` for `Opt[T]` and `nil` for `nil ref` types.

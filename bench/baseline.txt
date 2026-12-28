@@ -2,8 +2,8 @@ read_arrays 19956072
 read_canonical_fields 72807651
 read_custom_enums 90420936
 read_custom_fields 36316989
-read_floats_fallback 65284826
-read_floats_fast 25875992
+read_floats_fallback 63586610
+read_floats_fast 27377991
 read_integers 18819231
 read_objects_known 70577370
 read_open_fields 191032070
@@ -14,6 +14,7 @@ read_strings_plain 20742347
 read_tables 13763236
 read_tuples 19852576
 read_unknown_skip 53945374
+write_floats 35643560
 write_integers 34101284
 write_objects 104760387
 write_raw 26425235

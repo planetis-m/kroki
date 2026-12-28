@@ -104,9 +104,6 @@ proc floats() =
   check decoded("-12.5e-1", float64) == -1.25
   check decoded("1.25", float32) == 1.25'f32
   check decoded("0.1", float64) == 0.1
-  check rejects(".1", float64)
-  check rejects("01", float64)
-  check rejects("1.", float64)
   check rejects(".", float64)
   check rejects("-.", float64)
   for input in ["0.1", "2.2250738585072012e-308", "1.0000000000000001",

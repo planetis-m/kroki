@@ -1,6 +1,6 @@
-# kroki reads numbers with `kroki/dec2flt`, which rounds correctly to each
-# width; these cases check that every token reaches it intact, against
-# `std/parseutils.parseFloat` as the reference.
+# kroki reads floats with `std/parseutils.parseFloat`, which rounds correctly to
+# each width. These cases check that every token reaches it intact; `exactBits`
+# pins the values.
 import std/[assertions, parseutils, random, strutils]
 import kroki
 import helpers
@@ -51,16 +51,14 @@ proc roundingAndFallback() =
     checkNumber(text)
 
 proc longSpellings() =
-  # Zeros after the point count toward the stdlib converter's bounded scratch
-  # buffer, even though kroki does not count them as significant digits. Very
-  # large fraction/exponent counters can also cancel to a small combined
-  # exponent. Leading zeros before the point are not JSON.
+  # Zeros after the point are not significant digits. Very large
+  # fraction/exponent counters can cancel to a small combined exponent.
   for zeros in [45, 46, 47, 480, 490, 500, 99980, 99999, 100001]:
     for exponent in [zeros - 2, zeros, zeros + 2, 100000, 100001, 1000000]:
       for sign in ["", "-"]:
         checkNumber(sign & "0." & repeat('0', zeros) & "9734442705030664e" & $exponent)
   for zeros in [45, 46, 47, 480, 490, 500]:
-    check rejects(repeat('0', zeros) & "9734442705030664e-16", float64)
+    checkNumber(repeat('0', zeros) & "9734442705030664e-16")
 
 proc decimalExponentRange() =
   # Exercise every cached exponent, including fallback at each end, with
@@ -83,24 +81,29 @@ proc deterministicDecimals() =
     text.add $(rng.rand(800) - 400)
     checkNumber(text)
 
-proc jsonGrammar() =
+proc stdlibGrammar() =
   check cast[uint64](decoded("-0e999999999999999999999", float64)) ==
     0x8000000000000000'u64
-  # A number is JSON's: `-` only, no leading zeros, digits on both sides of
-  # a `.`, and no `_`, `nan` or `inf`.
-  for text in [".", "-.", "e1", ".e1", "-.e1", ".9734442705030664",
-               "-.9734442705030664", "009007199254740993.0",
-               "9007199254740993.", "1.e5", "01", "-01", "+1", "+1.5",
-               "nan", "-inf", "Infinity"]:
+  # Floats take every spelling `parseFloat` does, not only JSON's.
+  for (text, value) in [
+    ("+1.5", 1.5), ("01", 1.0), ("-01", -1.0), (".5", 0.5), ("-.5", -0.5),
+    ("1.", 1.0), ("1.e2", 100.0), ("1_0", 10.0), ("1.5_0", 1.5),
+    ("1e1_0", 1e10), ("-inf", -Inf), ("Infinity", Inf)]:
+    check decoded(text, float64) == value, text
+    check decoded(text, float32) == float32(value), text
+  let nan = decoded("NaN", float64)
+  check nan != nan
+  check decoded("[+1, .5 ,1_0]", seq[float64]) == @[1.0, 0.5, 10.0]
+  for text in ["", "-", ".", "-.", "e1", ".e1", "-.e1", "1e", "1e+", "1e-",
+               "1.2.3", "1e3junk", "_1", "nano", "--1"]:
     check rejects(text, float64), text
     check rejects(text, float32), text
-  for text in ["", "-", "1e", "1e+", "1e-", "1.2.3", "1e3junk", "1_0", "1._5",
-               "1.5_0", "1e1_0", "100000000000000000000_1"]:
-    check rejects(text, float64), text
+  # Integers and values that are only skipped or kept raw stay JSON's.
+  for text in ["+1", "01", "1_0"]:
+    check rejects(text, int), text
+    check rejects(text, RawJson), text
   for text in ["0", "-0", "0.5", "-0.5e+1", "0e5", "1E-2"]:
-    var expected = 0.0
-    check parseFloat(text, expected) == text.len
-    check cast[uint64](decoded(text, float64)) == cast[uint64](expected), text
+    checkNumber(text)
 
 proc significandCompleteness() =
   # The accumulation threshold must retain exactly 19 significant digits;
@@ -126,8 +129,7 @@ proc cachedRoundingBoundaries() =
   for sign in ["", "-"]:
     for exponent in ["0", "22", "-22", "23", "-23"]:
       checkNumber(sign & "0e" & exponent)
-  # kroki intentionally preserves the zero sign even when stdlib's huge
-  # exponent handling loses it. This behavior predates cached conversion.
+  # The sign of zero survives a huge exponent.
   for exponent in ["999999", "-999999"]:
     check cast[uint64](decoded("-0e" & exponent, float64)) ==
       0x8000000000000000'u64
@@ -138,7 +140,7 @@ proc main() =
   longSpellings()
   decimalExponentRange()
   deterministicDecimals()
-  jsonGrammar()
+  stdlibGrammar()
   significandCompleteness()
   cachedRoundingBoundaries()
 

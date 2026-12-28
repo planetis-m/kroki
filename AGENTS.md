@@ -1,16 +1,18 @@
 # kroki
 
-Typed JSON for Nimony. `src/kroki.nim` plus its number code in `src/kroki/`,
+Typed JSON for Nimony. `src/kroki.nim` plus its integer writer in `src/kroki/`,
 no dependencies beyond the Nimony stdlib. Decodes straight into Nim types and
 encodes straight into a string: no DOM, no token objects.
 
-`src/kroki/` holds number conversion copied from the Nimony stdlib and kept
-here: `dec2flt` (floats, read by `readFloat`), `formatint` and `formatfloat`
-(the writer). `readInt` reads integers itself. Both readers accept exactly
-JSON's number grammar. `addInt` and `addFloat`
-clash with `system`'s, so `kroki.nim` calls them qualified, from a proc: in a
-template with an untyped parameter Nimony drops the qualifier of an
-overloaded call (a Nimony bug).
+Floats use the stdlib: `system.addFloat` writes them, and
+`std/parseutils.parseFloat` reads them, with every spelling it accepts.
+`readInt` reads integers itself and accepts exactly JSON's integers.
+
+`src/kroki/formatint.nim` writes integers. It is a copy from the stdlib, kept
+because gcc inlines it into its append, but not `system.addInt`. The names
+clash, so `kroki.nim` calls it qualified, from a proc: in a template with an
+untyped parameter Nimony drops the qualifier of an overloaded call (a Nimony
+bug).
 
 ## API
 
@@ -37,9 +39,10 @@ public needs a reason that a custom reader or writer can't work around.
   `ErrorMessages`. Object/array kinds stay adjacent pairs, because
   `containerError` uses `succ`.
 - Reject malformed structure, bad escapes, integer overflow and trailing data.
-  Numbers follow RFC 8259 in the parsers themselves: `-` only, a leading `0`
-  is the whole integer part, a `.` needs digits on both sides, no `_`, `nan`
-  or `inf`. Integer overflow is reported at the start of the number, and any
+  Integers, and numbers that are skipped or kept raw, follow RFC 8259: `-`
+  only, a leading `0` is the whole integer part, a `.` needs digits on both
+  sides, no `_`. Floats also take what `parseFloat` does: `+1`, `01`, `.5`,
+  `1.`, `1_0`, `nan` and `inf`. Integer overflow is reported at the start of the number, and any
   `-` number except `-0` overflows an unsigned type. Unpaired surrogate
   escapes are kept as-is. `RawJson` keeps the original bytes.
 

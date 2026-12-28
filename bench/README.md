@@ -23,6 +23,7 @@ instruction counts against `baseline.txt`.
 - `write_strings` — direct escaping of plain and escaped strings.
 - `write_small` — repeated serialization of tiny scalar values.
 - `write_integers` — integer serialization into the writer buffer.
+- `write_floats` — shortest round-trip float formatting.
 - `write_objects` — object field names, values, and writer composition.
 - `write_raw` — trusted `RawJson` serialization.
 - `write_sets` — ordered hashed-set serialization.

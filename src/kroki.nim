@@ -11,8 +11,8 @@
 
 {.feature: "staticContracts".}
 
-import std/[opt, result, sets, tables]
-import kroki/[dec2flt, formatfloat, formatint]
+import std/[opt, parseutils, result, sets, tables]
+import kroki/formatint
 
 type
   JsonKind* = enum
@@ -389,8 +389,8 @@ proc readBool(p: var JsonParser; dst: var bool) =
     p.parseError(jeBoolExpected)
 
 proc scanNumber(p: var JsonParser): int =
-  # A JSON number, the grammar `readInt` and `dec2flt` read, checked
-  # but not converted. A `.` or an `e` without digits is not part of it.
+  # A JSON number, checked but not converted. A `.` or an `e` without digits is
+  # not part of it.
   p.skip()
   result = p.pos
   var pos = p.pos
@@ -454,11 +454,11 @@ proc readInt[T: SomeInteger](p: var JsonParser; dst: var T) =
         p.data[pos] == 'E'):
       p.parseError(jeIntExpected)
 
-template readFloat(p: var JsonParser; dst, parse: untyped) =
-  # The number is whatever `parse` (`parseFloat64` or `parseFloat32`) reads.
+template readFloat(p: var JsonParser; dst: untyped) =
+  # The number is whatever `parseFloat` reads, which is more than JSON's.
   p.skip()
   let start = p.pos
-  let consumed = parse(p.data.toOpenArray(start, p.data.len - 1), dst)
+  let consumed = parseFloat(p.data.toOpenArray(start, p.data.len - 1), dst)
   if consumed > 0 and start <= p.data.len and consumed <= p.data.len:
     p.pos = start + consumed
   else:
@@ -647,10 +647,10 @@ proc readJson*[T: SomeInteger](dst: var T; p: var JsonParser;
   p.readInt(dst)
 
 proc readJson*(dst: var float64; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
-  p.readFloat(dst, parseFloat64)
+  p.readFloat(dst)
 
 proc readJson*(dst: var float32; p: var JsonParser; unknownFields: UnknownFieldPolicy) {.inline.} =
-  p.readFloat(dst, parseFloat32)
+  p.readFloat(dst)
 
 # Ordinal and holey enums need separate overloads: a checked generic over
 # `enum` cannot dispatch to either, and only ordinal enums iterate with `..`.
@@ -894,14 +894,14 @@ template isFinite(x: untyped): bool = x == x and x - x == x - x
 
 proc writeJson*(w: var JsonWriter; value: float64) {.inline.} =
   if isFinite(value):
-    formatfloat.addFloat(w.data, value)
+    w.data.addFloat(value)
     w.checkMemory()
   else:
     w.writeError(jeNonFinite)
 
 proc writeJson*(w: var JsonWriter; value: float32) {.inline.} =
   if isFinite(value):
-    formatfloat.addFloat(w.data, value)
+    w.data.addFloat(value)
     w.checkMemory()
   else:
     w.writeError(jeNonFinite)

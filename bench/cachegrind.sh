@@ -16,8 +16,8 @@ all_benches="read_strings_plain read_strings_escaped read_objects_known \
 read_custom_enums read_custom_fields read_open_fields read_unknown_skip \
 read_integers read_arrays read_tuples read_sets read_tables \
 read_floats_fast read_floats_fallback read_raw_values read_canonical_fields \
-write_strings write_small write_integers write_objects write_raw write_sets \
-write_tables"
+write_strings write_small write_integers write_floats write_objects write_raw \
+write_sets write_tables"
 
 update=0
 benches=""
